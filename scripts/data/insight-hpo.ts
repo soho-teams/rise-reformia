@@ -1,5 +1,5 @@
 // Artikel Insight pertama dari desain docs/rise-reformia.pen, frame "Insight — Membangun High
-// Performance Organization" (SOH-358). Hanya versi Indonesia.
+// Performance Organization" (SOH-358). Versi Inggris di bawah (INSIGHT_HPO_EN, SOH-361).
 //
 // Gambar:
 // - sampul-hpo.jpg: foto Unsplash photo-1582005450386-52b25f82d9bb, sama dengan sampul di desain.
@@ -43,5 +43,39 @@ export const INSIGHT_HPO = {
   ajakan: {
     judul: 'Ingin membangun organisasi berkinerja unggul?',
     isi: 'Diskusikan kebutuhan organisasi Anda bersama tim RISE.',
+  },
+}
+
+// PERLU TINJAUAN RISE: draf terjemahan Inggris oleh Soho (SOH-361). Setelah terisi, tim RISE
+// meninjau dan menyunting langsung di admin (Locale: English). Urutan `isi` sama dengan versi
+// Indonesia. Judul buku di referensi dibiarkan sesuai aslinya.
+export const INSIGHT_HPO_EN = {
+  judul: 'Building a High Performance Organization in the Industry 5.0 Era',
+  ringkasan:
+    'Performing well is no longer enough. To survive and grow, companies need a foundation that lets them deliver excellent performance consistently, built on process, communication, culture, and people.',
+  diagram: {
+    berkas: 'diagram-hpo-en.png',
+    berkasPonsel: 'diagram-hpo-en-ponsel.png',
+    alt: 'High Performance Organization diagram. Three pillars rest on People Engagement. Process: KPIs as outcome measures, the right measures, and on time; underperformers are managed promptly; bringing company values to life; alignment with learning and development; differentiating high from low performance. Communication: year-round dialogue; accurate and fair feedback; clear expectations; underperformance is managed; open and transparent; knowledgeable managers. Culture: two-way communication; managing risk-taking; company values are the norm; rewarding excellence; managing performance matters.',
+    keterangan: 'The four elements of a High Performance Organization: process, communication, and culture, supported by people engagement.',
+  },
+  isi: [
+    'Amid an increasingly dynamic business landscape, rapid technological change, and ever more intense competition, performing well is no longer enough. To survive, grow, and create value sustainably, companies need to build a foundation that enables them to deliver excellent performance consistently. This is what is known as a High Performance Organization (HPO).',
+    'An HPO is not simply an organization that hits a target once. It is an organization that sustains high performance over the long term through effective process management, healthy communication, a strong work culture, and competent people who are fully engaged in achieving the organization’s goals.',
+    'The need to build a high performance organization is all the more relevant in the era of globalization. The boundaries between markets are blurring, and companies now compete not only with local players but also with regional and global organizations. This demands that companies become more innovative, more efficient, and faster in making decisions. Michael Porter argues that sustainable competitive advantage can only be achieved when an organization builds capabilities that competitors find hard to imitate. One of the main foundations of such capabilities is a culture that drives high performance and continuous improvement.',
+    'At the same time, digital transformation brings both new opportunities and new challenges. Technology, automation, artificial intelligence, and the use of data open up enormous room to improve productivity and the quality of decision-making. Yet these benefits will not come from investing in technology alone. Organizations need structured work processes, a culture that supports cross-functional collaboration, and people who can adapt and keep learning as things change.',
+    { kutipan: '“Good is the enemy of great.”', sumber: '— Jim Collins, Good to Great' },
+    'In the end, the key differentiator still lies in the people within the organization. In Good to Great, Jim Collins introduced the well-known idea of getting the right people on the bus, which stresses the importance of putting the right people in the right roles. Collins also reminds us that "good is the enemy of great". When an organization is satisfied with performance that is good enough, the drive to grow further fades. That is why organizations that want to reach excellent performance must keep encouraging learning, capability development, and continuous performance improvement.',
+    'Alongside people, culture and communication play an equally important role. A culture that encourages openness, collaboration, accountability, and innovation creates an environment where every individual can contribute their best. Meanwhile, effective communication between managers and their teams builds trust, aligns expectations, and strengthens employee engagement. Through the concept of psychological safety, Timothy R. Clark emphasizes that people will share ideas, give feedback, and innovate when they feel safe to speak up and take part.',
+    'In practice, the journey toward becoming an HPO can be built on four main elements: process, communication, culture, and people as the foundation that connects every part of the organization. Clear processes help ensure consistent execution and performance management. Open communication strengthens goal alignment and collaboration. A positive culture shapes behaviors that support the organization’s success. And people are the main driving force that brings all of these elements to life.',
+    { diagram: true },
+    'When these elements are managed in an integrated way, the organization gains a range of strategic benefits: sustaining its competitive advantage, responding to change more quickly, increasing employee engagement and satisfaction, and delivering better financial performance through higher productivity, efficiency, and innovation.',
+    'Building a High Performance Organization is not an overnight journey. It takes long-term commitment, discipline in running processes, and consistency in building culture and developing people. But for organizations that want to stay relevant and ahead amid constant change, an HPO is no longer an option. It is a strategic necessity for creating sustainable performance.',
+  ] as (typeof INSIGHT_HPO)['isi'],
+  referensi:
+    'Manajemen Kinerja Era Industri 5.0: Panduan Komprehensif Membangun High Performance Organization (Akhmad Ludzain, S.Si., M.Psi., Psikolog), in Indonesian',
+  ajakan: {
+    judul: 'Want to build a high performance organization?',
+    isi: 'Discuss your organization’s needs with the RISE team.',
   },
 }
