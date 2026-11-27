@@ -54,7 +54,7 @@
     "vitest": "4.0.18"
   },
   "engines": {
-    "node": ">=22",
+    "node": "22.x",
     "pnpm": ">=10"
   },
   "packageManager": "pnpm@12.5.1"
