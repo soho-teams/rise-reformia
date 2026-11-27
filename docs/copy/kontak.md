@@ -79,7 +79,7 @@ Saya setuju data ini digunakan RISE untuk menindaklanjuti permintaan konsultasi,
 ## Pesan konfirmasi terkirim
 
 **Judul:** Terima kasih, permintaan Anda sudah kami terima.
-**Isi:** Kami akan menghubungi Anda melalui email. `[PERLU DATA RISE: waktu respons, usulan: dalam 1 hari kerja]`
+**Isi:** Kami akan menghubungi Anda melalui email.
 **Penutup:** Perlu respons segera? Mari terhubung dengan RISE melalui WhatsApp.
 **Tombol:** Chat via WhatsApp
 **Tautan sekunder:** Kembali ke Beranda
@@ -91,7 +91,7 @@ Selamat pagi/siang/sore, {nama},
 
 Terima kasih sudah menghubungi RISE. Permintaan konsultasi Anda untuk {layanan} sudah kami terima.
 
-Tim kami akan menanggapi `[PERLU DATA RISE: waktu respons]`. Bila ada hal mendesak, balas email ini atau hubungi kami lewat WhatsApp di `[PERLU DATA RISE: nomor WhatsApp]`.
+Tim kami akan segera menghubungi Anda. Bila ada hal mendesak, balas email ini atau hubungi kami lewat WhatsApp di `[PERLU DATA RISE: nomor WhatsApp]`.
 
 Salam hangat,
 Tim RISE

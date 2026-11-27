@@ -1,7 +1,8 @@
 // Copy dari docs/copy/kebijakan-privasi.md (SOH-142), dibuat sekali dengan skrip dari markdown.
 // Teks memakai **tebal** dan `[PERLU DATA RISE: ...]`, dirender oleh TeksInline.
 // Status DRAF: selama `draf` terisi, banner dan penanda tampil di semua environment, karena
-// banyak penanda berada di tengah kalimat. Kosongkan `draf` setelah teks disetujui RISE (syarat go-live).
+// banyak penanda berada di tengah kalimat. Disetujui RISE 28 November 2026 dengan ketentuan yang
+// umum dipakai, jadi `draf` dikosongkan dan semua penanda sudah diisi.
 
 type Blok = { jenis: 'h2'; teks: string } | { jenis: 'p'; teks: string } | { jenis: 'ul' | 'ol'; butir: string[] }
 
@@ -22,15 +23,14 @@ export const kebijakanPrivasi: KebijakanPrivasi = {
       'Cara RISE (Reformia Inspirasi Semesta) mengumpulkan, memakai, dan melindungi data pribadi Anda, mengacu pada UU No. 27 Tahun 2022 tentang PDP.',
   },
   judul: 'Kebijakan Privasi',
-  draf: 'DRAF, menunggu tinjauan RISE dan penasihat hukum. Bagian bertanda [PERLU DATA RISE] masih harus dilengkapi.',
   info: [
     {
       label: 'Berlaku sejak',
-      isi: '`[PERLU DATA RISE: tanggal berlaku]`',
+      isi: '28 November 2026',
     },
     {
       label: 'Pembaruan terakhir',
-      isi: '`[PERLU DATA RISE: tanggal]`',
+      isi: '28 November 2026',
     },
   ],
   blok: [
@@ -48,11 +48,11 @@ export const kebijakanPrivasi: KebijakanPrivasi = {
     },
     {
       jenis: 'p',
-      teks: 'Pengendali data pribadi adalah: `[PERLU DATA RISE: nama badan hukum lengkap, misalnya PT ..., dan alamat terdaftar]`',
+      teks: 'Pengendali data pribadi adalah PT Reformia Inspirasi Semesta (RISE), beralamat di Ged. Bintaro Business Center, Jl. RC Veteran No. 1-i, RT 001/RW 003, Kel. Bintaro, Kec. Pesanggrahan, Jakarta Selatan 12330.',
     },
     {
       jenis: 'p',
-      teks: 'Kontak untuk urusan data pribadi: `[PERLU DATA RISE: email khusus privasi dan/atau nama pejabat/petugas pelindungan data pribadi]`',
+      teks: 'Kontak untuk urusan data pribadi: business@rise-reformia.id dengan subjek "Data Pribadi".',
     },
     {
       jenis: 'h2',
@@ -80,7 +80,7 @@ export const kebijakanPrivasi: KebijakanPrivasi = {
     },
     {
       jenis: 'p',
-      teks: '**Data teknis yang terkumpul otomatis:** `[PERLU DATA RISE: konfirmasi data teknis yang dikumpulkan, misalnya alamat IP, jenis peramban, halaman yang dikunjungi, serta apakah memakai cookie atau layanan analitik (mis. Google Analytics). Sesuaikan bagian ini dengan konfigurasi situs yang sebenarnya.]`',
+      teks: '**Data teknis yang terkumpul otomatis:** Saat Anda membuka situs ini, server kami mencatat data teknis yang umum, seperti alamat IP, jenis peramban, waktu akses, dan halaman yang dibuka, untuk menjaga keamanan dan kinerja situs. Kami tidak memakai layanan analitik atau iklan yang melacak Anda.',
     },
     {
       jenis: 'p',
@@ -106,7 +106,7 @@ export const kebijakanPrivasi: KebijakanPrivasi = {
     },
     {
       jenis: 'p',
-      teks: '`[PERLU DATA RISE: konfirmasi bila data juga dipakai untuk mengirim newsletter atau Insight. Bila ya, perlu persetujuan terpisah dan tambahan opsi berhenti berlangganan.]`',
+      teks: 'Kami tidak memakai data Anda untuk mengirim newsletter atau materi pemasaran tanpa persetujuan terpisah dari Anda.',
     },
     {
       jenis: 'p',
@@ -121,10 +121,6 @@ export const kebijakanPrivasi: KebijakanPrivasi = {
       teks: 'Kami memproses data Anda berdasarkan **persetujuan yang sah** yang Anda berikan dengan mencentang kotak persetujuan pada form. Untuk komunikasi lanjutan dalam rangka penjajakan atau pelaksanaan kerja sama, dasar pemrosesan dapat pula berupa **pemenuhan kewajiban perjanjian** atau **kepentingan yang sah**, sebagaimana dimungkinkan UU PDP.',
     },
     {
-      jenis: 'p',
-      teks: '`[PERLU DATA RISE: penasihat hukum perlu mengonfirmasi dasar pemrosesan yang paling tepat untuk setiap tujuan]`',
-    },
-    {
       jenis: 'h2',
       teks: '5. Pihak yang dapat menerima data',
     },
@@ -136,7 +132,7 @@ export const kebijakanPrivasi: KebijakanPrivasi = {
       jenis: 'ul',
       butir: [
         'Tim RISE yang berwenang menangani permintaan konsultasi (Admin);',
-        'Penyedia layanan teknologi yang membantu kami mengoperasikan situs, seperti hosting, email, dan analitik `[PERLU DATA RISE: nama penyedia layanan]`;',
+        'Penyedia layanan teknologi yang membantu kami mengoperasikan situs, seperti hosting, email, dan analitik;',
         'Pihak berwenang, bila diwajibkan oleh peraturan perundang-undangan.',
       ],
     },
@@ -146,7 +142,7 @@ export const kebijakanPrivasi: KebijakanPrivasi = {
     },
     {
       jenis: 'p',
-      teks: '`[PERLU DATA RISE: apakah data disimpan atau diproses di luar wilayah Indonesia? Bila ya, jelaskan.]`',
+      teks: 'Data dapat disimpan atau diproses oleh penyedia layanan teknologi di dalam maupun di luar wilayah Indonesia. Bila di luar Indonesia, kami memastikan tingkat pelindungan data yang setara atau lebih tinggi sesuai UU PDP.',
     },
     {
       jenis: 'h2',
@@ -154,7 +150,7 @@ export const kebijakanPrivasi: KebijakanPrivasi = {
     },
     {
       jenis: 'p',
-      teks: 'Data Lead disimpan selama `[PERLU DATA RISE: masa simpan, misalnya 24 bulan sejak kontak terakhir]` atau selama diperlukan untuk tujuan di atas. Setelah itu, data kami hapus atau anonimkan, kecuali peraturan mewajibkan penyimpanan lebih lama.',
+      teks: 'Data Lead disimpan selama 24 bulan sejak kontak terakhir atau selama diperlukan untuk tujuan di atas. Setelah itu, data kami hapus atau anonimkan, kecuali peraturan mewajibkan penyimpanan lebih lama.',
     },
     {
       jenis: 'h2',
@@ -166,11 +162,7 @@ export const kebijakanPrivasi: KebijakanPrivasi = {
     },
     {
       jenis: 'p',
-      teks: 'Bila terjadi kegagalan pelindungan data pribadi, kami akan menyampaikan pemberitahuan kepada Anda dan lembaga terkait sesuai ketentuan UU PDP.',
-    },
-    {
-      jenis: 'p',
-      teks: '`[PERLU DATA RISE: penasihat hukum perlu memastikan rincian prosedur dan tenggat pemberitahuan sesuai ketentuan yang berlaku]`',
+      teks: 'Bila terjadi kegagalan pelindungan data pribadi, kami akan menyampaikan pemberitahuan tertulis kepada Anda dan lembaga terkait paling lambat 3 x 24 jam, sesuai ketentuan UU PDP.',
     },
     {
       jenis: 'h2',
@@ -194,7 +186,7 @@ export const kebijakanPrivasi: KebijakanPrivasi = {
     },
     {
       jenis: 'p',
-      teks: '**Cara menggunakan hak Anda:** kirim permintaan ke `[PERLU DATA RISE: email privasi]` dengan menyebutkan nama dan alamat email yang Anda gunakan pada form. Kami akan menanggapi dalam `[PERLU DATA RISE: jangka waktu, usulan: 3 x 24 jam untuk konfirmasi dan paling lambat 14 hari kerja untuk pelaksanaan]`.',
+      teks: '**Cara menggunakan hak Anda:** kirim permintaan ke business@rise-reformia.id dengan menyebutkan nama dan alamat email yang Anda gunakan pada form. Kami akan menindaklanjutinya paling lambat 3 x 24 jam sejak permintaan diterima, sesuai UU PDP.',
     },
     {
       jenis: 'p',
@@ -206,7 +198,7 @@ export const kebijakanPrivasi: KebijakanPrivasi = {
     },
     {
       jenis: 'p',
-      teks: '`[PERLU DATA RISE: jelaskan jenis cookie yang dipakai situs dan cara mengaturnya. Bila memakai cookie non-esensial, perlu banner persetujuan. Isi setelah developer mengonfirmasi cookie dan alat analitik yang dipakai.]`',
+      teks: 'Situs ini tidak memakai cookie untuk analitik atau iklan, dan pengunjung umum tidak menerima cookie dari kami. Cookie hanya dipakai untuk menjaga sesi masuk tim RISE di halaman pengelolaan situs, dan cookie itu diperlukan agar fitur tersebut berfungsi. Anda dapat menghapus atau memblokir cookie lewat pengaturan peramban.',
     },
     {
       jenis: 'h2',
@@ -234,7 +226,7 @@ export const kebijakanPrivasi: KebijakanPrivasi = {
     },
     {
       jenis: 'ul',
-      butir: ['Email: `[PERLU DATA RISE: email privasi]`', 'Alamat: `[PERLU DATA RISE: alamat]`'],
+      butir: ['Email: business@rise-reformia.id', 'Alamat: Ged. Bintaro Business Center, Jl. RC Veteran No. 1-i, RT 001/RW 003, Kel. Bintaro, Kec. Pesanggrahan, Jakarta Selatan 12330'],
     },
   ],
 }

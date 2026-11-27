@@ -51,11 +51,9 @@ type PropsForm = {
   layananAwal?: LayananLead
   /** Tautan wa.me dari Pengaturan Situs; tanpa nomor, tombol WhatsApp di panel sukses tidak tampil. */
   tautanWhatsapp?: string
-  /** Staging menampilkan penanda data yang belum dikirim RISE (lihat PenandaData). */
-  tampilkanPenanda?: boolean
 }
 
-export function FormLead({ locale, layananAwal, tautanWhatsapp, tampilkanPenanda }: PropsForm) {
+export function FormLead({ locale, layananAwal, tautanWhatsapp }: PropsForm) {
   const t = getMessagesUmum(locale).lead
   const r = rute(locale)
   const [state, aksi, mengirim] = useActionState(kirimLead, {
@@ -84,7 +82,6 @@ export function FormLead({ locale, layananAwal, tautanWhatsapp, tampilkanPenanda
         <div className="panel-sukses__teks">
           <p className="judul-sukses">{t.sukses.judul}</p>
           <p>{t.sukses.isi}</p>
-          {tampilkanPenanda && <p className="penanda-data">[{t.sukses.penandaWaktu}]</p>}
         </div>
         {tautanWhatsapp && (
           <>
