@@ -15,10 +15,6 @@ export const umumEn: typeof umum = {
   },
   halamanLayananUmum: {
     lokasiHalaman: 'Breadcrumb',
-    hasil: 'Expected outcomes',
-    insightTerkait: 'Related insights',
-    bacaSemuaInsight: 'Read all insights',
-    pertanyaanUmum: 'Frequently asked questions',
     chatWhatsapp: 'Chat on WhatsApp',
   },
   layanan: {

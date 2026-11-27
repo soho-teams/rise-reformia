@@ -15,13 +15,50 @@ test.describe('Halaman Layanan', () => {
       const res = await page.goto(`/layanan/${slug}`)
       expect(res?.status()).toBe(200)
       await expect(page.getByRole('navigation', { name: 'Lokasi halaman' })).toContainText(nama)
-      await expect(page.getByRole('main').getByRole('link', { name: 'Jadwalkan konsultasi' }).first()).toHaveAttribute(
-        'href',
-        `/kontak?layanan=${slug}`,
-      )
-      await expect(page.getByRole('main')).not.toContainText('PERLU DATA')
+      const main = page.getByRole('main')
+      for (const cta of ['Diskusi awal gratis', 'Diskusikan bersama RISE', 'Jadwalkan diskusi awal']) {
+        await expect(main.getByRole('link', { name: cta })).toHaveAttribute('href', `/kontak?layanan=${slug}`)
+      }
+      for (const judul of ['Bagaimana RISE bekerja?', 'Pertanyaan yang sering diajukan']) {
+        await expect(main.getByRole('heading', { name: judul })).toBeVisible()
+      }
+      await expect(main).not.toContainText('PERLU DATA')
     }
     expect((await page.goto('/layanan/tidak-ada'))?.status()).toBe(404)
+  })
+
+  test('isi khusus tiap Layanan: format pendampingan, jaminan psikolog, dan tema pelatihan', async ({ page }) => {
+    await page.goto('/layanan/konsultasi-bisnis')
+    await expect(page.getByRole('main')).toContainText('Format pendampingan:')
+    await page.goto('/layanan/psikologi-industri-organisasi')
+    await expect(page.getByRole('heading', { name: 'Psikolog profesional berlisensi' })).toBeVisible()
+    await page.goto('/layanan/pelatihan-pengembangan')
+    await expect(page.getByRole('heading', { name: 'Tema pelatihan lainnya' })).toBeVisible()
+    await page.goto('/layanan/konsultasi-manajemen')
+    await expect(page.getByRole('main')).not.toContainText('Format pendampingan:')
+  })
+
+  test('FAQ pertama terbuka, lainnya bisa dibuka dengan keyboard', async ({ page }) => {
+    await page.goto('/layanan/konsultasi-manajemen')
+    const tanya = (t: string) => page.locator('summary', { hasText: t })
+    await expect(page.getByText('Tidak. Layanan ini terbuka bagi berbagai jenis dan skala organisasi')).toBeVisible()
+    const jawabanKedua = page.getByText('Tergantung ruang lingkup dan kompleksitas persoalan.')
+    await expect(jawabanKedua).toBeHidden()
+    await tanya('Berapa lama proses pendampingan berlangsung?').focus()
+    await page.keyboard.press('Enter')
+    await expect(jawabanKedua).toBeVisible()
+  })
+
+  test('halaman Layanan EN memakai slug dan copy berbahasa Inggris', async ({ page }) => {
+    await page.goto('/en/services/training-development')
+    const main = page.getByRole('main')
+    await expect(main.getByRole('heading', { level: 1 })).toHaveText('From learning to real change in the workplace.')
+    await expect(main.getByRole('navigation', { name: 'Breadcrumb' })).toContainText('Training & Development')
+    await expect(main.getByRole('link', { name: 'Free initial discussion' })).toHaveAttribute(
+      'href',
+      '/en/contact?layanan=pelatihan-pengembangan',
+    )
+    await expect(main.getByRole('heading', { name: 'How does RISE work?' })).toBeVisible()
   })
 
   test('slug lama Training & Pengembangan dialihkan permanen ke slug baru', async ({ request }) => {
@@ -30,22 +67,10 @@ test.describe('Halaman Layanan', () => {
     expect(res.headers().location).toBe('/layanan/pelatihan-pengembangan')
   })
 
-  test('Insight terbit muncul di Layanan sesuai kategorinya saja, dan bisa disaring di daftar Insight', async ({
-    page,
-    request,
-  }) => {
+  test('daftar Insight bisa disaring per Kategori Insight', async ({ page, request }) => {
     // buatInsight memakai Kategori Insight Konsultasi Bisnis.
     await buatInsight(request, 'Mendelegasikan Keputusan Tanpa Kehilangan Kendali', 'published')
     const judul = page.getByRole('link', { name: 'Mendelegasikan Keputusan Tanpa Kehilangan Kendali' })
-
-    await page.goto('/layanan/konsultasi-bisnis')
-    await expect(page.getByRole('heading', { name: 'Insight terkait' })).toBeVisible()
-    await expect(judul).toBeVisible()
-
-    for (const lain of ['konsultasi-manajemen', 'psikologi-industri-organisasi', 'pelatihan-pengembangan']) {
-      await page.goto(`/layanan/${lain}`)
-      await expect(judul).toHaveCount(0)
-    }
 
     await page.goto('/insight?kategori=konsultasi-manajemen')
     await expect(judul).toHaveCount(0)
