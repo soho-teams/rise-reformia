@@ -98,7 +98,7 @@ export interface Config {
   db: {
     defaultIDType: number;
   };
-  fallbackLocale: null;
+  fallbackLocale: ('false' | 'none' | 'null') | false | null | ('id' | 'en') | ('id' | 'en')[];
   globals: {
     'pengaturan-situs': PengaturanSitus;
     'bagian-opsional': BagianOpsional;
@@ -107,7 +107,7 @@ export interface Config {
     'pengaturan-situs': PengaturanSitusSelect<false> | PengaturanSitusSelect<true>;
     'bagian-opsional': BagianOpsionalSelect<false> | BagianOpsionalSelect<true>;
   };
-  locale: null;
+  locale: 'id' | 'en';
   widgets: {
     collections: CollectionsWidget;
   };
@@ -710,6 +710,29 @@ export interface BagianOpsional {
   tampilKonsultan?: boolean | null;
   tampilKlien?: boolean | null;
   tampilTestimoni?: boolean | null;
+  /**
+   * Ditulis apa adanya, misalnya 35+.
+   */
+  jumlahKlien: string;
+  sektor?:
+    | {
+        nama: string;
+        jumlah: number;
+        ikon:
+          | 'landmark'
+          | 'shield-check'
+          | 'building-2'
+          | 'train-front'
+          | 'factory'
+          | 'zap'
+          | 'radio-tower'
+          | 'heart-pulse'
+          | 'graduation-cap'
+          | 'shopping-bag'
+          | 'briefcase';
+        id?: string | null;
+      }[]
+    | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -749,6 +772,15 @@ export interface BagianOpsionalSelect<T extends boolean = true> {
   tampilKonsultan?: T;
   tampilKlien?: T;
   tampilTestimoni?: T;
+  jumlahKlien?: T;
+  sektor?:
+    | T
+    | {
+        nama?: T;
+        jumlah?: T;
+        ikon?: T;
+        id?: T;
+      };
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

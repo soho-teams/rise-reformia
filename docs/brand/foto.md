@@ -1,13 +1,13 @@
 # Foto situs
 
-Foto di `public/foto/` berasal dari Unsplash (lisensi Unsplash: boleh dipakai komersial, kredit tidak wajib) dan dipilih saat pembuatan mockup (SOH-144 dan mockup website yang disetujui RISE). Ukurannya diperkecil ke lebar maksimal 1600 px.
+Foto di `public/foto/` berasal dari Unsplash (lisensi Unsplash: boleh dipakai komersial, kredit tidak wajib) dan diambil dari desain redesign `docs/rise-reformia.pen` (SOH-353). Ukurannya diperkecil ke sisi terpanjang maksimal 2000 px, JPEG kualitas 78.
 
-| File | Dipakai di | Isi |
-|---|---|---|
-| `beranda-diskusi.jpg` | Hero Beranda | Lima orang berdiskusi di ruang rapat (foto Edi Kurniawan, sesuai mockup) |
-| `layanan-konsultasi-manajemen.jpg` | Hero Konsultasi Manajemen | Catatan tempel di papan perencanaan (sesuai mockup) |
-| `layanan-psikologi-industri-organisasi.jpg` | Hero Psikologi Industri & Organisasi | Rekan kerja berdiskusi di meja kantor |
-| `layanan-konsultasi-bisnis.jpg` | Hero Konsultasi Bisnis | Pemilik toko memegang kunci |
-| `layanan-pelatihan-pengembangan.jpg` | Hero Pelatihan & Pengembangan | Sesi pelatihan |
+| File | Dipakai di | Isi | Sumber |
+|---|---|---|---|
+| `beranda-hero.jpg` | Hero Beranda | Konsultan mempresentasikan rencana di papan tulis kepada tim | [Vitaly Gariev](https://unsplash.com/@silverkblack), `photo-1758873269035-aae0e1fd3422` |
+| `layanan-konsultasi-manajemen.jpg` | Panel Beranda dan hero Konsultasi Manajemen | Catatan tempel warna-warni berisi gagasan tim | [Paula-Jorunn Naes](https://unsplash.com/@paulajnaes), `photo-1563538575967-df7b07b2e897` |
+| `layanan-konsultasi-bisnis.jpg` | Panel Beranda dan hero Konsultasi Bisnis | Pemilik toko pakaian tersenyum di tokonya | [Anya Richter](https://unsplash.com/@anya_richter), `photo-1757085231480-c070aa16a45d` |
+| `layanan-psikologi-industri-organisasi.jpg` | Panel Beranda dan hero Jasa Psikologi Industri & Organisasi | Karyawan bekerja di meja kantor yang lapang | [Maxime](https://unsplash.com/@maximeutopix), `photo-1607418555209-ab03ebead7ff` |
+| `layanan-pelatihan-pengembangan.jpg` | Panel Beranda dan hero Pelatihan & Pengembangan | Peserta mengikuti sesi pelatihan di ruang kelas | [Dwayne Joe](https://unsplash.com/@spliff_dj_joe), `photo-1776039325265-a68d477a44dc` |
 
 Ganti dengan foto kegiatan RISE sendiri begitu tersedia; foto asli lebih meyakinkan daripada foto stok.

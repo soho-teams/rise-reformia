@@ -39,7 +39,7 @@ describe('Bagian Opsional: Konsultan, Klien, dan testimoni', () => {
 
     const publik = await bagianOpsionalPublik(payload)
 
-    expect(publik).toEqual({ konsultan: [], klien: [], testimoni: [] })
+    expect(publik).toMatchObject({ konsultan: [], klien: [], testimoni: [] })
     await expect(payload.find({ collection: 'konsultan', overrideAccess: false })).rejects.toThrow()
   })
 
@@ -57,11 +57,52 @@ describe('Bagian Opsional: Konsultan, Klien, dan testimoni', () => {
     expect(lewatApi.totalDocs).toBe(2)
   })
 
+  it('angka dan sektor pengalaman Klien dari Admin tampil per bahasa, terlepas dari toggle Klien', async () => {
+    const { sektor } = await payload.updateGlobal({
+      slug: 'bagian-opsional',
+      locale: 'id',
+      user: admin,
+      overrideAccess: false,
+      data: {
+        jumlahKlien: '40+',
+        sektor: [
+          { nama: 'Perbankan & Keuangan', jumlah: 15, ikon: 'landmark' },
+          { nama: 'Pemerintahan', jumlah: 5, ikon: 'building-2' },
+        ],
+      },
+    })
+    await payload.updateGlobal({
+      slug: 'bagian-opsional',
+      locale: 'en',
+      user: admin,
+      overrideAccess: false,
+      // Hanya sektor pertama yang diterjemahkan; sektor kedua memakai nama bahasa Indonesia.
+      data: { sektor: (sektor ?? []).map((s, i) => (i === 0 ? { ...s, nama: 'Banking & Finance' } : s)) },
+    })
+
+    const id = await bagianOpsionalPublik(payload, 'id')
+    const en = await bagianOpsionalPublik(payload, 'en')
+
+    expect(id.klien).toEqual([])
+    expect(id.pengalaman).toEqual({
+      jumlahKlien: '40+',
+      sektor: [
+        { nama: 'Perbankan & Keuangan', jumlah: 15, ikon: 'landmark' },
+        { nama: 'Pemerintahan', jumlah: 5, ikon: 'building-2' },
+      ],
+    })
+    expect(en.pengalaman.jumlahKlien).toBe('40+')
+    expect(en.pengalaman.sektor.map((s) => s.nama)).toEqual(['Banking & Finance', 'Pemerintahan'])
+  })
+
   it('Editor dan Penulis tidak bisa mengubah Bagian Opsional, Konsultan, Klien, dan testimoni', async () => {
     const konsultan = await payload.create({ collection: 'konsultan', data: { nama: 'Ayu', jabatan: 'Konsultan', urutan: 1 } })
     for (const user of [await buatAkun('editor@rise-reformia.id', 'editor'), await buatAkun('penulis@rise-reformia.id', 'penulis')]) {
       await expect(
         payload.updateGlobal({ slug: 'bagian-opsional', data: { tampilKonsultan: true }, user, overrideAccess: false }),
+      ).rejects.toThrow()
+      await expect(
+        payload.updateGlobal({ slug: 'bagian-opsional', data: { jumlahKlien: '99+' }, user, overrideAccess: false }),
       ).rejects.toThrow()
       await expect(
         payload.create({ collection: 'klien', data: { nama: 'PT Baru', urutan: 2 }, user, overrideAccess: false }),

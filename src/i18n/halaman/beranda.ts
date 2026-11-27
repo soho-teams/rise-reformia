@@ -1,89 +1,171 @@
-// Copy dari docs/copy/beranda.md (SOH-142), headline rekomendasi A. `penanda` hanya tampil di staging.
+// Copy Beranda dari desain redesign docs/rise-reformia.pen (SOH-353).
 export const beranda = {
   meta: {
-    title: 'RISE | Konsultan Manajemen, SDM, dan Bisnis untuk Organisasi',
+    title: 'RISE | Konsultan Manajemen, Bisnis, dan SDM',
     description:
-      'RISE mendampingi HR, direksi, dan owner bisnis menata strategi, orang, dan usaha lewat empat Layanan konsultasi dan pengembangan. Jadwalkan konsultasi.',
+      'RISE adalah mitra strategis bagi HR, direksi, dan pemilik bisnis: konsultasi manajemen, konsultasi bisnis, jasa psikologi industri dan organisasi, serta pelatihan dan pengembangan.',
   },
   hero: {
-    judul: 'Bisnis yang bertumbuh dimulai dari organisasi yang tertata.',
+    label: 'Human Insight. Business Impact.',
+    judul: 'Pertumbuhan bisnis yang berkelanjutan berawal dari organisasi yang tertata,',
+    judulLanjutan: 'dikelola dengan efektif, dan didukung oleh SDM yang kompeten.',
     pengantar:
-      'RISE mendampingi HR, direksi, dan owner bisnis menyelesaikan persoalan organisasi, mulai dari strategi dan struktur, penilaian dan pengembangan SDM, hingga pengembangan usaha dan kompetensi tim.',
-    ctaKedua: 'Kenali Layanan kami',
-    foto: { src: '/foto/beranda-diskusi.jpg', alt: 'Lima orang berdiskusi di ruang rapat yang terang, duduk mengelilingi meja putih' },
+      'RISE adalah mitra strategis bagi HR, Direksi, dan pemilik bisnis dalam membangun organisasi yang efektif dan bisnis yang berkelanjutan melalui solusi terintegrasi di bidang strategi, organisasi, pengelolaan dan pengembangan SDM, serta pengembangan bisnis dan kapabilitas tim.',
+    ctaUtama: 'Diskusi awal gratis',
+    ctaKedua: 'Kenali layanan kami',
+    foto: {
+      src: '/foto/beranda-hero.jpg',
+      alt: 'Konsultan mempresentasikan rencana di papan tulis kepada tim yang duduk di sekeliling meja',
+    },
   },
-  sorotan: ['Empat Layanan, satu mitra', 'Dimulai dari memahami kondisi Anda', 'Konsultasi awal untuk menjajaki kebutuhan'],
-  penandaSorotan: 'PERLU DATA RISE: apakah konsultasi awal gratis atau berbayar',
+  // Kalimat pendamping angka pengalaman Klien (angkanya dari CMS).
+  keteranganJumlahKlien: 'organisasi swasta, BUMN, dan institusi pemerintah pernah didampingi konsultan RISE.',
+  sorotan: [
+    { judul: 'Empat layanan, satu mitra', isi: 'Manajemen, psikologi I/O, bisnis, dan pengembangan SDM.' },
+    { judul: 'Dimulai dari memahami kondisi Anda', isi: 'Rekomendasi disusun dari konteks organisasi Anda.' },
+    { judul: 'Diskusi awal untuk memahami kebutuhan', isi: 'Tanpa biaya, tanpa komitmen.' },
+  ],
   layanan: {
-    judul: 'Empat Layanan untuk persoalan yang berbeda',
+    label: 'Layanan kami',
+    judul: 'Empat layanan, satu mitra untuk setiap tantangan organisasi.',
     pengantar:
-      'Setiap organisasi punya titik mulai yang berbeda. Pilih Layanan yang paling dekat dengan kebutuhan Anda, atau ceritakan situasinya dan kami bantu memetakan.',
-    ringkasan: {
-      'konsultasi-manajemen':
-        'Pendampingan menyusun strategi, merapikan struktur organisasi, dan menyederhanakan proses bisnis agar organisasi bergerak searah.',
-      'psikologi-industri-organisasi':
-        'Asesmen, rekrutmen, dan pengembangan SDM berbasis psikologi, supaya keputusan tentang orang didasari data, bukan firasat.',
-      'konsultasi-bisnis':
-        'Pendampingan bagi owner bisnis dan UMKM untuk menata dan mengembangkan usaha dengan langkah yang realistis.',
-      'pelatihan-pengembangan':
-        'Pelatihan dan program pengembangan kompetensi karyawan yang dirancang sesuai kebutuhan organisasi Anda.',
+      'Setiap organisasi memiliki kebutuhan dan tantangan yang unik. Temukan layanan yang tepat untuk organisasi Anda, atau diskusikan tantangan yang sedang dihadapi bersama RISE. Kami siap membantu memetakan kebutuhan dan merumuskan solusi yang relevan.',
+    labelTab: 'Pilih layanan',
+    ragu: { tanya: 'Belum yakin layanan mana yang tepat?', tautan: 'Ceritakan situasinya, kami bantu memetakan' },
+    lihatDetail: 'Lihat detail layanan',
+    labelLingkup: 'Lingkup layanan',
+    panel: {
+      'konsultasi-manajemen': {
+        tagline: 'Menyatukan arah, menggerakkan organisasi.',
+        deskripsi:
+          'Membantu organisasi merumuskan strategi, membangun struktur yang efektif, dan menyederhanakan proses bisnis agar seluruh elemen organisasi bergerak selaras dalam mencapai tujuan bisnis.',
+        lingkup: [
+          'Strategi & Rencana Kerja',
+          'Struktur & Desain Organisasi',
+          'Proses Bisnis',
+          'Prosedur & Indikator Kinerja',
+          'Manajemen Perubahan',
+        ],
+      },
+      'konsultasi-bisnis': {
+        tagline: 'Usaha Anda telah berkembang. Saatnya menata bisnis untuk tumbuh lebih jauh.',
+        deskripsi:
+          'Konsultasi Bisnis RISE mendampingi pemilik dan pengelola usaha dalam memperkuat pengelolaan bisnis, membangun sistem yang lebih efektif, serta merumuskan langkah pengembangan yang realistis dan berkelanjutan.',
+        lingkup: [
+          'Model Bisnis & Pasar',
+          'Rencana Pengembangan Usaha',
+          'Pengelolaan Tim & Organisasi',
+          'Indikator Kinerja Usaha',
+          'Kesiapan Pengembangan Usaha',
+        ],
+      },
+      'psikologi-industri-organisasi': {
+        tagline: 'Keputusan SDM yang lebih objektif dan berbasis data.',
+        deskripsi:
+          'Membantu praktisi HR dan jajaran manajemen mengambil keputusan terkait SDM melalui pendekatan psikologi yang ilmiah dan berbasis data, mencakup asesmen, rekrutmen, serta pengembangan SDM.',
+        lingkup: [
+          'Asesmen Kandidat',
+          'Asesmen Karyawan',
+          'Dukungan Proses Rekrutmen',
+          'Pengembangan SDM Berbasis Asesmen',
+          'Diagnosis Organisasi',
+        ],
+      },
+      'pelatihan-pengembangan': {
+        tagline: 'Dari pembelajaran menuju perubahan nyata di tempat kerja.',
+        deskripsi:
+          'RISE merancang dan mengembangkan program pelatihan serta pengembangan kompetensi yang disesuaikan dengan kebutuhan organisasi, untuk meningkatkan kapabilitas individu dan efektivitas tim.',
+        lingkup: [
+          'Analisis Kebutuhan Pelatihan',
+          'Kepemimpinan & Manajerial',
+          'Interpersonal & Kerja Sama Tim',
+          'Talenta & Calon Pemimpin',
+          'Pemetaan Kompetensi',
+        ],
+      },
+    },
+    // Foto panel sama dengan hero halaman Layanan masing-masing (docs/brand/foto.md).
+    altFoto: {
+      'konsultasi-manajemen': 'Catatan tempel warna-warni berisi gagasan tim',
+      'konsultasi-bisnis': 'Pemilik toko pakaian tersenyum di tokonya',
+      'psikologi-industri-organisasi': 'Karyawan bekerja di meja kantor yang lapang',
+      'pelatihan-pengembangan': 'Peserta mengikuti sesi pelatihan di ruang kelas',
     },
   },
   persoalan: {
-    judul: 'Mungkin ini terdengar akrab',
-    kutipan: [
-      'Tim bertambah, tetapi alur kerja dan pembagian tanggung jawab makin kabur.',
-      'Rekrutmen sudah berjalan, tetapi sulit memastikan kandidat benar-benar cocok.',
-      'Usaha berjalan, tetapi keputusan masih bergantung pada owner seorang.',
-      'Pelatihan sudah diadakan, tetapi perubahan di tempat kerja tidak terasa.',
-    ],
-    penutup: 'Kalau salah satunya mirip dengan situasi Anda, percakapan singkat bisa jadi awal yang baik.',
-  },
-  alasan: {
-    judul: 'Mengapa organisasi bekerja sama dengan RISE',
-    pengantar:
-      'Kami ingin pendampingan terasa seperti bekerja dengan mitra, bukan menerima laporan tebal yang berakhir di laci.',
+    label: 'Apakah ini terasa familiar?',
+    judul: 'Tantangan yang sering kami temui di lapangan.',
+    penutup: 'Satu percakapan bisa menjadi awal dari solusi yang tepat.',
+    cta: 'Ceritakan situasi Anda',
     butir: [
       {
-        judul: 'Satu mitra, empat sudut pandang',
-        isi: 'Persoalan organisasi jarang berdiri sendiri. Strategi, orang, usaha, dan kompetensi saling berkaitan, dan keempat Layanan RISE dapat dipadukan sesuai kebutuhan.',
+        label: 'Tim',
+        isi: 'Pertumbuhan tim belum sepenuhnya diikuti dengan penataan alur kerja, pembagian peran, dan kejelasan tanggung jawab.',
       },
       {
-        judul: 'Memahami dulu, merekomendasikan kemudian',
-        isi: 'Kami mulai dari mendengar kondisi dan tujuan Anda, lalu menyusun rekomendasi yang sesuai dengan konteks organisasi, bukan templat yang sama untuk semua.',
+        label: 'Rekrutmen',
+        isi: 'Proses rekrutmen telah berjalan, tetapi kesesuaian kandidat dengan tuntutan jabatan dan kebutuhan organisasi belum dapat dipastikan secara optimal.',
       },
       {
-        judul: 'Profesional, tetapi manusiawi',
-        isi: 'Kami bekerja dengan standar profesional dan komunikasi yang terbuka. Pendekatan kami melibatkan orang-orang di organisasi Anda, karena perubahan hanya bertahan kalau dijalani bersama.',
+        label: 'Kepemimpinan',
+        isi: 'Bisnis terus berkembang, sementara pengambilan keputusan dan pengelolaan operasional masih terpusat pada pemilik usaha.',
       },
       {
-        judul: 'Rekomendasi yang bisa dijalankan',
-        isi: 'Hasil kerja kami dirancang agar bisa langsung dipakai oleh tim Anda, dengan langkah yang jelas dan urutan prioritas.',
+        label: 'Pelatihan',
+        isi: 'Pelatihan telah diberikan, tetapi penerapan pengetahuan dan keterampilan baru dalam pekerjaan belum optimal.',
       },
     ],
-    penanda:
-      'PERLU DATA RISE: keunggulan nyata yang dapat dibuktikan, misalnya pengalaman Konsultan, jumlah Klien, sertifikasi, atau metodologi khas',
   },
-  memulai: {
-    judul: 'Bagaimana kita memulai',
+  alasan: {
+    label: 'Mengapa bermitra dengan RISE',
+    judul: 'Konsultasi bukan sekadar laporan. Kami bekerja bersama Anda sampai solusinya nyata.',
+    bukti:
+      'Konsultan RISE berpengalaman menangani proyek manajemen dan bisnis untuk perusahaan swasta nasional dan multinasional, BUMN, serta lembaga pemerintah.',
+    // Nama pilar dibiarkan berbahasa Inggris, sesuai desain.
+    pilar: [
+      {
+        judul: 'Multidisciplinary Expertise',
+        isi: 'Pendekatan lintas disiplin yang mengintegrasikan manajemen, psikologi, dan bisnis untuk memahami persoalan organisasi secara menyeluruh.',
+      },
+      {
+        judul: 'Evidence-Based Solutions',
+        isi: 'Rekomendasi berdasarkan analisis, data, dan pendekatan ilmiah untuk keputusan yang lebih objektif dan tepat sasaran.',
+      },
+      {
+        judul: 'Tailored to Your Needs',
+        isi: 'Solusi dirancang berdasarkan karakteristik, tantangan, dan kebutuhan spesifik setiap organisasi, bukan pendekatan seragam.',
+      },
+      {
+        judul: 'Practical & Sustainable Impact',
+        isi: 'Solusi realistis yang dapat diterapkan dan berdampak nyata bagi efektivitas organisasi serta pertumbuhan bisnis.',
+      },
+    ],
+  },
+  klien: {
+    label: 'Pengalaman konsultan RISE',
+    judul: 'Dipercaya organisasi lintas sektor.',
+    pengantar:
+      'Para konsultan RISE telah menangani proyek untuk perusahaan swasta nasional dan multinasional, BUMN, serta lembaga pemerintah.',
+    labelSektor: 'Jumlah organisasi per sektor',
+    labelLogo: 'Sebagian organisasi yang pernah didampingi',
+    keteranganLogo: (jumlah: string) =>
+      `Sebagian dari ${jumlah} organisasi yang pernah didampingi konsultan RISE. Logo adalah milik masing-masing organisasi.`,
+  },
+  alur: {
+    label: 'Alur kerja sama',
+    judul: 'Wujudkan perubahan bersama RISE',
     langkah: [
-      { judul: 'Ceritakan kebutuhan Anda', isi: 'Isi form atau hubungi kami lewat WhatsApp.' },
-      { judul: 'Diskusi awal', isi: 'Kami mendengar situasi Anda dan menjajaki apakah serta bagaimana RISE dapat membantu.' },
-      { judul: 'Usulan pendampingan', isi: 'Anda menerima usulan ruang lingkup dan langkah kerja untuk dipertimbangkan.' },
+      { judul: 'Sampaikan kebutuhan Anda', isi: 'Isi formulir atau hubungi RISE melalui WhatsApp.' },
+      { judul: 'Diskusi awal', isi: 'Mendengar situasi Anda dan mengidentifikasi area yang memerlukan pendampingan.' },
+      { judul: 'Usulan pendampingan', isi: 'RISE menyampaikan ruang lingkup, pendekatan, dan tahapan kerja.' },
+      { judul: 'Kesepakatan kerja sama', isi: 'Menyepakati cakupan pekerjaan, jadwal, dan mekanisme pelaksanaan.' },
+      { judul: 'Pelaksanaan proyek', isi: 'RISE memulai proses pendampingan sesuai kesepakatan.' },
     ],
-    penanda: 'PERLU DATA RISE: konfirmasi alur ini sesuai praktik RISE',
   },
-  insight: {
-    judul: 'Insight dari tim RISE',
-    pengantar: 'Tulisan singkat tentang strategi, SDM, dan pengembangan usaha, ditulis oleh tim kami.',
-    kosong: 'Insight pertama kami sedang disiapkan. Sambil menunggu, silakan ceritakan kebutuhan Anda.',
-    kosongTautan: 'Ceritakan kebutuhan Anda',
-  },
-  // Judul bagian Klien dan testimoni tidak ada di copy; ditulis netral dan baru tampil bila Admin menyalakannya.
-  klien: { judul: 'Organisasi yang pernah bekerja dengan RISE' },
   testimoni: { judul: 'Kata Klien kami' },
   penutup: {
-    judul: 'Siap membicarakan kebutuhan organisasi Anda?',
-    isi: 'Ceritakan tantangan yang sedang dihadapi. Kami akan menanggapi dan membantu menentukan langkah awal yang paling masuk akal.',
+    judul: 'Awali langkah Anda bersama RISE',
+    isi: 'Ceritakan tantangan dan kebutuhan organisasi Anda. Tim RISE siap mendengarkan, memahami situasi, dan membantu mengidentifikasi langkah awal serta arah solusi yang paling tepat.',
+    ctaUtama: 'Jadwalkan diskusi awal',
   },
 }

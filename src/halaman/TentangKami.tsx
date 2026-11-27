@@ -17,7 +17,7 @@ export async function TentangKami({ locale }: { locale: Locale }) {
   const pesan = getMessages(locale)
   const t = pesan.tentangKami
   const r = rute(locale)
-  const { konsultan } = await bagianOpsionalHalaman()
+  const { konsultan } = await bagianOpsionalHalaman(locale)
 
   return (
     <>
