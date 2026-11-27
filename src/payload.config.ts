@@ -47,8 +47,13 @@ export default buildConfig({
     pool: {
       connectionString: process.env.DATABASE_URL || '',
       // Pooler terkelola (mis. Supabase Session pooler) membatasi jumlah koneksi; serverless dan build
-      // membuka banyak proses sekaligus, jadi tiap proses cukup memakai sedikit koneksi.
-      max: Number(process.env.DATABASE_POOL_MAX) || 10,
+      // membuka banyak proses sekaligus, jadi tiap proses cukup memakai sedikit koneksi. Minimal 3:
+      // menyimpan dokumen ber-versi (Insight) memegang satu koneksi untuk transaksi sementara Payload
+      // memeriksa kunci dokumen lewat koneksi lain, dan dengan 2 koneksi penyimpanan menunggu
+      // selamanya (unpublish di admin macet, SOH-360).
+      max: Math.max(3, Number(process.env.DATABASE_POOL_MAX) || 10),
+      // Bila koneksi tetap habis, permintaan gagal dengan pesan galat alih-alih menggantung.
+      connectionTimeoutMillis: 15_000,
     },
     // Dev dan tes memakai push schema; produksi menjalankan migrasi saat Payload pertama diinisialisasi.
     prodMigrations: migrations,
