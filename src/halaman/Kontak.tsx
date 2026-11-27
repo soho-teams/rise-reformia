@@ -11,7 +11,6 @@ import { metadataHalaman } from '@/situs/metadata'
 import { pengaturanSitusHalaman } from '@/situs/pengaturan'
 import { rute } from '@/situs/rute'
 import { hrefTelepon, tautanWhatsapp } from '@/situs/telepon'
-import { situsTerindeks } from '@/situs/url'
 import { FormLead } from './kontak/FormLead'
 
 export type PropsKontak = { searchParams: Promise<{ layanan?: string }> }
@@ -70,7 +69,6 @@ export async function Kontak({ locale, searchParams }: PropsKontak & { locale: L
             locale={locale}
             layananAwal={layananLeadValid(layanan) ? layanan : undefined}
             tautanWhatsapp={wa}
-            tampilkanPenanda={!situsTerindeks()}
           />
 
           <aside aria-labelledby="judul-langsung" className="kontak-langsung">

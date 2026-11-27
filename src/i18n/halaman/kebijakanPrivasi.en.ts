@@ -1,8 +1,7 @@
 import type { KebijakanPrivasi } from './kebijakanPrivasi'
 
-// PERLU TINJAUAN RISE: draf terjemahan Soho dari Kebijakan Privasi (SOH-357), ikut ditinjau
-// penasihat hukum bersama versi Indonesia. Penanda [PERLU DATA RISE] sengaja tetap berbahasa
-// Indonesia karena ditujukan untuk tim RISE, bukan pengunjung.
+// Terjemahan Soho dari Kebijakan Privasi (SOH-357), mengikuti versi Indonesia yang disetujui RISE
+// 28 November 2026. Bila ada perbedaan, versi Indonesia yang berlaku (lihat `catatanBahasa`).
 export const kebijakanPrivasiEn: KebijakanPrivasi = {
   meta: {
     title: 'Privacy Policy | RISE',
@@ -10,17 +9,16 @@ export const kebijakanPrivasiEn: KebijakanPrivasi = {
       'How RISE (Reformia Inspirasi Semesta) collects, uses, and protects your personal data, with reference to Indonesian Law No. 27 of 2022 on Personal Data Protection.',
   },
   judul: 'Privacy Policy',
-  draf: 'DRAFT, awaiting review by RISE and legal counsel. Sections marked [PERLU DATA RISE] are still to be completed.',
   catatanBahasa:
     'This English version is provided for convenience. If there is any difference between the English and Indonesian versions, the Indonesian version prevails.',
   info: [
     {
       label: 'Effective from',
-      isi: '`[PERLU DATA RISE: tanggal berlaku]`',
+      isi: '28 November 2026',
     },
     {
       label: 'Last updated',
-      isi: '`[PERLU DATA RISE: tanggal]`',
+      isi: '28 November 2026',
     },
   ],
   blok: [
@@ -32,11 +30,11 @@ export const kebijakanPrivasiEn: KebijakanPrivasi = {
     { jenis: 'h2', teks: '1. Personal data controller' },
     {
       jenis: 'p',
-      teks: 'The personal data controller is: `[PERLU DATA RISE: nama badan hukum lengkap, misalnya PT ..., dan alamat terdaftar]`',
+      teks: 'The personal data controller is PT Reformia Inspirasi Semesta (RISE), located at Ged. Bintaro Business Center, Jl. RC Veteran No. 1-i, RT 001/RW 003, Kel. Bintaro, Kec. Pesanggrahan, Jakarta Selatan 12330.',
     },
     {
       jenis: 'p',
-      teks: 'Contact for personal data matters: `[PERLU DATA RISE: email khusus privasi dan/atau nama pejabat/petugas pelindungan data pribadi]`',
+      teks: 'Contact for personal data matters: business@rise-reformia.id with the subject "Personal Data".',
     },
     { jenis: 'h2', teks: '2. Data we collect' },
     { jenis: 'p', teks: '**Data you provide through the consultation form:**' },
@@ -58,7 +56,7 @@ export const kebijakanPrivasiEn: KebijakanPrivasi = {
     },
     {
       jenis: 'p',
-      teks: '**Technical data collected automatically:** `[PERLU DATA RISE: konfirmasi data teknis yang dikumpulkan, misalnya alamat IP, jenis peramban, halaman yang dikunjungi, serta apakah memakai cookie atau layanan analitik (mis. Google Analytics). Sesuaikan bagian ini dengan konfigurasi situs yang sebenarnya.]`',
+      teks: '**Technical data collected automatically:** When you open this website, our server records common technical data, such as your IP address, browser type, time of access, and the pages you open, to keep the website secure and performing well. We do not use analytics or advertising services that track you.',
     },
     {
       jenis: 'p',
@@ -78,7 +76,7 @@ export const kebijakanPrivasiEn: KebijakanPrivasi = {
     },
     {
       jenis: 'p',
-      teks: '`[PERLU DATA RISE: konfirmasi bila data juga dipakai untuk mengirim newsletter atau Insight. Bila ya, perlu persetujuan terpisah dan tambahan opsi berhenti berlangganan.]`',
+      teks: 'We do not use your data to send newsletters or marketing material without your separate consent.',
     },
     { jenis: 'p', teks: 'We do not sell your personal data.' },
     { jenis: 'h2', teks: '4. Legal basis for processing' },
@@ -86,29 +84,25 @@ export const kebijakanPrivasiEn: KebijakanPrivasi = {
       jenis: 'p',
       teks: 'We process your data based on the **valid consent** you give by ticking the consent box on the form. For follow-up communication in exploring or carrying out a working relationship, the basis for processing may also be **performance of a contract** or **legitimate interest**, as permitted by the PDP Law.',
     },
-    {
-      jenis: 'p',
-      teks: '`[PERLU DATA RISE: penasihat hukum perlu mengonfirmasi dasar pemrosesan yang paling tepat untuk setiap tujuan]`',
-    },
     { jenis: 'h2', teks: '5. Who may receive your data' },
     { jenis: 'p', teks: 'Your data may be accessed by:' },
     {
       jenis: 'ul',
       butir: [
         'Authorized RISE staff who handle consultation requests (Admins);',
-        'Technology service providers that help us operate the website, such as hosting, email, and analytics `[PERLU DATA RISE: nama penyedia layanan]`;',
+        'Technology service providers that help us operate the website, such as hosting, email, and analytics;',
         'Public authorities, where required by law.',
       ],
     },
     { jenis: 'p', teks: 'Service providers may only use the data for the purposes we specify.' },
     {
       jenis: 'p',
-      teks: '`[PERLU DATA RISE: apakah data disimpan atau diproses di luar wilayah Indonesia? Bila ya, jelaskan.]`',
+      teks: 'Data may be stored or processed by technology service providers inside or outside Indonesia. Where it is outside Indonesia, we ensure a level of data protection that is equal to or higher than required by the PDP Law.',
     },
     { jenis: 'h2', teks: '6. Retention period' },
     {
       jenis: 'p',
-      teks: 'Lead data is kept for `[PERLU DATA RISE: masa simpan, misalnya 24 bulan sejak kontak terakhir]` or for as long as needed for the purposes above. After that, we delete or anonymize the data, unless regulations require us to keep it longer.',
+      teks: 'Lead data is kept for 24 months from the last contact or for as long as needed for the purposes above. After that, we delete or anonymize the data, unless regulations require us to keep it longer.',
     },
     { jenis: 'h2', teks: '7. Data security' },
     {
@@ -117,11 +111,7 @@ export const kebijakanPrivasiEn: KebijakanPrivasi = {
     },
     {
       jenis: 'p',
-      teks: 'In the event of a personal data protection failure, we will notify you and the relevant authority in accordance with the PDP Law.',
-    },
-    {
-      jenis: 'p',
-      teks: '`[PERLU DATA RISE: penasihat hukum perlu memastikan rincian prosedur dan tenggat pemberitahuan sesuai ketentuan yang berlaku]`',
+      teks: 'In the event of a personal data protection failure, we will notify you and the relevant authority in writing within 3 x 24 hours, in accordance with the PDP Law.',
     },
     { jenis: 'h2', teks: '8. Your rights as a data subject' },
     { jenis: 'p', teks: 'Under the PDP Law, you have the right to:' },
@@ -139,13 +129,13 @@ export const kebijakanPrivasiEn: KebijakanPrivasi = {
     },
     {
       jenis: 'p',
-      teks: '**How to exercise your rights:** send a request to `[PERLU DATA RISE: email privasi]` stating the name and email address you used on the form. We will respond within `[PERLU DATA RISE: jangka waktu, usulan: 3 x 24 jam untuk konfirmasi dan paling lambat 14 hari kerja untuk pelaksanaan]`.',
+      teks: '**How to exercise your rights:** send a request to business@rise-reformia.id stating the name and email address you used on the form. We will act on your request within 3 x 24 hours of receiving it, in accordance with the PDP Law.',
     },
     { jenis: 'p', teks: 'Withdrawing consent does not affect processing that took place before the withdrawal.' },
     { jenis: 'h2', teks: '9. Cookies' },
     {
       jenis: 'p',
-      teks: '`[PERLU DATA RISE: jelaskan jenis cookie yang dipakai situs dan cara mengaturnya. Bila memakai cookie non-esensial, perlu banner persetujuan. Isi setelah developer mengonfirmasi cookie dan alat analitik yang dipakai.]`',
+      teks: 'This website does not use cookies for analytics or advertising, and regular visitors do not receive cookies from us. Cookies are only used to keep the RISE team signed in to the website management pages, and they are needed for that feature to work. You can delete or block cookies through your browser settings.',
     },
     { jenis: 'h2', teks: '10. Links to other websites' },
     {
@@ -161,7 +151,7 @@ export const kebijakanPrivasiEn: KebijakanPrivasi = {
     { jenis: 'p', teks: 'Questions or requests about personal data can be sent to:' },
     {
       jenis: 'ul',
-      butir: ['Email: `[PERLU DATA RISE: email privasi]`', 'Address: `[PERLU DATA RISE: alamat]`'],
+      butir: ['Email: business@rise-reformia.id', 'Address: Ged. Bintaro Business Center, Jl. RC Veteran No. 1-i, RT 001/RW 003, Kel. Bintaro, Kec. Pesanggrahan, Jakarta Selatan 12330'],
     },
   ],
 }

@@ -191,7 +191,6 @@ export const umumEn: typeof umum = {
     sukses: {
       judul: 'Thank you, we have received your request.',
       isi: 'We will contact you by email.',
-      penandaWaktu: 'PERLU DATA RISE: waktu respons, usulan: dalam 1 hari kerja',
       penutup: 'Need a faster response? Connect with RISE on WhatsApp.',
       tombolWhatsapp: 'Chat on WhatsApp',
       kembali: 'Back to home',

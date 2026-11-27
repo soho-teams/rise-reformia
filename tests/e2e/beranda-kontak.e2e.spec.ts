@@ -93,6 +93,7 @@ test.describe('Beranda, Kontak, dan Kebijakan Privasi', () => {
     const sukses = page.getByRole('status').filter({ hasText: 'Terima kasih' })
     await expect(sukses).toContainText('Terima kasih, permintaan Anda sudah kami terima.')
     await expect(sukses.getByRole('link', { name: 'Kembali ke Beranda' })).toHaveAttribute('href', '/')
+    await expect(sukses).not.toContainText('PERLU DATA')
   })
 
   test('form Kontak menerima Layanan dari CTA, menampilkan kontak langsung, dan menautkan Kebijakan Privasi', async ({
@@ -109,9 +110,10 @@ test.describe('Beranda, Kontak, dan Kebijakan Privasi', () => {
     await page.getByRole('form', { name: 'Formulir konsultasi' }).getByRole('link', { name: 'Kebijakan Privasi' }).click()
     await expect(page).toHaveURL('/kebijakan-privasi')
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Kebijakan Privasi')
-    // Selama teksnya draf, halaman diberi catatan draf dan tidak boleh diindeks.
-    await expect(page.getByRole('note')).toContainText('DRAF')
-    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/)
+    // Teks final (disetujui RISE): tanpa catatan draf dan tanpa penanda data.
+    await expect(page.getByRole('main')).not.toContainText('DRAF')
+    await expect(page.getByRole('main')).not.toContainText('PERLU DATA')
+    await expect(page.getByRole('main')).toContainText('PT Reformia Inspirasi Semesta')
   })
 
   test('Kebijakan Privasi merespons 200 dan ditautkan dari footer', async ({ page }) => {

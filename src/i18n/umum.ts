@@ -200,9 +200,7 @@ export const umum = {
     labelHoneypot: 'Situs web',
     sukses: {
       judul: 'Terima kasih, permintaan Anda sudah kami terima.',
-      // Waktu respons belum ditetapkan RISE; jangan menjanjikan durasi sampai ada datanya.
       isi: 'Kami akan menghubungi Anda melalui email.',
-      penandaWaktu: 'PERLU DATA RISE: waktu respons, usulan: dalam 1 hari kerja',
       penutup: 'Perlu respons segera? Mari terhubung dengan RISE melalui WhatsApp.',
       tombolWhatsapp: 'Chat via WhatsApp',
       kembali: 'Kembali ke Beranda',
