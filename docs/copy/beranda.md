@@ -55,7 +55,7 @@ Tautan: Lihat Layanan → `/layanan/konsultasi-bisnis`
 ### Kartu 4: Training & Pengembangan
 Judul kartu: Training & Pengembangan
 Deskripsi: Pelatihan dan program pengembangan kompetensi karyawan yang dirancang sesuai kebutuhan organisasi Anda.
-Tautan: Lihat Layanan → `/layanan/training-pengembangan`
+Tautan: Lihat Layanan → `/layanan/pelatihan-pengembangan`
 
 ## Persoalan yang sering kami temui
 

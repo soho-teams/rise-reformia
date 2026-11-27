@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import type { ReactNode } from 'react'
 
-type Varian = 'utama' | 'garis' | 'teks' | 'terang' | 'whatsapp'
+type Varian = 'utama' | 'aksen' | 'garis' | 'teks' | 'terang' | 'whatsapp'
 
 /** Kelas tombol untuk elemen selain tautan, misalnya `<button type="submit">`. */
 export const kelasTombol = (varian: Varian = 'utama', besar = false) =>

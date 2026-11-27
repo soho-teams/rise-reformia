@@ -59,49 +59,49 @@ Catatan pakai:
 
 ## 4. Palet warna dan kontras WCAG AA
 
+**Revisi 27 November 2026 (SOH-352).** Palet mengikuti desain redesign `docs/rise-reformia.pen`: navy sebagai warna dasar header, hero, dan footer; aksen kuning untuk CTA; latar putih dengan seksi abu-biru muda. Biru laut tetap warna primer (tautan, ikon). Logo tidak berubah; varian `logo/rise-logo-horizontal-on-dark.svg` (tulisan putih, matahari amber) dipakai di header navy dan footer.
+
 Rasio dihitung dengan rumus luminans relatif WCAG 2.x. Target AA: 4,5:1 untuk teks biasa, 3:1 untuk teks besar (18,66 px tebal atau 24 px) dan komponen UI.
 
-**Primer: biru laut**
+**Primer: biru laut, dan navy**
 
 | Token | Hex | Pasangan | Rasio |
 |---|---|---|---|
 | `--color-primary` | #1F6FB2 | teks putih di atasnya (tombol) | 5,28 |
-| | | sebagai teks/tautan di `--color-bg` #FBF8F3 | 4,99 |
-| | | sebagai teks di putih | 5,28 |
-| | | sebagai teks di `--color-primary-soft` #E7F0F8 | 4,58 |
+| | | sebagai teks/tautan di `--color-surface-alt` #F4F7FA | 4,91 |
+| | | sebagai teks di `--color-primary-soft` #E8F1F8 | 4,62 |
 | `--color-primary-hover` | #185A91 | teks putih | 7,22 |
-| `--color-dark-bg` | #123A66 (navy) | teks `--color-text-inverse` #FBF8F3 | 10,88 |
-| | | teks putih | 11,52 |
-| `--color-text-muted-on-dark` | #D3DEEC | teks sekunder di `--color-dark-bg` (footer, seksi navy) | 8,46 |
-| `--color-line-on-dark` | #4A6890 | hanya garis pemisah dekoratif di `--color-dark-bg` | 2,02 (tidak untuk teks atau batas komponen) |
+| `--color-navy` / `--color-dark-bg` | #0E2A4A | teks putih | 14,50 |
+| `--color-navy-2` | #123A66 | teks putih | 11,52 |
+| `--color-heading` | #0E2A4A | judul di `--color-surface-alt` | 13,48 |
+| `--color-text-muted-on-dark` | #B7BFC9 | teks sekunder di navy | 7,81 |
+| `--color-line-on-dark` | #2B4360 | hanya garis pemisah dekoratif di navy | 1,43 (tidak untuk teks atau batas komponen) |
 | `--color-whatsapp` | #128C7E | ikon putih tombol WhatsApp mengambang, dengan border putih 2 px | 4,14 (lolos 3:1 untuk ikon/komponen UI; jangan untuk teks kecil) |
 | `--color-whatsapp-tombol` | #0F7A6E | tombol berteks "Chat via WhatsApp", teks putih | 5,21 |
 
-**Sekunder: amber** (matahari terbit; aksen, bukan teks di latar terang)
+Teks putih transparan di atas navy (dipakai desain untuk teks sekunder) tetap lolos AA sampai opasitas 50% (4,68); di bawah itu jangan dipakai untuk teks.
+
+**Aksen: kuning** (CTA; bukan teks di latar terang)
 
 | Token | Hex | Pasangan | Rasio | Catatan |
 |---|---|---|---|---|
-| `--color-secondary` | #FFA500 | teks `--color-on-secondary` #1F2A2B di atasnya | 7,47 | tombol sekunder: lolos AA |
-| | | di atas putih | 1,97 | **gagal**, jangan dipakai sebagai teks atau ikon penting di latar terang |
-| | | di atas `--color-bg` | 1,86 | **gagal**, sama seperti di atas |
-| | | di atas `--color-dark-bg` | 5,83 | lolos AA, aman untuk teks/ikon di latar gelap |
-| | | di atas `--color-primary` | 2,68 | **gagal**, hanya untuk elemen dekoratif |
+| `--color-secondary` / `--color-accent` | #F2B544 | teks navy `--color-on-secondary` di atasnya | 7,92 | tombol aksen: lolos AA |
+| | | di atas navy | 7,92 | lolos, aman untuk teks/ikon di latar gelap (eyebrow, angka) |
+| | | di atas putih | 1,83 | **gagal**, jangan dipakai sebagai teks atau ikon penting di latar terang |
+| `--color-secondary-hover` | #E3A32C | teks navy di atasnya | 6,59 | |
 
-`--color-accent` terakota #B4531F: teks di putih 5,00 dan di `--color-bg` 4,72 (lolos). Di `--color-surface-alt` hanya 4,22, jadi **jangan dipakai sebagai teks di sana**. Pakai hemat (sorotan, angka statistik).
-
-**Netral (hangat)**
+**Netral**
 
 | Token | Hex | Pasangan | Rasio |
 |---|---|---|---|
-| `--color-text` | #1F2A2B | di `--color-bg` #FBF8F3 | 13,92 |
-| | | di putih | 14,74 |
-| `--color-text-muted` | #5B6665 | di `--color-bg` | 5,61 |
-| | | di putih | 5,94 |
-| | | di `--color-surface-alt` #F1EBE0 | 5,01 |
-| `--color-border-strong` | #8C8578 | batas input/komponen di `--color-bg` | 3,45 (lolos 3:1 untuk UI) |
-| `--color-border` | #D9D1C3 | hanya pemisah dekoratif | 1,43 (tidak untuk batas komponen) |
+| `--color-text` | #14202B | di putih | 16,52 |
+| | | di `--color-surface-alt` #F4F7FA | 15,36 |
+| `--color-text-muted` | #5B6670 | di putih | 5,87 |
+| | | di `--color-surface-alt` | 5,46 |
+| `--color-border-strong` | #8A95A0 | batas input/komponen di putih | 3,05 (lolos 3:1 untuk UI; **jangan untuk teks**, desain memakainya untuk label kecil, ganti dengan `--color-text-muted`) |
+| `--color-border` | #DCE3EA | hanya pemisah dekoratif | 1,29 (tidak untuk batas komponen) |
 
-Tokens lain: `--color-bg` #FBF8F3 (latar halaman), `--color-surface` #FFFFFF (kartu), `--color-surface-alt` #F1EBE0 (seksi selang-seling).
+Tokens lain: `--color-bg` dan `--color-surface` #FFFFFF (latar halaman dan kartu), `--color-surface-alt` #F4F7FA (seksi selang-seling).
 
 **Status** (warna teks di atas latar tint-nya)
 
@@ -112,7 +112,7 @@ Tokens lain: `--color-bg` #FBF8F3 (latar halaman), `--color-surface` #FFFFFF (ka
 | Galat | #B3261E | #FDECEA | 5,72 | 6,54 |
 | Info | #1F5F9E | #E8F1FA | 5,77 | 6,59 |
 
-Semua pasangan yang dipakai sebagai teks di atas lolos AA, kecuali yang ditandai gagal (amber di latar terang), yang memang tidak diperuntukkan sebagai teks. Fokus keyboard: cincin 2 px `--color-focus-ring` (biru laut) dengan offset 2 px; di latar gelap pakai `--color-focus-ring-on-dark` (amber).
+Semua pasangan yang dipakai sebagai teks di atas lolos AA, kecuali yang ditandai gagal (amber di latar terang), yang memang tidak diperuntukkan sebagai teks. Fokus keyboard: cincin 2 px `--color-focus-ring` (biru laut) dengan offset 2 px; di latar gelap pakai `--color-focus-ring-on-dark` (kuning aksen).
 
 ## 5. Tipografi
 

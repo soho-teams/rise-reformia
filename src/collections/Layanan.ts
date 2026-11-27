@@ -40,12 +40,24 @@ export const Layanan: CollectionConfig = {
   ],
 }
 
-/** Membuat entri Layanan yang belum ada. Aman dijalankan berulang. */
+/**
+ * Membuat entri Layanan yang belum ada. Aman dijalankan berulang, juga bersamaan: worker build
+ * Next.js menginisialisasi Payload secara paralel, jadi entri yang sama bisa dibuat dua proses.
+ */
 export async function pastikanLayanan(payload: Payload): Promise<void> {
   const nama = getMessages().layanan
-  const { docs } = await payload.find({ collection: 'layanan', limit: SLUG_LAYANAN.length, pagination: false })
-  const ada = new Set(docs.map((d) => d.slug))
+  const slugAda = async () => {
+    const { docs } = await payload.find({ collection: 'layanan', limit: SLUG_LAYANAN.length, pagination: false })
+    return new Set(docs.map((d) => d.slug))
+  }
+  const ada = await slugAda()
   for (const [urutan, slug] of SLUG_LAYANAN.entries()) {
-    if (!ada.has(slug)) await payload.create({ collection: 'layanan', data: { slug, nama: nama[slug], urutan } })
+    if (ada.has(slug)) continue
+    try {
+      await payload.create({ collection: 'layanan', data: { slug, nama: nama[slug], urutan } })
+    } catch (err) {
+      // Slug unik: bila proses lain lebih dulu membuatnya, entri sudah ada dan itu yang dicari.
+      if (!(await slugAda()).has(slug)) throw err
+    }
   }
 }

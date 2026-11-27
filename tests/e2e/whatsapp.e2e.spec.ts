@@ -50,7 +50,8 @@ test.describe('Tombol WhatsApp mengambang', () => {
         'https://wa.me/6281234567890?text=Halo%20RISE%2C%20saya%20ingin%20konsultasi%20%26%20bertanya.',
       )
     }
-    await expect(page.getByRole('contentinfo')).toContainText('WhatsApp +62 812-3456-7890')
+    // Footer redesign (SOH-352) tidak memuat nomor WhatsApp; nomor tampil lewat tombol ini dan halaman Kontak.
+    await expect(page.getByRole('contentinfo')).not.toContainText('812-3456-7890')
 
     // Bisa dijangkau keyboard: tautan biasa tanpa tabindex negatif.
     await page.getByRole('link', { name: 'Hubungi RISE lewat WhatsApp' }).focus()

@@ -1,29 +1,36 @@
 import Image from 'next/image'
 import Link from 'next/link'
 
-import { getMessages } from '@/i18n'
+import { getMessages, type Locale } from '@/i18n'
+import logoGelap from '../../docs/brand/logo/rise-logo-horizontal-on-dark.svg'
 import logo from '../../docs/brand/logo/rise-logo-horizontal.svg'
-import { RUTE } from '@/situs/rute'
+import { rute } from '@/situs/rute'
 import { NavUtama } from './NavUtama'
 import { PemantauGulir } from './PemantauGulir'
-import { kelasTombol } from './Tombol'
+import { PemilihBahasa } from './PemilihBahasa'
 
-const t = getMessages().layout
-
-export function Header() {
+/**
+ * Header situs. Di puncak halaman berlatar navy; setelah digulir menjadi bar putih yang lebih
+ * pendek (PemantauGulir mengisi data-digulir). Kedua logo dirender, CSS memilih yang terlihat.
+ */
+export function Header({ locale }: { locale: Locale }) {
+  const t = getMessages(locale).layout
+  const r = rute(locale)
   return (
     <header className="header">
       <PemantauGulir />
       <div className="wadah header__isi">
-        <Link href={RUTE.beranda} aria-label={t.logoLabel} className="header__logo">
-          <Image src={logo} alt="" height={25} priority />
+        <Link href={r.beranda} aria-label={t.logoLabel} className="header__logo">
+          <Image src={logoGelap} alt="" height={30} priority className="header__logo-gelap" />
+          <Image src={logo} alt="" height={30} priority className="header__logo-terang" />
         </Link>
-        <NavUtama />
-        {/* CTA selalu terlihat di semua lebar layar; di ponsel memakai label pendek. */}
-        <Link href={RUTE.kontak} className={`${kelasTombol('utama')} header__cta`}>
-          <span className="header__cta-panjang">{t.cta}</span>
-          <span className="header__cta-pendek">{t.ctaPendek}</span>
-        </Link>
+        <NavUtama locale={locale} />
+        <div className="header__kanan">
+          <PemilihBahasa locale={locale} />
+          <Link href={r.kontak} className="tombol header__cta">
+            {t.ctaHeader}
+          </Link>
+        </div>
       </div>
     </header>
   )

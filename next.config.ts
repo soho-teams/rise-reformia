@@ -18,6 +18,8 @@ const nextConfig: NextConfig = {
         destination: 'https://rise-reformia.id/:path*',
         permanent: true,
       },
+      // Slug lama Layanan sebelum redesign (SOH-352).
+      { source: '/layanan/training-pengembangan', destination: '/layanan/pelatihan-pengembangan', permanent: true },
     ]
   },
   images: {

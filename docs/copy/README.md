@@ -1,6 +1,6 @@
 # Copy Website RISE (SOH-142)
 
-**Status: menunggu persetujuan RISE.** Seluruh naskah adalah draf dari Soho Digital. Belum ada yang disetujui RISE. Naskah belum boleh dianggap final sampai RISE menyetujui dan semua `[PERLU DATA RISE]` terisi.
+**Sumber copy sekarang adalah desain final `docs/rise-reformia.pen` (SOH-351).** File di bawah diperbarui per halaman saat halaman itu di-redesign; sampai saat itu isinya masih copy lama. Status lama: menunggu persetujuan RISE. Seluruh naskah adalah draf dari Soho Digital. Belum ada yang disetujui RISE. Naskah belum boleh dianggap final sampai RISE menyetujui dan semua `[PERLU DATA RISE]` terisi.
 
 Bahasa: Indonesia, register persuasif-semiformal, sapaan "Anda". Istilah mengikuti `CONTEXT.md` (Klien, Lead, Layanan, Insight, Konsultan, dst.).
 
@@ -11,9 +11,9 @@ Bahasa: Indonesia, register persuasif-semiformal, sapaan "Anda". Istilah mengiku
 | `beranda.md` | Beranda | `/` | Hero dengan 3 opsi headline |
 | `tentang-kami.md` | Tentang Kami | `/tentang-kami` | Visi, misi, nilai berstatus usulan |
 | `layanan-konsultasi-manajemen.md` | Konsultasi Manajemen | `/layanan/konsultasi-manajemen` | |
-| `layanan-psikologi-industri-organisasi.md` | Psikologi Industri & Organisasi | `/layanan/psikologi-industri-organisasi` | |
+| `layanan-psikologi-industri-organisasi.md` | Jasa Psikologi Industri & Organisasi | `/layanan/psikologi-industri-organisasi` | |
 | `layanan-konsultasi-bisnis.md` | Konsultasi Bisnis | `/layanan/konsultasi-bisnis` | |
-| `layanan-training-pengembangan.md` | Training & Pengembangan | `/layanan/training-pengembangan` | |
+| `layanan-pelatihan-pengembangan.md` | Pelatihan & Pengembangan | `/layanan/pelatihan-pengembangan` | |
 | `kontak.md` | Kontak | `/kontak` | Form, error, konfirmasi, pesan WhatsApp |
 | `kebijakan-privasi.md` | Kebijakan Privasi | `/kebijakan-privasi` | **DRAF, perlu ditinjau RISE dan penasihat hukum** |
 | `global.md` | Navigasi, footer, 404, tombol CTA, halaman Insight | komponen bersama | |

@@ -1,16 +1,16 @@
-import { getMessages } from '@/i18n'
+import { getMessages, type Locale } from '@/i18n'
 import { pengaturanSitusHalaman } from '@/situs/pengaturan'
 import { tautanWhatsapp } from '@/situs/telepon'
 
 /** Tombol chat WhatsApp di pojok kanan bawah semua halaman publik. Tidak tampil bila nomor kosong. */
-export async function TombolWhatsapp() {
+export async function TombolWhatsapp({ locale }: { locale: Locale }) {
   const { whatsapp, pesanWhatsapp } = await pengaturanSitusHalaman()
   if (!whatsapp) return null
   return (
     <a
       href={tautanWhatsapp(whatsapp, pesanWhatsapp)}
       className="tombol-whatsapp"
-      aria-label={getMessages().layout.tombolWhatsapp}
+      aria-label={getMessages(locale).layout.tombolWhatsapp}
       target="_blank"
       rel="noopener"
     >

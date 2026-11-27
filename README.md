@@ -42,6 +42,15 @@ Di Seam 2, project `setup` (`tests/e2e/pengguna-pertama.setup.ts`) membuat Admin
 
 Kedua seam memakai `TEST_DATABASE_URL` (bawaan: `postgres://rise:rise@localhost:5432/rise_test`). **Isi database ini dihapus setiap kali tes berjalan**, jadi jangan arahkan ke database dev atau produksi. Sekali saja sebelum `test:e2e` pertama, jalankan `pnpm exec playwright install chromium`.
 
+## Dua bahasa (ID dan EN)
+
+Situs publik tersedia dalam bahasa Indonesia (tanpa awalan URL) dan Inggris (di bawah `/en`, dengan segmen dan slug terjemahan, misalnya `/en/services/management-consulting`).
+
+- **Rute**: setiap bahasa punya root layout sendiri, `src/app/(frontend)/(id)/` dan `src/app/(frontend)/(en)/en/`, supaya `<html lang>` benar sejak HTML pertama. File rute di sana tipis: implementasi halaman ada di `src/halaman/` dan menerima prop `locale`. Halaman baru berarti dua file rute (satu per bahasa) yang memanggil komponen yang sama.
+- **URL**: satu-satunya pemetaan ID↔EN ada di `src/situs/rute.ts`. Pakai `rute(locale)` untuk semua tautan internal; `padanan()` dipakai tombol bahasa, dan `metadataHalaman()` memakainya untuk `hreflang` (id, en, x-default=id). Parameter query (`?kategori=`, `?layanan=`) selalu memakai slug Layanan internal.
+- **Teks**: kamus per bahasa di `src/i18n` (`id.ts`, `en.ts`, teks umum `umum.ts` dan `umum.en.ts`) dengan bentuk yang sama, jadi TypeScript menolak kunci yang terlewat. Draf terjemahan Inggris ditandai `PERLU TINJAUAN RISE` sampai ditinjau tim RISE.
+- Bahasa hanya dipilih lewat tombol ID/EN: tidak ada redirect otomatis dari `Accept-Language` dan tidak ada cookie.
+
 ## Lead (permintaan konsultasi)
 
 Form di `/kontak` mengirim lewat server action ke `submitLead` (`src/lead/submitLead.ts`), satu-satunya pintu masuk Lead: validasi, honeypot, rate limit 5 kiriman per IP per 10 menit, simpan, lalu notifikasi lewat `LeadNotifier`. Notifikasi memakai SMTP dari variabel `SMTP_*` (lihat `.env.example`) dan dikirim ke email tujuan yang diatur Admin di global **Pengaturan Situs**. Bila SMTP belum diatur atau gagal, Lead tetap tersimpan dengan status notifikasi `gagal`. Hanya Admin yang bisa melihat Lead. Rate limit membaca IP dari header `X-Real-IP`, jadi reverse proxy produksi wajib mengisinya dengan IP asli pengunjung (SOH-146); tanpa itu semua kiriman dianggap dari satu IP.
@@ -61,7 +70,7 @@ Tombol Pratinjau di admin membuka `/next/pratinjau?slug=...`. Rute ini hanya men
 ## SEO
 
 - Metadata halaman dibuat lewat `metadataHalaman()` (`src/situs/metadata.ts`): judul, deskripsi, URL kanonis, Open Graph, dan Twitter Card. Halaman tanpa gambar sendiri memakai `public/brand/og-rise.png` (sumbernya `docs/brand/og-bawaan.html`).
-- `sitemap.xml` dibuat per permintaan dan memuat halaman statis serta Insight terbit. Tambahkan halaman baru ke `HALAMAN_STATIS` di `src/app/(frontend)/sitemap.ts`.
+- `sitemap.xml` dibuat per permintaan dan memuat halaman statis serta Insight terbit dalam kedua bahasa, masing-masing dengan pasangan `hreflang`. Tambahkan halaman baru ke `halamanStatis()` di `src/app/(frontend)/sitemap.ts`.
 - `robots.txt` (`src/app/robots.ts`) memblokir `/admin`, `/api`, dan `/next`.
 - JSON-LD ada di `src/situs/jsonLd.ts`: Organization di Beranda, Article dan BreadcrumbList di detail Insight.
 - `SITE_URL` menentukan domain kanonis. Staging mengisi `SITE_NOINDEX=true` saat build dan saat server berjalan (halaman statis membacanya saat build; robots, sitemap, dan halaman dinamis saat berjalan), sehingga semua halaman diberi `noindex` dan `robots.txt` memblokir semuanya. `www.rise-reformia.id` diarahkan permanen ke `rise-reformia.id` (`next.config.ts`).

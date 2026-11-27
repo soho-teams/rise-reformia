@@ -1,6 +1,7 @@
 import type { SerializedEditorState } from '@payloadcms/richtext-lexical/lexical'
 
-import { getMessages } from '@/i18n'
+import { getMessages, LOCALE_INTL, type Locale } from '@/i18n'
+import { slugLayananValid } from '@/layanan'
 import type { Layanan, Media } from '@/payload-types'
 
 export type UkuranGambar = 'kartu' | 'sampul' | 'og'
@@ -20,21 +21,21 @@ export function waktuBaca(isi: SerializedEditorState | null | undefined): number
   return Math.max(1, Math.ceil(kata / KATA_PER_MENIT))
 }
 
-const formatTanggal = new Intl.DateTimeFormat('id-ID', {
-  day: 'numeric',
-  month: 'long',
-  year: 'numeric',
-  timeZone: 'Asia/Jakarta',
-})
+const formatTanggal = (locale: Locale) =>
+  new Intl.DateTimeFormat(LOCALE_INTL[locale], { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Jakarta' })
 
-export const tanggalTerbit = (iso: string | null | undefined): string => (iso ? formatTanggal.format(new Date(iso)) : '')
+export const tanggalTerbit = (iso: string | null | undefined, locale: Locale): string =>
+  iso ? formatTanggal(locale).format(new Date(iso)) : ''
 
 /** Baris keterangan di bawah judul: penulis, tanggal terbit, dan keterangan lain bila ada. */
-export const barisMeta = (...bagian: (string | false | null | undefined)[]): string =>
-  [getMessages().insight.penulis, ...bagian].filter(Boolean).join(' · ')
+export const barisMeta = (locale: Locale, ...bagian: (string | false | null | undefined)[]): string =>
+  [getMessages(locale).insight.penulis, ...bagian].filter(Boolean).join(' · ')
 
-export const namaKategori = (kategori: number | Layanan | null | undefined): string =>
-  typeof kategori === 'object' && kategori ? kategori.nama : ''
+/** Nama Kategori Insight dalam bahasa halaman; nama di CMS hanya cadangan untuk slug yang tidak dikenal. */
+export function namaKategori(kategori: number | Layanan | null | undefined, locale: Locale): string {
+  if (typeof kategori !== 'object' || !kategori) return ''
+  return slugLayananValid(kategori.slug) ? getMessages(locale).layanan[kategori.slug] : kategori.nama
+}
 
 /** Gambar dari relasi upload (butuh depth >= 1); `ukuran` memilih turunan yang dibuat saat unggah. */
 export function gambar(media: number | Media | null | undefined, ukuran: UkuranGambar) {
