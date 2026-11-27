@@ -4366,10 +4366,30 @@ a.paginasi__butir:hover {
   letter-spacing: -0.02em;
 }
 
+/* Teks miring di dalam kutipan dipakai sebagai sumbernya, misalnya "— Jim Collins, Good to Great". */
+.badan-artikel .prosa blockquote em {
+  display: inline-block;
+  margin-top: var(--space-3);
+  color: var(--color-text-muted);
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  font-style: normal;
+  font-weight: var(--weight-medium);
+  letter-spacing: 0;
+}
+
 .badan-artikel .prosa img {
   width: 100%;
   height: auto;
   border-radius: var(--radius-lg);
+}
+
+/* Paragraf yang seluruhnya miring tepat setelah gambar menjadi keterangan gambar. */
+.badan-artikel .prosa :is(picture, img) + p:has(> em:only-child) {
+  margin-top: calc(var(--space-2) - var(--space-5));
+  color: var(--color-text-muted);
+  font-size: 0.8125rem;
+  line-height: 1.5;
 }
 
 .referensi-artikel {
