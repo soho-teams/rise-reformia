@@ -1,8 +1,8 @@
 /**
  * Mengisi artikel Insight "Membangun High Performance Organization" dari desain
  * (scripts/data/insight-hpo.ts) ke website yang sedang berjalan, lewat REST API dengan akun
- * Editor atau Admin. Artikel terbit sebagai Artikel Pilihan. Bila judulnya sudah ada, skrip
- * berhenti tanpa mengubah apa pun, jadi aman dijalankan ulang.
+ * Editor atau Admin. Artikel terbit sebagai Artikel Pilihan. Bila judulnya sudah ada, skrip hanya
+ * melengkapi Versi ponsel diagram bila belum ada (SOH-359), jadi aman dijalankan ulang.
  *
  *   SITUS=https://rise-reformia.vercel.app EMAIL=... SANDI=... pnpm tsx scripts/isi-insight-hpo.ts
  */
@@ -66,6 +66,17 @@ async function unggah(token: string, berkas: string, alt: string, tipe: string) 
   return doc.id
 }
 
+/** Unggah diagram versi ponsel dan pasang sebagai Versi ponsel gambar diagram `idDiagram`. */
+async function pasangVersiPonsel(token: string, idDiagram: number) {
+  const ponsel = await unggah(token, A.diagram.berkasPonsel, A.diagram.alt, 'image/png')
+  await api(`/api/media/${idDiagram}`, {
+    method: 'PATCH',
+    token,
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ versiPonsel: ponsel }),
+  })
+}
+
 async function main() {
   if (!EMAIL || !SANDI) throw new Error('Isi EMAIL dan SANDI akun Editor atau Admin di website tujuan.')
   const { token } = await api<{ token: string }>('/api/users/login', {
@@ -74,13 +85,17 @@ async function main() {
     body: JSON.stringify({ email: EMAIL, password: SANDI }),
   })
 
-  const sudahAda = await api<{ totalDocs: number }>(
-    `/api/insight?where[judul][equals]=${encodeURIComponent(A.judul)}&draft=true&limit=1`,
+  const sudahAda = await api<{ docs: { isi: { root: { children: Node[] } } }[] }>(
+    `/api/insight?where[judul][equals]=${encodeURIComponent(A.judul)}&draft=true&limit=1&depth=0`,
     { token },
   )
-  if (sudahAda.totalDocs > 0) {
-    console.log(`Lewati (sudah ada): ${A.judul}`)
-    return
+  if (sudahAda.docs[0]) {
+    const diagram = sudahAda.docs[0].isi.root.children.find((n) => n.type === 'upload')?.value
+    if (typeof diagram !== 'number') return console.log(`Lewati (sudah ada, tanpa diagram): ${A.judul}`)
+    const { versiPonsel } = await api<{ versiPonsel: number | null }>(`/api/media/${diagram}?depth=0`, { token })
+    if (versiPonsel) return console.log(`Lewati (sudah ada): ${A.judul}`)
+    await pasangVersiPonsel(token, diagram)
+    return console.log(`Versi ponsel diagram ditambahkan: ${A.judul}`)
   }
 
   const { docs: layanan } = await api<{ docs: { id: number; slug: string }[] }>('/api/layanan?limit=10', { token })
@@ -89,6 +104,7 @@ async function main() {
 
   const sampul = await unggah(token, A.sampul.berkas, A.sampul.alt, 'image/jpeg')
   const diagram = await unggah(token, A.diagram.berkas, A.diagram.alt, 'image/png')
+  await pasangVersiPonsel(token, diagram)
 
   await api('/api/insight', {
     method: 'POST',

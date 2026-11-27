@@ -205,6 +205,10 @@ export interface Insight {
 export interface Media {
   id: number;
   alt: string;
+  /**
+   * Opsional. Gambar pengganti di layar ponsel (lebar sampai 640 px), misalnya diagram lebar yang disusun ulang ke bawah. Hanya dipakai di isi Insight.
+   */
+  versiPonsel?: (number | null) | Media;
   prefix?: string | null;
   _objectKey?: string | null;
   updatedAt: string;
@@ -520,6 +524,7 @@ export interface LayananSelect<T extends boolean = true> {
  */
 export interface MediaSelect<T extends boolean = true> {
   alt?: T;
+  versiPonsel?: T;
   prefix?: T;
   _objectKey?: T;
   updatedAt?: T;

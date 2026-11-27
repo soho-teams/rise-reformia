@@ -99,7 +99,8 @@ export async function insightMenurutSlug(locale: Locale, slug: string) {
     draft: pratinjau,
     user,
     limit: 1,
-    depth: 1,
+    // 2 agar Versi ponsel gambar di dalam isi ikut terbaca (lihat IsiInsight).
+    depth: 2,
   })
   const insight = docs[0]
   return { insight, pratinjau, slug: insight ? await slugPerBahasa(insight.id) : {} }
