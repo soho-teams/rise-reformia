@@ -19,6 +19,18 @@ export const Media: CollectionConfig = {
       type: 'text',
       required: true,
     },
+    {
+      name: 'versiPonsel',
+      label: 'Versi ponsel',
+      type: 'upload',
+      relationTo: 'media',
+      admin: {
+        description:
+          'Opsional. Gambar pengganti di layar ponsel (lebar sampai 640 px), misalnya diagram lebar yang disusun ulang ke bawah. Hanya dipakai di isi Insight.',
+      },
+      // Gambar tidak bisa menjadi versi ponselnya sendiri.
+      filterOptions: ({ id }) => (id ? { id: { not_equals: id } } : true),
+    },
   ],
   upload: {
     mimeTypes: ['image/*'],

@@ -1,4 +1,3 @@
-import { RichText } from '@payloadcms/richtext-lexical/react'
 import { ArrowRight, BookOpen, ChevronRight } from 'lucide-react'
 import type { Metadata } from 'next'
 import Image from 'next/image'
@@ -11,6 +10,7 @@ import { TombolBagikan } from '@/components/insight/TombolBagikan'
 import { JsonLd } from '@/components/JsonLd'
 import { Prosa } from '@/components/Prosa'
 import { getMessages, LOCALES, type Locale } from '@/i18n'
+import { IsiInsight } from '@/insight/IsiInsight'
 import { insightMenurutSlug, insightTerkait, padananSlugInsight } from '@/insight/data'
 import { barisMeta, gambar, namaKategori, tanggalTerbit, waktuBaca } from '@/insight/tampilan'
 import { slugLayananValid } from '@/layanan'
@@ -150,7 +150,7 @@ export async function DetailInsight({ locale, params }: PropsDetailInsight & { l
           </aside>
           <div className="badan-artikel__isi">
             <Prosa>
-              <RichText data={insight.isi} disableContainer />
+              <IsiInsight isi={insight.isi} />
             </Prosa>
             {referensi.length > 0 && (
               <section aria-labelledby="judul-referensi" className="referensi-artikel">

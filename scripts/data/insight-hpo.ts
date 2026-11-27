@@ -4,6 +4,8 @@
 // Gambar:
 // - sampul-hpo.jpg: foto Unsplash photo-1582005450386-52b25f82d9bb, sama dengan sampul di desain.
 // - diagram-hpo.png: diagram empat elemen HPO, digambar ulang dari desain (2x, lebar 760 px).
+// - diagram-hpo-ponsel.png: diagram yang sama, tiga pilar disusun ke bawah untuk ponsel (2x, lebar
+//   360 px, SOH-359).
 
 export const INSIGHT_HPO = {
   judul: 'Membangun High Performance Organization di Era Industri 5.0',
@@ -16,6 +18,7 @@ export const INSIGHT_HPO = {
   },
   diagram: {
     berkas: 'diagram-hpo.png',
+    berkasPonsel: 'diagram-hpo-ponsel.png',
     // Diagram berupa gambar, jadi seluruh isinya ditulis di teks alternatif.
     alt: 'Diagram Organisasi Berkinerja Unggul. Tiga pilar ditopang oleh Keterlibatan Sumber Daya Manusia (People). Proses: KPI berupa ukuran hasil, ukuran yang benar, dan tepat waktu; karyawan berkinerja rendah dikelola dengan segera; menghidupkan nilai-nilai perusahaan; keselarasan dengan pembelajaran dan pengembangan; mendiferensiasikan kinerja tinggi dengan kinerja rendah. Komunikasi: dialog sepanjang tahun; feedback yang akurat dan adil; ekspektasi yang jelas; kinerja rendah terkelola; terbuka dan transparan; berpengetahuan luas dan atasan. Budaya: komunikasi dua arah; mengelola pengambilan risiko; nilai-nilai perusahaan adalah norma; memberikan penghargaan kepada yang unggul; mengelola kinerja adalah penting.',
     keterangan:
