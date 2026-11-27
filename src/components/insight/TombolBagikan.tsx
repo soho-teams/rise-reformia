@@ -52,7 +52,7 @@ export function TombolBagikan({ url, judul, locale }: { url: string; judul: stri
           </button>
         </li>
       </ul>
-      <p role="status" className="bagikan__status">
+      <p role="status" className="sr-only">
         {tersalin ? t.tersalin : ''}
       </p>
     </div>
