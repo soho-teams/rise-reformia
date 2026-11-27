@@ -1,8 +1,7 @@
-import config from '@payload-config'
 import type { MetadataRoute } from 'next'
-import { getPayload } from 'payload'
 
 import { getMessages, LOCALES, type Locale } from '@/i18n'
+import { semuaInsightTerbit } from '@/insight/data'
 import { SLUG_LAYANAN } from '@/layanan'
 import { alternatifBahasa, rute } from '@/situs/rute'
 import { urlAbsolut } from '@/situs/url'
@@ -24,26 +23,29 @@ const halamanStatis = (locale: Locale) => {
 }
 
 /** Entri sitemap dengan pasangan hreflang (xhtml:link) ke padanannya di bahasa lain. */
-const entri = (path: string, lastModified?: string): MetadataRoute.Sitemap[number] => ({
+const entri = (
+  path: string,
+  bahasa: Partial<Record<Locale, string>>,
+  lastModified?: string,
+): MetadataRoute.Sitemap[number] => ({
   url: urlAbsolut(path),
   lastModified,
   alternates: {
-    languages: Object.fromEntries(Object.entries(alternatifBahasa(path)).map(([l, p]) => [l, urlAbsolut(p)])),
+    languages: Object.fromEntries(Object.entries(bahasa).map(([l, p]) => [l, urlAbsolut(p)])),
   },
 })
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const payload = await getPayload({ config })
-  const { docs } = await payload.find({
-    collection: 'insight',
-    overrideAccess: false,
-    pagination: false,
-    depth: 0,
-    select: { slug: true, updatedAt: true },
-    sort: '-tanggalTerbit',
-  })
+  const insight = await semuaInsightTerbit()
   return LOCALES.flatMap((locale) => [
-    ...halamanStatis(locale).map((path) => entri(path)),
-    ...docs.flatMap(({ slug, updatedAt }) => (slug ? [entri(rute(locale).insightDetail(slug), updatedAt)] : [])),
+    ...halamanStatis(locale).map((path) => entri(path, alternatifBahasa(path))),
+    // Insight hanya masuk sitemap bahasa yang punya versinya; hreflang memakai slug tiap bahasa.
+    ...insight.flatMap(({ slug, updatedAt }) => {
+      if (!slug[locale]) return []
+      const bahasa = Object.fromEntries(
+        LOCALES.flatMap((l) => (slug[l] ? [[l, rute(l).insightDetail(slug[l])]] : [])),
+      ) as Partial<Record<Locale, string>>
+      return [entri(rute(locale).insightDetail(slug[locale]), bahasa, updatedAt)]
+    }),
   ])
 }
