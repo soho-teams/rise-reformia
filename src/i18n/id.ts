@@ -1,6 +1,6 @@
 import { beranda } from './halaman/beranda'
 import { kebijakanPrivasi } from './halaman/kebijakanPrivasi'
-import { halamanLayanan } from './halaman/layanan'
+import { halamanLayanan, layananBersama } from './halaman/layanan'
 import { tentangKami } from './halaman/tentangKami'
 import { umum } from './umum'
 
@@ -11,4 +11,5 @@ export const id = {
   tentangKami,
   kebijakanPrivasi,
   halamanLayanan,
+  layananBersama,
 }

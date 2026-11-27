@@ -1,18 +1,17 @@
+import { ArrowRight, Bookmark, Check, ChevronRight, Info, MessageCircle, Minus, Plus } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
+import { IKON } from '@/components/ikon'
 import { JsonLd } from '@/components/JsonLd'
-import { KartuInsightDoc } from '@/components/KartuInsightDoc'
 import { PenandaData } from '@/components/PenandaData'
-import { Tombol } from '@/components/Tombol'
-import { TombolChatWhatsapp } from '@/components/TombolChatWhatsapp'
 import { getMessages, type Locale } from '@/i18n'
-import { insightTerkait } from '@/insight/data'
 import { jsonLdLayanan, jsonLdRemah } from '@/situs/jsonLd'
 import { metadataHalaman } from '@/situs/metadata'
 import { pengaturanSitusHalaman } from '@/situs/pengaturan'
 import { rute, SLUG_URL_LAYANAN, slugLayananDariUrl } from '@/situs/rute'
+import { tautanWhatsapp } from '@/situs/telepon'
 import { situsTerindeks } from '@/situs/url'
 
 export type PropsLayanan = { params: Promise<{ slug: string }> }
@@ -26,26 +25,20 @@ export async function metadataLayanan(locale: Locale, { params }: PropsLayanan) 
   return metadataHalaman({ ...getMessages(locale).halamanLayanan[slug].meta, path: rute(locale).layananDetail(slug) })
 }
 
+const nomor = (i: number) => String(i + 1).padStart(2, '0')
+
+/** Halaman Layanan redesign (docs/rise-reformia.pen, SOH-354). */
 export async function HalamanLayanan({ locale, params }: PropsLayanan & { locale: Locale }) {
   const slug = slugLayananDariUrl(locale, (await params).slug)
   if (!slug) notFound()
   const pesan = getMessages(locale)
-  const umum = pesan.halamanLayananUmum
-  const r = rute(locale)
+  const b = pesan.layananBersama
   const t = pesan.halamanLayanan[slug]
   const nama = pesan.layanan[slug]
-  const [insight, kontak] = await Promise.all([insightTerkait(slug), pengaturanSitusHalaman()])
-  const tampilkanPenanda = !situsTerindeks()
-  const faq = t.faq.filter((f) => 'jawab' in f || tampilkanPenanda)
-
-  const aksi = (
-    <div className="hero-layanan__aksi">
-      <Tombol href={r.kontakLayanan(slug)} besar>
-        {pesan.layout.cta}
-      </Tombol>
-      <TombolChatWhatsapp locale={locale} nomor={kontak.whatsapp} pesan={t.pesanWhatsapp} varian="garis" besar />
-    </div>
-  )
+  const r = rute(locale)
+  const kontak = await pengaturanSitusHalaman()
+  const faq = t.faq.filter((f) => 'jawab' in f || !situsTerindeks())
+  const wa = kontak.whatsapp ? tautanWhatsapp(kontak.whatsapp, t.pesanWhatsapp) : undefined
 
   return (
     <>
@@ -58,119 +51,269 @@ export async function HalamanLayanan({ locale, params }: PropsLayanan & { locale
         ])}
       />
 
-      <section className="wadah hero-layanan">
-        <nav aria-label={umum.lokasiHalaman} className="remah">
-          <Link href={r.beranda}>{pesan.layout.nav.beranda}</Link>
-          <span aria-hidden="true">/</span>
-          <Link href={r.layanan}>{pesan.layout.nav.layanan}</Link>
-          <span aria-hidden="true">/</span>
-          <span aria-current="page">{nama}</span>
-        </nav>
-        <div className="hero-layanan__isi">
-          <div className="hero-layanan__teks">
-            <p className="pembuka__label">{nama}</p>
-            <h1 className="hero-layanan__judul">{t.judul}</h1>
-            <p className="pembuka__pengantar">{t.pengantar}</p>
-            {aksi}
+      <section className="hero-foto hero-layanan">
+        <Image src={t.foto.src} alt={t.foto.alt} fill priority sizes="100vw" className="hero-foto__gambar" />
+        <div className="wadah hero-layanan__isi">
+          <nav aria-label={pesan.halamanLayananUmum.lokasiHalaman} className="remah-terang">
+            <Link href={r.beranda}>{pesan.layout.nav.beranda}</Link>
+            <ChevronRight size={14} aria-hidden="true" />
+            <Link href={r.layanan}>{pesan.layout.nav.layanan}</Link>
+            <ChevronRight size={14} aria-hidden="true" />
+            <span aria-current="page">{nama}</span>
+          </nav>
+          <h1 className="hero-layanan__judul">{t.judul}</h1>
+          <p className="hero-layanan__pengantar">{t.pengantar}</p>
+          <div className="hero-layanan__aksi">
+            <Link href={r.kontakLayanan(slug)} className="tombol tombol--aksen tombol--besar">
+              {b.ctaUtama}
+              <ArrowRight size={18} aria-hidden="true" />
+            </Link>
+            {wa && (
+              <a href={wa} className="tombol tombol--garis-terang tombol--besar" rel="noopener" target="_blank">
+                <MessageCircle size={18} aria-hidden="true" />
+                {pesan.halamanLayananUmum.chatWhatsapp}
+              </a>
+            )}
           </div>
-          <div className="hero-layanan__foto">
-            <Image src={t.foto.src} alt={t.foto.alt} fill sizes="(min-width: 960px) 520px, 100vw" priority />
+        </div>
+        <div className="strip-lingkup">
+          <div className="wadah strip-lingkup__isi">
+            <p className="strip-lingkup__label">{b.labelLingkupSingkat}</p>
+            <ol>
+              {t.lingkupSingkat.map((l, i) => (
+                <li key={l}>
+                  <span aria-hidden="true">{nomor(i)}</span>
+                  {l}
+                </li>
+              ))}
+            </ol>
           </div>
         </div>
       </section>
 
-      <section className="bagian--navy">
-        <div className="wadah dua-kolom masalah">
-          <h2 className="judul-2 dua-kolom__judul">{t.masalah.judul}</h2>
-          <ul className="dua-kolom__isi masalah__daftar">
-            {t.masalah.butir.map((b) => (
-              <li key={b}>{b}</li>
-            ))}
+      <section aria-labelledby="judul-tanda" className="bagian--abu">
+        <div className="wadah bagian-layanan tanda-layanan">
+          <div className="kepala-bagian">
+            <div>
+              <p className="label-bagian">{b.tanda.label}</p>
+              <h2 id="judul-tanda" className="judul-bagian">
+                {t.tanda.judul}
+              </h2>
+            </div>
+            <p className="kepala-bagian__pengantar">{t.tanda.pengantar}</p>
+          </div>
+          <ul className="tanda-layanan__daftar">
+            {t.tanda.butir.map(({ judul, isi, ikon }, i) => {
+              const Ikon = IKON[ikon]
+              return (
+                <li key={judul} className="kartu-garis">
+                  <div className="kartu-garis__atas">
+                    <span aria-hidden="true" className="ikon-bulat ikon-bulat--kecil">
+                      <Ikon size={20} />
+                    </span>
+                    <span aria-hidden="true" className="kartu-garis__nomor">
+                      {nomor(i)}
+                    </span>
+                  </div>
+                  <h3>{judul}</h3>
+                  <p>{isi}</p>
+                </li>
+              )
+            })}
+            <li className="tanda-layanan__ajakan">
+              <p>{b.tanda.ctaJudul}</p>
+              <Link href={r.kontakLayanan(slug)} className="tautan-panah tautan-panah--aksen">
+                {b.tanda.ctaTautan}
+                <ArrowRight size={18} aria-hidden="true" />
+              </Link>
+            </li>
           </ul>
         </div>
       </section>
 
-      <section className="wadah pendekatan">
-        <div className="pendekatan__kepala">
-          <h2 className="judul-2">{t.pendekatan.judul}</h2>
-          <PenandaData>{t.pendekatan.penanda}</PenandaData>
+      <section aria-labelledby="judul-lingkup" className="wadah bagian-layanan dua-kolom-layanan">
+        <div className="dua-kolom-layanan__kiri">
+          <p className="label-bagian">{t.lingkup.label}</p>
+          <h2 id="judul-lingkup" className="judul-bagian">
+            {t.lingkup.judul}
+          </h2>
+          <p className="teks-redup">{t.lingkup.pengantar}</p>
+          {t.lingkup.tema && (
+            <div className="tema-lain">
+              <h3>{t.lingkup.tema.judul}</h3>
+              <ul>
+                {t.lingkup.tema.butir.map((tema) => (
+                  <li key={tema}>
+                    <Bookmark size={14} aria-hidden="true" />
+                    {tema}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </div>
-        <div aria-hidden="true" className="pendekatan__garis" />
-        <ol className="pendekatan__langkah">
-          {t.pendekatan.langkah.map((l, i) => (
-            <li key={l.judul}>
-              <span aria-hidden="true" className="pendekatan__nomor">
-                {i + 1}
-              </span>
-              <h3>{l.judul}</h3>
-              <p className="teks-redup">{l.isi}</p>
-            </li>
-          ))}
+        <ol className="lingkup-layanan">
+          {t.lingkup.butir.map(({ judul, isi, ikon }, i) => {
+            const Ikon = IKON[ikon]
+            return (
+              <li key={judul}>
+                <span aria-hidden="true" className="lingkup-layanan__nomor">
+                  {nomor(i)}
+                </span>
+                <div>
+                  <h3>{judul}</h3>
+                  <p>{isi}</p>
+                </div>
+                <Ikon size={24} aria-hidden="true" className="lingkup-layanan__ikon" />
+              </li>
+            )
+          })}
         </ol>
-        {t.pendekatan.catatan && <p className="pendekatan__catatan">{t.pendekatan.catatan}</p>}
       </section>
 
-      <section className="bagian--pasir">
-        <div className="wadah cakupan">
-          <div className="cakupan__kolom">
-            <h2 className="judul-3">{t.cakupan.judul}</h2>
-            <ul className="daftar-garis">
-              {t.cakupan.butir.map((b) => (
-                <li key={b}>{b}</li>
-              ))}
-            </ul>
-            <PenandaData>{t.cakupan.penanda}</PenandaData>
+      <section aria-labelledby="judul-hasil" className="bagian--navy">
+        <div className="wadah bagian-layanan hasil-layanan">
+          <div>
+            <p className="label-bagian label-bagian--aksen">{b.hasil.label}</p>
+            <h2 id="judul-hasil" className="judul-bagian judul-bagian--terang">
+              {t.hasil.judul}
+            </h2>
           </div>
-          <div className="cakupan__kolom">
-            <h2 className="judul-3">{umum.hasil}</h2>
-            <p>{t.hasil.pengantar}:</p>
-            <ul className="daftar-garis">
-              {t.hasil.butir.map((b) => (
-                <li key={b}>{b}</li>
-              ))}
-            </ul>
-            {t.hasil.catatan && <p className="cakupan__catatan">{t.hasil.catatan}</p>}
-          </div>
+          <ul className="hasil-layanan__daftar">
+            {t.hasil.butir.map(({ judul, isi }) => (
+              <li key={judul}>
+                <span aria-hidden="true" className="hasil-layanan__centang">
+                  <Check size={18} />
+                </span>
+                <h3>{judul}</h3>
+                <p>{isi}</p>
+              </li>
+            ))}
+          </ul>
+          <p className="hasil-layanan__catatan">
+            <Info size={18} aria-hidden="true" />
+            {t.hasil.catatan}
+          </p>
         </div>
       </section>
 
-      {insight.length > 0 && (
-        <section className="wadah insight-terkait" aria-labelledby="insight-terkait">
-          <div className="insight-terkait__kepala">
-            <h2 id="insight-terkait" className="judul-3">
-              {umum.insightTerkait}
-            </h2>
-            <Link href={r.insightKategori(slug)}>{umum.bacaSemuaInsight}</Link>
+      <section aria-labelledby="judul-pendekatan" className="bagian--abu">
+        <div className="wadah bagian-layanan pendekatan-layanan">
+          <div className="kepala-bagian">
+            <div>
+              <p className="label-bagian">{b.pendekatan.label}</p>
+              <h2 id="judul-pendekatan" className="judul-bagian">
+                {b.pendekatan.judul}
+              </h2>
+            </div>
+            <p className="kepala-bagian__pengantar">{b.pendekatan.pengantar}</p>
           </div>
-          <div className="grid-insight">
-            {insight.map((doc) => (
-              <KartuInsightDoc key={doc.id} insight={doc} locale={locale} />
-            ))}
-          </div>
-        </section>
-      )}
+          <ol className="pendekatan-layanan__langkah">
+            {b.pendekatan.langkah.map(({ nama: namaLangkah, padanan, ikon, isi }, i) => {
+              const Ikon = IKON[ikon]
+              return (
+                <li key={namaLangkah} className="kartu-garis">
+                  <div className="kartu-garis__atas">
+                    <Ikon size={24} aria-hidden="true" className="pendekatan-layanan__ikon" />
+                    <span aria-hidden="true" className="kartu-garis__nomor">
+                      {nomor(i)}
+                    </span>
+                  </div>
+                  <h3>
+                    {namaLangkah}
+                    {padanan && <span className="pendekatan-layanan__padanan">{padanan}</span>}
+                  </h3>
+                  <p>{isi}</p>
+                </li>
+              )
+            })}
+          </ol>
+          {t.format && (
+            <div className="format-layanan">
+              <p>{t.format.label}</p>
+              <ul>
+                {t.format.butir.map(({ label, ikon }) => {
+                  const Ikon = IKON[ikon]
+                  return (
+                    <li key={label}>
+                      <Ikon size={16} aria-hidden="true" />
+                      {label}
+                    </li>
+                  )
+                })}
+              </ul>
+            </div>
+          )}
+          {t.jaminan && (
+            <ul className="jaminan-layanan">
+              {t.jaminan.map(({ judul, isi, ikon }) => {
+                const Ikon = IKON[ikon]
+                return (
+                  <li key={judul}>
+                    <span aria-hidden="true" className="ikon-bulat ikon-bulat--aksen">
+                      <Ikon size={22} />
+                    </span>
+                    <div>
+                      <h3>{judul}</h3>
+                      <p>{isi}</p>
+                    </div>
+                  </li>
+                )
+              })}
+            </ul>
+          )}
+        </div>
+      </section>
 
       {faq.length > 0 && (
-        <section className="wadah dua-kolom faq">
-          <h2 className="judul-3 dua-kolom__judul">{umum.pertanyaanUmum}</h2>
-          <div className="dua-kolom__isi faq__daftar">
-            {faq.map((f) => (
-              <details key={f.tanya}>
-                <summary>{f.tanya}</summary>
-                {'jawab' in f ? <p className="teks-redup">{f.jawab}</p> : <PenandaData>{f.penanda}</PenandaData>}
+        <section aria-labelledby="judul-faq" className="wadah bagian-layanan dua-kolom-layanan">
+          <div className="dua-kolom-layanan__kiri">
+            <p className="label-bagian">{b.faq.label}</p>
+            <h2 id="judul-faq" className="judul-bagian">
+              {b.faq.judul}
+            </h2>
+            <Link href={r.kontakLayanan(slug)} className="tautan-panah tautan-panah--besar">
+              {b.faq.tautan}
+              <ArrowRight size={16} aria-hidden="true" />
+            </Link>
+          </div>
+          <div className="faq-layanan">
+            {faq.map((f, i) => (
+              <details key={f.tanya} open={i === 0}>
+                <summary>
+                  <span>{f.tanya}</span>
+                  <span aria-hidden="true" className="faq-layanan__tanda">
+                    <Plus size={18} className="faq-layanan__plus" />
+                    <Minus size={18} className="faq-layanan__minus" />
+                  </span>
+                </summary>
+                {'jawab' in f ? <p>{f.jawab}</p> : <PenandaData>{f.penanda}</PenandaData>}
               </details>
             ))}
           </div>
         </section>
       )}
 
-      <section className="bagian--pasir">
-        <div className="wadah penutup">
-          <div className="penutup__teks">
-            <h2 className="penutup__judul">{t.penutup.judul}</h2>
+      <section aria-labelledby="judul-penutup" className="penutup-gelap">
+        <div className="wadah penutup-gelap__isi">
+          <div>
+            <h2 id="judul-penutup" className="penutup-gelap__judul">
+              {t.penutup.judul}
+            </h2>
             <p>{t.penutup.isi}</p>
           </div>
-          {aksi}
+          <div className="penutup-gelap__aksi">
+            <Link href={r.kontakLayanan(slug)} className="tombol tombol--aksen tombol--besar">
+              {b.ctaPenutup}
+              <ArrowRight size={18} aria-hidden="true" />
+            </Link>
+            {wa && (
+              <a href={wa} className="tombol tombol--garis-terang tombol--besar" rel="noopener" target="_blank">
+                {pesan.halamanLayananUmum.chatWhatsapp}
+                <MessageCircle size={18} aria-hidden="true" />
+              </a>
+            )}
+          </div>
         </div>
       </section>
     </>

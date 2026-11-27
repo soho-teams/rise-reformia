@@ -25,10 +25,6 @@ export const umum = {
   // Label bersama halaman Layanan (docs/copy/global.md dan mockup Layanan).
   halamanLayananUmum: {
     lokasiHalaman: 'Lokasi halaman',
-    hasil: 'Hasil yang diharapkan',
-    insightTerkait: 'Insight terkait',
-    bacaSemuaInsight: 'Baca semua Insight',
-    pertanyaanUmum: 'Pertanyaan umum',
     chatWhatsapp: 'Chat via WhatsApp',
   },
   layanan,

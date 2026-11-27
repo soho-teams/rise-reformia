@@ -1,81 +1,87 @@
 ---
-halaman: Layanan - Training & Pengembangan
+halaman: Pelatihan & Pengembangan
 url: /layanan/pelatihan-pengembangan
-status: menunggu persetujuan RISE
-meta_title: "Training & Pengembangan Kompetensi Karyawan | RISE"
-meta_description: "Pelatihan dan program pengembangan kompetensi karyawan yang dirancang sesuai kebutuhan organisasi Anda, bukan paket seragam. Jadwalkan konsultasi."
+sumber: docs/rise-reformia.pen (frame "Layanan — Pelatihan & Pengembangan"), SOH-354
+status: final dari desain; terjemahan EN di src/i18n/halaman/layanan.en.ts (PERLU TINJAUAN RISE)
+meta_title: "Pelatihan & Pengembangan Kompetensi Karyawan | RISE"
+meta_description: "Program pelatihan dan pengembangan kompetensi yang dirancang sesuai kebutuhan organisasi: analisis kebutuhan, kepemimpinan, kerja sama tim, dan talenta. Diskusi awal gratis."
 ---
 
-# Training & Pengembangan
+# Pelatihan & Pengembangan
+
+Copy di bawah sama dengan `src/i18n/halaman/layanan.ts`. Teks yang sama di keempat halaman (label, Pendekatan, judul FAQ) ada di `layananBersama`.
 
 ## Hero
 
-**Headline:** Pelatihan yang berujung pada perubahan di tempat kerja.
-**Subheadline:** Training & Pengembangan RISE merancang pelatihan dan program pengembangan kompetensi sesuai kebutuhan organisasi Anda.
-**CTA utama:** Jadwalkan konsultasi
-**CTA sekunder:** Chat via WhatsApp
+**Judul:** Dari pembelajaran menuju perubahan nyata di tempat kerja.
+**Pengantar:** RISE merancang dan mengembangkan program pelatihan serta pengembangan kompetensi yang disesuaikan dengan kebutuhan organisasi, untuk meningkatkan kapabilitas individu dan efektivitas tim.
+**CTA:** Diskusi awal gratis → /kontak?layanan=pelatihan-pengembangan · Chat via WhatsApp
+**Lingkup layanan:** Analisis Kebutuhan Pelatihan · Kepemimpinan & Manajerial · Interpersonal & Kerja Sama Tim · Talenta & Calon Pemimpin · Pemetaan Kompetensi
 
-**Alternatif headline:**
-- B. Kompetensi tim tumbuh, bukan sekadar sertifikat terkumpul.
-- C. Dirancang dari kebutuhan Anda, bukan dari katalog.
+## Kapan Anda membutuhkannya
 
-*Rekomendasi: A. Ia menyentuh keluhan klasik HR: pelatihan selesai, perilaku kerja tidak berubah.*
+**Judul:** Ketika pelatihan belum menghasilkan perubahan.
+**Pengantar:** Jika beberapa situasi di bawah ini terasa familiar, mungkin saatnya program pelatihan Anda dirancang ulang.
 
-## Masalah yang kami bantu selesaikan
+1. **Hasil belum diterapkan:** Pelatihan rutin diberikan, tetapi penerapan hasil pembelajaran dalam pekerjaan belum optimal.
+2. **Materi kurang relevan:** Materi pelatihan kurang relevan dengan kebutuhan dan tantangan pekerjaan sehari-hari.
+3. **Kebutuhan belum dianalisis:** Kebutuhan pelatihan lebih banyak ditentukan berdasarkan permintaan, bukan hasil analisis kesenjangan kompetensi yang sistematis.
+4. **Pemimpin baru belum siap:** Atasan baru atau pemimpin tim belum memiliki bekal yang memadai untuk menjalankan peran kepemimpinan.
+5. **Dampak belum terukur:** Anggaran pelatihan telah dialokasikan, tetapi efektivitas dan dampaknya terhadap kinerja belum terukur secara jelas.
 
-**Judul section:** Tanda-tanda pelatihan belum berdampak
-- Pelatihan rutin diadakan, tetapi sulit melihat perubahan di pekerjaan.
-- Materi terasa umum dan kurang sesuai dengan tantangan nyata peserta.
-- Kebutuhan pelatihan ditentukan berdasarkan permintaan, bukan analisis kesenjangan kompetensi.
-- Atasan baru atau pemimpin tim belum siap memimpin.
-- Anggaran pelatihan ada, tetapi sulit menilai hasilnya.
+**Kartu ajakan:** Satu atau lebih terasa familiar? [Diskusikan bersama RISE]
 
-## Pendekatan kami
+## How we can help
 
-**Judul section:** Bagaimana RISE bekerja
-1. **Menganalisis kebutuhan.** Kami mengidentifikasi kesenjangan kompetensi yang benar-benar memengaruhi kinerja.
-2. **Merancang.** Materi dan metode disesuaikan dengan peserta, peran, dan konteks organisasi.
-3. **Melaksanakan.** Sesi dirancang agar peserta aktif, dengan kasus yang dekat dengan pekerjaan mereka.
-4. **Menindaklanjuti.** Kami membantu organisasi menilai hasil dan merencanakan penguatan lanjutan.
+**Judul:** Apa yang dapat kami bantu?
+**Pengantar:** Program dirancang sesuai kebutuhan, untuk satu tim hingga seluruh organisasi.
 
-`[PERLU DATA RISE: konfirmasi alur dan metode, termasuk bentuk evaluasi dampak yang ditawarkan]`
+1. **Analisis Kebutuhan Pelatihan:** Analisis kebutuhan pelatihan untuk mengidentifikasi kesenjangan kompetensi dan prioritas pengembangan.
+2. **Pengembangan Kepemimpinan dan Manajerial:** Program pelatihan untuk meningkatkan kapabilitas kepemimpinan dan manajerial.
+3. **Keterampilan Interpersonal dan Kerja Sama Tim:** Pelatihan untuk meningkatkan keterampilan interpersonal, komunikasi, dan kolaborasi tim.
+4. **Pengembangan Talenta dan Calon Pemimpin:** Program pengembangan bagi karyawan berpotensi tinggi dan calon pemimpin.
+5. **Pemetaan dan Pengembangan Kompetensi:** Penyusunan peta kompetensi dan arah pengembangan untuk mendukung peningkatan kapabilitas SDM.
 
-## Cakupan dan contoh kegiatan
-
-**Judul section:** Yang dapat kami bantu
-- Analisis kebutuhan pelatihan
-- Pelatihan kepemimpinan dan manajerial
-- Pelatihan keterampilan interpersonal dan kerja sama tim
-- Program pengembangan karyawan berpotensi atau calon pemimpin
-- Penyusunan peta pengembangan kompetensi
-
-`[PERLU DATA RISE: daftar tema pelatihan yang benar-benar tersedia, format penyampaian (tatap muka/daring), dan kapasitas peserta]`
+**Tema pelatihan lainnya:** Total Rewards · Performance Management System · HR Business Partner · Manajemen Karier, Talenta & Succession Planning
 
 ## Hasil yang diharapkan
 
-**Judul section:** Setelah program, organisasi diharapkan memiliki
-- Peserta dengan pemahaman dan keterampilan yang sesuai kebutuhan peran
-- Kebiasaan kerja yang mulai berubah dan bisa diamati
-- Rencana tindak lanjut untuk menjaga dampaknya
-- Dasar yang lebih baik untuk menentukan pelatihan berikutnya
+**Judul:** Setelah program, organisasi diharapkan memiliki:
 
-## Pertanyaan umum
+- **Peningkatan Kompetensi:** Peserta memiliki pengetahuan dan keterampilan yang sesuai dengan kebutuhan peran dan tanggung jawab pekerjaannya.
+- **Penerapan Hasil Pembelajaran:** Perubahan perilaku dan kebiasaan kerja yang dapat diamati dalam pelaksanaan pekerjaan.
+- **Rencana Tindak Lanjut:** Rencana tindak lanjut yang jelas untuk memastikan penerapan dan keberlanjutan hasil pelatihan.
+- **Dasar Pengembangan Selanjutnya:** Dasar yang lebih terarah untuk mengidentifikasi kebutuhan dan merancang program pelatihan berikutnya.
 
-**Apakah materinya bisa disesuaikan dengan industri kami?**
-Ya, itulah tujuan kami: materi dirancang mengikuti konteks dan tantangan organisasi Anda.
+**Catatan:** Pelatihan dapat diselenggarakan secara tatap muka, daring, maupun kombinasi keduanya, sesuai kebutuhan dan kesepakatan bersama.
 
-**Apakah bisa untuk satu departemen saja?**
+## Pendekatan kami
+
+**Judul:** Bagaimana RISE bekerja?
+**Pengantar:** RISE percaya setiap organisasi memiliki karakteristik dan kebutuhan yang unik. Kami bekerja bersama Anda, mulai dari memahami tantangan hingga merancang dan menerapkan solusi yang memberikan dampak nyata.
+
+1. **Understand** (Memahami): Memahami kondisi, tantangan, kebutuhan, dan tujuan organisasi melalui diskusi, pengumpulan informasi, serta diagnosis awal.
+2. **Analyze** (Menganalisis): Mengidentifikasi akar permasalahan dan memetakan kesenjangan antara kondisi aktual dan kondisi yang diharapkan.
+3. **Design** (Merancang): Merumuskan strategi dan solusi yang relevan, realistis, serta sesuai kapasitas dan prioritas organisasi.
+4. **Implement** (Menerapkan): Mendampingi penerapan solusi melalui fasilitasi, pengembangan kapabilitas, dan transfer pengetahuan.
+5. **Refine** (Mengevaluasi): Mengevaluasi hasil, mengukur kemajuan, dan mengidentifikasi perbaikan lanjutan untuk dampak berkelanjutan.
+
+## FAQ
+
+**Judul:** Pertanyaan yang sering diajukan · [Punya pertanyaan lain? Hubungi kami]
+
+**Apakah materi pelatihan dapat disesuaikan dengan industri kami?**
+Ya. Materi dan metode pelatihan dirancang sesuai dengan karakteristik industri, konteks bisnis, serta kebutuhan dan tantangan organisasi Anda.
+
+**Apakah pelatihan dapat diselenggarakan untuk satu departemen saja?**
 Bisa. Ruang lingkup dapat disesuaikan, dari satu tim hingga seluruh organisasi.
 
-**Apakah tersedia secara daring?**
-`[PERLU DATA RISE: format penyampaian yang tersedia]`
+**Apakah pelatihan tersedia secara daring?**
+Ya. Pelatihan dapat diselenggarakan secara tatap muka, daring, maupun kombinasi keduanya, sesuai kebutuhan dan kesepakatan bersama.
 
-## CTA penutup
+## Ajakan penutup
 
-**Headline:** Rancang pelatihan yang tepat sasaran.
-**Isi:** Sampaikan tantangan kompetensi di tim Anda. Kami bantu merumuskan program yang sesuai.
-**Tombol utama:** Jadwalkan konsultasi
-**Tombol sekunder:** Chat via WhatsApp
-
-**Pesan WhatsApp bawaan (halaman ini):**
-Halo RISE, saya tertarik dengan Layanan Training & Pengembangan dan ingin berdiskusi lebih lanjut.
+**Judul:** Rancang pelatihan yang tepat sasaran.
+**Isi:** Sampaikan kebutuhan dan tantangan kompetensi tim Anda. RISE siap membantu merancang program pelatihan yang relevan dan sesuai dengan kebutuhan organisasi.
+**CTA:** Jadwalkan diskusi awal · Chat via WhatsApp
+**Pesan pembuka WhatsApp:** Halo RISE, saya tertarik dengan Layanan Pelatihan & Pengembangan dan ingin berdiskusi lebih lanjut.

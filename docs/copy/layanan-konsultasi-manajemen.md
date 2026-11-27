@@ -1,83 +1,85 @@
 ---
-halaman: Layanan - Konsultasi Manajemen
+halaman: Konsultasi Manajemen
 url: /layanan/konsultasi-manajemen
-status: menunggu persetujuan RISE
+sumber: docs/rise-reformia.pen (frame "Layanan — Konsultasi Manajemen"), SOH-354
+status: final dari desain; terjemahan EN di src/i18n/halaman/layanan.en.ts (PERLU TINJAUAN RISE)
 meta_title: "Konsultasi Manajemen: Strategi & Struktur Organisasi | RISE"
-meta_description: "Pendampingan menyusun strategi, merapikan struktur organisasi, dan menyederhanakan proses bisnis untuk HR dan direksi. Jadwalkan konsultasi dengan RISE."
+meta_description: "Pendampingan merumuskan strategi, membangun struktur organisasi yang efektif, dan mengoptimalkan proses bisnis untuk direksi dan HR. Diskusi awal gratis dengan RISE."
 ---
 
 # Konsultasi Manajemen
 
+Copy di bawah sama dengan `src/i18n/halaman/layanan.ts`. Teks yang sama di keempat halaman (label, Pendekatan, judul FAQ) ada di `layananBersama`.
+
 ## Hero
 
-**Headline:** Organisasi yang bergerak ke arah yang sama.
-**Subheadline:** Konsultasi Manajemen RISE membantu direksi dan HR menyusun strategi, merapikan struktur organisasi, dan menyederhanakan proses bisnis.
-**CTA utama:** Jadwalkan konsultasi
-**CTA sekunder:** Chat via WhatsApp
+**Judul:** Menyatukan arah, menggerakkan organisasi.
+**Pengantar:** Layanan Konsultasi Manajemen RISE membantu jajaran direksi dan praktisi HR merumuskan strategi, membangun struktur organisasi yang efektif, serta mengoptimalkan proses bisnis untuk meningkatkan kinerja dan efektivitas organisasi.
+**CTA:** Diskusi awal gratis → /kontak?layanan=konsultasi-manajemen · Chat via WhatsApp
+**Lingkup layanan:** Strategi & Rencana Kerja · Struktur & Desain Organisasi · Proses Bisnis · Prosedur & Indikator Kinerja · Manajemen Perubahan
 
-**Alternatif headline:**
-- B. Dari strategi di atas kertas ke kerja yang terasa sehari-hari.
-- C. Struktur yang jelas, proses yang ringkas, arah yang disepakati.
+## Kapan Anda membutuhkannya
 
-*Rekomendasi: A. Kalimat pendek yang langsung menggambarkan hasil yang dicari direksi. (Direvisi 8 Oktober 2026 dari "searah, bukan sekadar sibuk" untuk menghindari pola "X, bukan Y".)*
+**Judul:** Tanda-tanda organisasi perlu ditata ulang.
+**Pengantar:** Jika beberapa situasi di bawah ini terasa familiar, mungkin saatnya organisasi Anda ditata kembali.
 
-## Masalah yang kami bantu selesaikan
+1. **Strategi belum selaras:** Strategi perusahaan telah dirumuskan, tetapi belum dipahami dan diterjemahkan secara selaras oleh setiap bagian organisasi.
+2. **Peran dan tanggung jawab tidak jelas:** Pembagian peran dan tanggung jawab antarbagian masih tumpang tindih atau belum terdefinisi dengan jelas.
+3. **Pengambilan keputusan tidak efisien:** Keputusan operasional yang sederhana harus melalui terlalu banyak jenjang persetujuan.
+4. **Struktur tidak lagi sesuai:** Pertumbuhan perusahaan membuat struktur organisasi yang ada tidak lagi sesuai dengan kebutuhan dan kompleksitas bisnis.
+5. **Ketergantungan pada individu:** Proses kerja masih bergantung pada individu tertentu, sementara sistem dan prosedur kerja belum berjalan optimal.
 
-**Judul section:** Tanda-tanda organisasi perlu ditata ulang
-- Strategi sudah dirumuskan, tetapi tiap bagian menafsirkannya sendiri-sendiri.
-- Pembagian peran dan tanggung jawab tumpang tindih atau tidak jelas.
-- Keputusan sederhana harus melewati terlalu banyak tahap.
-- Pertumbuhan perusahaan membuat struktur lama tidak lagi cocok.
-- Proses kerja bergantung pada orang tertentu, belum pada sistem.
+**Kartu ajakan:** Satu atau lebih terasa familiar? [Diskusikan bersama RISE]
 
-## Pendekatan kami
+## Scope of services
 
-**Judul section:** Bagaimana RISE bekerja
-1. **Memahami.** Kami mempelajari tujuan, kondisi, dan hambatan organisasi lewat diskusi dan telaah dokumen.
-2. **Mendiagnosis.** Kami memetakan penyebab di balik gejala yang terlihat.
-3. **Merancang.** Kami menyusun rekomendasi bersama tim Anda, sehingga hasilnya realistis dan dimiliki bersama.
-4. **Mendampingi.** Kami membantu tim menerapkan rancangan dan menyesuaikannya bila diperlukan.
+**Judul:** Lingkup layanan RISE
+**Pengantar:** Setiap pendampingan disusun sesuai kebutuhan. Lingkup dapat dipilih satu per satu atau dipadukan menjadi satu program.
 
-`[PERLU DATA RISE: konfirmasi tahapan kerja sesuai metodologi RISE yang sebenarnya]`
-
-## Cakupan dan contoh kegiatan
-
-**Judul section:** Yang dapat kami bantu
-- Perumusan atau penajaman strategi dan rencana kerja organisasi
-- Perancangan atau penataan struktur organisasi dan pembagian peran
-- Pemetaan dan perbaikan proses bisnis
-- Penyusunan prosedur kerja dan indikator kinerja
-- Pendampingan perubahan organisasi
-
-`[PERLU DATA RISE: konfirmasi daftar cakupan; tambah atau kurangi sesuai kapabilitas aktual]`
+1. **Strategi dan Rencana Kerja Organisasi:** Perumusan dan penyempurnaan strategi serta rencana kerja organisasi untuk memastikan keselarasan dengan tujuan bisnis.
+2. **Struktur dan Desain Organisasi:** Perancangan dan penataan struktur organisasi, termasuk kejelasan pembagian peran, tanggung jawab, dan kewenangan.
+3. **Proses Bisnis:** Pemetaan, analisis, dan penyempurnaan proses bisnis untuk meningkatkan efektivitas dan efisiensi operasional.
+4. **Prosedur Kerja dan Indikator Kinerja:** Pengembangan prosedur kerja dan indikator kinerja sebagai pedoman pelaksanaan serta pengukuran pencapaian organisasi.
+5. **Manajemen Perubahan Organisasi:** Pendampingan dalam proses perubahan organisasi untuk memastikan transisi berjalan efektif dan berkelanjutan.
 
 ## Hasil yang diharapkan
 
-**Judul section:** Setelah pendampingan, organisasi Anda diharapkan memiliki
-- Arah dan prioritas yang dipahami semua level
-- Struktur dan peran yang jelas
-- Proses kerja yang lebih ringkas dan terdokumentasi
-- Tolok ukur untuk menilai kemajuan
+**Judul:** Setelah proses pendampingan, organisasi Anda diharapkan memiliki:
 
-*Hasil bergantung pada kondisi dan komitmen organisasi. Kami tidak menjanjikan angka tertentu sebelum memahami situasi Anda.*
+- **Keselarasan Arah dan Prioritas:** Arah strategis dan prioritas yang dipahami serta dijalankan secara selaras di seluruh tingkatan organisasi.
+- **Kejelasan Struktur dan Peran:** Struktur organisasi, pembagian peran, dan tanggung jawab yang jelas.
+- **Proses Kerja yang Efektif:** Proses kerja yang lebih sederhana, efisien, dan terdokumentasi dengan baik.
+- **Indikator Pengukuran Kinerja:** Indikator dan tolok ukur yang jelas untuk memantau serta mengevaluasi kemajuan organisasi.
 
-## Pertanyaan umum
+**Catatan:** Hasil pendampingan bergantung pada kondisi, kebutuhan, dan komitmen organisasi dalam menerapkan rekomendasi. RISE tidak menjanjikan hasil tertentu sebelum memahami kondisi dan tantangan organisasi Anda.
 
-**Apakah Layanan ini hanya untuk perusahaan besar?**
-Tidak. Layanan ini cocok untuk organisasi yang membutuhkannya, berapa pun ukurannya. Diskusi awal akan membantu menilai apakah Layanan ini yang Anda perlukan.
+## Pendekatan kami
 
-**Berapa lama pendampingannya?**
+**Judul:** Bagaimana RISE bekerja?
+**Pengantar:** RISE percaya setiap organisasi memiliki karakteristik dan kebutuhan yang unik. Kami bekerja bersama Anda, mulai dari memahami tantangan hingga merancang dan menerapkan solusi yang memberikan dampak nyata.
+
+1. **Understand** (Memahami): Memahami kondisi, tantangan, kebutuhan, dan tujuan organisasi melalui diskusi, pengumpulan informasi, serta diagnosis awal.
+2. **Analyze** (Menganalisis): Mengidentifikasi akar permasalahan dan memetakan kesenjangan antara kondisi aktual dan kondisi yang diharapkan.
+3. **Design** (Merancang): Merumuskan strategi dan solusi yang relevan, realistis, serta sesuai kapasitas dan prioritas organisasi.
+4. **Implement** (Menerapkan): Mendampingi penerapan solusi melalui fasilitasi, pengembangan kapabilitas, dan transfer pengetahuan.
+5. **Refine** (Mengevaluasi): Mengevaluasi hasil, mengukur kemajuan, dan mengidentifikasi perbaikan lanjutan untuk dampak berkelanjutan.
+
+## FAQ
+
+**Judul:** Pertanyaan yang sering diajukan · [Punya pertanyaan lain? Hubungi kami]
+
+**Apakah layanan ini hanya untuk perusahaan besar?**
+Tidak. Layanan ini terbuka bagi berbagai jenis dan skala organisasi yang membutuhkan pendampingan. Melalui diskusi awal, RISE akan membantu memahami kebutuhan dan menentukan bentuk layanan yang paling sesuai.
+
+**Berapa lama proses pendampingan berlangsung?**
 Tergantung ruang lingkup dan kompleksitas persoalan. Kami akan menyampaikan perkiraan setelah diskusi awal.
 
-**Bisakah dipadukan dengan Layanan RISE lain?**
-Bisa. Misalnya, penataan struktur dapat dilanjutkan dengan asesmen SDM atau Training & Pengembangan.
+**Apakah layanan ini dapat dikombinasikan dengan layanan RISE lainnya?**
+Bisa. Misalnya, penataan struktur dapat dilanjutkan dengan asesmen SDM atau program Pelatihan & Pengembangan.
 
-## CTA penutup
+## Ajakan penutup
 
-**Headline:** Mulai dari satu percakapan.
-**Isi:** Ceritakan kondisi organisasi Anda, dan kami bantu menentukan titik mulai yang tepat.
-**Tombol utama:** Jadwalkan konsultasi
-**Tombol sekunder:** Chat via WhatsApp
-
-**Pesan WhatsApp bawaan (halaman ini):**
-Halo RISE, saya tertarik dengan Layanan Konsultasi Manajemen dan ingin berdiskusi lebih lanjut.
+**Judul:** Mulai dari satu percakapan.
+**Isi:** Ceritakan kondisi dan tantangan organisasi Anda. RISE siap membantu mengidentifikasi kebutuhan dan menentukan langkah awal yang tepat.
+**CTA:** Jadwalkan diskusi awal · Chat via WhatsApp
+**Pesan pembuka WhatsApp:** Halo RISE, saya tertarik dengan Layanan Konsultasi Manajemen dan ingin berdiskusi lebih lanjut.
