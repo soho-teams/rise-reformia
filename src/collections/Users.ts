@@ -68,10 +68,16 @@ export const Users: CollectionConfig = {
         create: fieldMinimal('admin'),
         update: fieldMinimal('admin'),
       },
-      // Wajib diisi. Satu pengecualian: form pengguna pertama di browser (belum ada yang login),
-      // karena hook beforeValidate di server mengisinya dengan Admin sebelum validasi server.
-      validate: (nilai: unknown, { req }: { req?: { user?: unknown } }) =>
-        Boolean(nilai) || (typeof window !== 'undefined' && !req?.user) || 'Peran wajib diisi.',
+      // Wajib diisi. Satu pengecualian: selama belum ada pengguna sama sekali (form pengguna
+      // pertama), karena hook beforeValidate mengisinya dengan Admin. Validasi ini dijalankan
+      // Payload di server untuk form state admin, jadi pengecualiannya dicek ke database, bukan ke
+      // `window`; dulu form pengguna pertama menampilkan "Peran wajib diisi" bila Create diklik
+      // selagi form state berjalan.
+      validate: async (nilai: unknown, { req }: { req: PayloadRequest }) => {
+        if (nilai) return true
+        if (!req.user && (await req.payload.count({ collection: 'users', req })).totalDocs === 0) return true
+        return 'Peran wajib diisi.'
+      },
       admin: { position: 'sidebar' },
     },
   ],
