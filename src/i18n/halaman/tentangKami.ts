@@ -1,65 +1,132 @@
-// Copy dari docs/copy/tentang-kami.md (SOH-142). Teks bertanda `penanda` hanya tampil di staging.
+// Copy Tentang Kami dari desain redesign docs/rise-reformia.pen (SOH-356). Bagian Keunggulan RISE
+// memakai teks yang sama dengan Mengapa RISE di Beranda (beranda.alasan), kecuali labelnya.
+import type { NamaIkon } from '@/components/ikon'
+
 export const tentangKami = {
   meta: {
     title: 'Tentang RISE | Reformia Inspirasi Semesta',
     description:
-      'Kenali RISE (Reformia Inspirasi Semesta): firma konsultan yang mendampingi organisasi dan pemilik usaha di Indonesia, beserta visi, misi, dan nilai kami.',
+      'RISE (Reformia Inspirasi Semesta) adalah mitra bagi organisasi dan pelaku usaha untuk menata, mengembangkan, dan mendorong pertumbuhan. Kenali makna nama, visi, misi, dan nilai kami.',
   },
-  label: 'Tentang Kami',
-  judul: 'Menata organisasi dengan cara yang manusiawi.',
+  judul: ['Human Insight.', 'Business Impact.'],
   pengantar:
-    'RISE adalah singkatan dari Reformia Inspirasi Semesta. Kami mendampingi organisasi dan pemilik usaha agar tumbuh dengan arah yang jelas.',
+    'RISE merupakan singkatan dari Reformia Inspirasi Semesta. Kami hadir sebagai mitra bagi organisasi dan pelaku usaha untuk menata, mengembangkan, dan mendorong pertumbuhan melalui arah dan langkah yang tepat.',
+  foto: { src: '/foto/tentang-kami.jpg', alt: 'Konsultan RISE memaparkan data kepada peserta yang duduk di ruang rapat' },
   maknaNama: {
-    judul: 'Makna nama',
-    penanda: 'Usulan narasi, perlu konfirmasi RISE',
+    label: 'Makna nama',
+    judul: 'Reformia Inspirasi Semesta',
+    pengantar: 'Tiga kata yang menjadi dasar cara RISE bekerja bersama setiap organisasi.',
     kata: [
-      { awal: 'R', sisa: 'eformia', arti: 'Pembaruan: keberanian menata ulang cara kerja demi hasil yang lebih baik.' },
-      { awal: 'I', sisa: 'nspirasi', arti: 'Semangat yang menggerakkan orang dan organisasi untuk berkembang.' },
-      { awal: 'Se', sisa: 'mesta', arti: 'Cakupan yang luas: seluruh sisi organisasi dan semua orang di dalamnya.' },
+      {
+        awal: 'R',
+        sisa: 'eformia',
+        judul: 'Pembaharuan dan Transformasi',
+        isi: 'Keberanian untuk mengevaluasi, memperbarui, dan menata kembali cara kerja demi menciptakan hasil yang lebih baik.',
+      },
+      {
+        awal: 'I',
+        sisa: 'nspirasi',
+        judul: 'Semangat untuk Bertumbuh',
+        isi: 'Energi dan gagasan yang menggerakkan individu dan organisasi untuk terus belajar, berkembang, dan mencapai potensi terbaiknya.',
+      },
+      {
+        awal: 'S',
+        sisa: 'emesta',
+        judul: 'Perspektif yang Menyeluruh',
+        isi: 'Cara pandang yang mencakup seluruh aspek organisasi dan setiap individu di dalamnya, sebagai satu kesatuan yang saling terhubung.',
+      },
     ],
   },
   cerita: {
-    judul: 'Cerita RISE',
-    paragraf: [
-      'Banyak organisasi tahu apa yang ingin dicapai, tetapi tidak selalu tahu dari mana memulainya. Strategi sudah dirumuskan namun belum terasa dalam pekerjaan sehari-hari. Ada orang-orang berbakat yang belum ditempatkan atau dikembangkan dengan tepat, dan ada usaha yang berjalan tanpa fondasi untuk tumbuh lebih besar.',
-      'Di titik itulah RISE hadir. Kami memadukan konsultasi manajemen, psikologi industri dan organisasi, konsultasi bisnis, serta pelatihan, karena persoalan organisasi jarang bisa diselesaikan dari satu sisi saja.',
-    ],
-    penanda: 'PERLU DATA RISE: cerita pendirian yang sebenarnya, misalnya tahun berdiri, latar belakang pendiri, dan alasan RISE dibentuk',
+    label: 'Cerita RISE',
+    kutipan:
+      'Kemajuan organisasi tidak dapat dibangun hanya dengan memperbaiki satu aspek, melainkan melalui sinergi antara strategi, sistem, proses, dan SDM.',
+    sinergi: ['Strategi', 'Sistem', 'Proses', 'SDM'],
+    babak: [
+      {
+        label: 'Tantangan',
+        ikon: 'search',
+        judul: 'Mengetahui tujuan saja tidak selalu cukup.',
+        isi: 'Setiap organisasi memiliki tujuan dan aspirasi yang ingin dicapai. Namun, mengetahui tujuan saja tidak selalu cukup untuk menentukan langkah yang tepat. Strategi yang telah dirumuskan belum tentu terimplementasi secara konsisten, potensi SDM belum sepenuhnya berkembang, dan proses kerja terkadang belum mendukung pertumbuhan bisnis secara optimal.',
+      },
+      {
+        label: 'Kehadiran RISE',
+        ikon: 'puzzle',
+        judul: 'Satu mitra, empat keahlian yang terintegrasi.',
+        isi: 'Di sinilah RISE hadir. Dengan mengintegrasikan konsultasi manajemen, psikologi industri dan organisasi, konsultasi bisnis, serta pelatihan dan pengembangan, RISE membantu organisasi memahami tantangan, merancang solusi, dan mewujudkan perbaikan yang berdampak nyata.',
+      },
+      {
+        label: 'Fondasi kami',
+        ikon: 'graduation-cap',
+        judul: 'Didirikan oleh praktisi dan konsultan.',
+        isi: 'RISE didirikan oleh para profesional yang berpengalaman sebagai praktisi dan konsultan manajemen dan bisnis di berbagai industri, termasuk di firma konsultan global dan institusi pendidikan terkemuka. Rekomendasi kami kuat secara konseptual, sekaligus praktis dan dapat diimplementasikan.',
+      },
+    ] as { label: string; ikon: NamaIkon; judul: string; isi: string }[],
   },
   visi: {
-    judul: 'Visi',
-    isi: 'Menjadi mitra tepercaya bagi organisasi dan pemilik usaha di Indonesia dalam membangun organisasi yang sehat, produktif, dan berkelanjutan.',
+    label: 'Visi',
+    isi: 'Menjadi mitra strategis terpercaya bagi organisasi dan pelaku usaha di Indonesia dalam membangun organisasi yang efektif, produktif, adaptif, dan berkelanjutan.',
+    kataKunci: ['Efektif', 'Produktif', 'Adaptif', 'Berkelanjutan'],
   },
   misi: {
-    judul: 'Misi',
+    label: 'Misi',
     butir: [
-      'Memberikan pendampingan yang berpijak pada kondisi nyata Klien dan disusun khusus untuk setiap organisasi.',
-      'Memadukan keahlian manajemen, psikologi, dan bisnis dalam satu pendekatan yang utuh.',
-      'Menumbuhkan kemampuan orang di dalam organisasi Klien, agar perubahan dapat berlanjut setelah pendampingan selesai.',
-      'Menjaga integritas dan kerahasiaan dalam setiap kerja sama.',
+      {
+        judul: 'Solusi yang disesuaikan',
+        isi: 'Menghadirkan solusi dan pendampingan yang disesuaikan dengan karakteristik, kebutuhan, serta tantangan nyata setiap organisasi.',
+      },
+      {
+        judul: 'Keahlian yang terintegrasi',
+        isi: 'Mengintegrasikan keahlian manajemen, bisnis, psikologi, dan teknologi untuk menghasilkan solusi yang komprehensif, inovatif, dan berorientasi pada penciptaan nilai bisnis.',
+      },
+      {
+        judul: 'Kapabilitas yang berkelanjutan',
+        isi: 'Memperkuat kapabilitas organisasi dan SDM melalui transfer pengetahuan, pengembangan kompetensi, serta pendampingan implementasi untuk perubahan dan peningkatan kinerja yang berkelanjutan.',
+      },
     ],
   },
-  penandaDraf: 'Usulan draf, perlu disetujui RISE',
   nilai: {
+    label: 'Nilai-nilai perusahaan',
     judul: 'Nilai yang kami pegang',
+    ringkas: 'Relevance · Integrity · Synergy · Empathy · Sustainability',
+    // Nama nilai berbahasa Inggris membentuk akronim RISES, dengan padanan Indonesia di bawahnya.
     butir: [
-      { nama: 'Integritas', isi: 'Kami jujur tentang apa yang bisa dan tidak bisa kami bantu, dan menjaga kerahasiaan informasi Klien.' },
-      { nama: 'Empati', isi: 'Kami mendengarkan sebelum menyarankan. Setiap organisasi punya cerita dan batasannya sendiri.' },
-      { nama: 'Kolaborasi', isi: 'Kami bekerja berdampingan dengan tim Klien dan melibatkan mereka sejak awal.' },
-      { nama: 'Relevansi', isi: 'Rekomendasi kami harus bisa dijalankan dalam konteks nyata organisasi Anda.' },
-      { nama: 'Bertumbuh', isi: 'Kami terus belajar, dan kami ingin Klien ikut bertumbuh.' },
+      {
+        huruf: 'R',
+        nama: 'Relevance',
+        padanan: 'Relevansi',
+        isi: 'Menghadirkan solusi yang relevan, kontekstual, dan sesuai dengan kebutuhan serta tantangan nyata setiap klien.',
+      },
+      {
+        huruf: 'I',
+        nama: 'Integrity',
+        padanan: 'Integritas',
+        isi: 'Menjunjung tinggi kejujuran, objektivitas, profesionalisme, dan tanggung jawab dalam setiap tindakan dan keputusan.',
+      },
+      {
+        huruf: 'S',
+        nama: 'Synergy',
+        padanan: 'Sinergi dan Kolaborasi',
+        isi: 'Membangun kolaborasi yang saling melengkapi, di dalam tim maupun bersama klien, untuk menghasilkan solusi dan nilai yang lebih besar.',
+      },
+      {
+        huruf: 'E',
+        nama: 'Empathy',
+        padanan: 'Empati',
+        isi: 'Memahami perspektif, kebutuhan, dan tantangan klien serta menghargai setiap individu dalam membangun hubungan kerja yang saling percaya.',
+      },
+      {
+        huruf: 'S',
+        nama: 'Sustainability',
+        padanan: 'Keberlanjutan',
+        isi: 'Terus belajar, beradaptasi, dan mengembangkan kapabilitas untuk menciptakan nilai tambah serta dampak positif yang berkelanjutan.',
+      },
     ],
   },
+  keunggulan: { label: 'Keunggulan RISE' },
   konsultan: {
     judul: 'Orang-orang di balik RISE',
     pengantar:
       'Di balik setiap pendampingan ada Konsultan yang mendengarkan, menganalisis, dan menyusun rekomendasi bersama Anda.',
-    penanda:
-      'PERLU DATA RISE: profil setiap Konsultan, yaitu nama, foto, jabatan, bidang keahlian, latar belakang, dan sertifikasi yang boleh dipublikasikan. Kartu profil tampil setelah Admin menyalakan bagian Konsultan di CMS.',
-  },
-  penutup: {
-    judul: 'Mari berkenalan lebih dekat.',
-    isi: 'Ceritakan tantangan organisasi atau usaha Anda. Kami senang mendengarnya.',
-    tombolKedua: 'Lihat Layanan kami',
   },
 }

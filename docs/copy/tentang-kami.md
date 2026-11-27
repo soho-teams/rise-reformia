@@ -1,83 +1,71 @@
 ---
 halaman: Tentang Kami
 url: /tentang-kami
-status: menunggu persetujuan RISE
+sumber: docs/rise-reformia.pen (frame "Tentang Kami"), SOH-356
+status: final dari desain; terjemahan EN di src/i18n/halaman/tentangKami.en.ts (PERLU TINJAUAN RISE)
 meta_title: "Tentang RISE | Reformia Inspirasi Semesta"
-meta_description: "Kenali RISE (Reformia Inspirasi Semesta): firma konsultan yang mendampingi organisasi dan pemilik usaha di Indonesia, beserta visi, misi, dan nilai kami."
+meta_description: "RISE (Reformia Inspirasi Semesta) adalah mitra bagi organisasi dan pelaku usaha untuk menata, mengembangkan, dan mendorong pertumbuhan. Kenali makna nama, visi, misi, dan nilai kami."
 ---
 
 # Tentang Kami
 
+Copy di bawah sama dengan `src/i18n/halaman/tentangKami.ts`.
+
 ## Hero
 
-**Headline:** Menata organisasi dengan cara yang manusiawi.
-**Subheadline:** RISE adalah singkatan dari Reformia Inspirasi Semesta. Kami mendampingi organisasi dan pemilik usaha agar tumbuh dengan arah yang jelas.
-
-## Cerita RISE
-
-Banyak organisasi tahu apa yang ingin dicapai, tetapi tidak selalu tahu dari mana memulainya. Strategi sudah dirumuskan namun belum terasa dalam pekerjaan sehari-hari. Ada orang-orang berbakat yang belum ditempatkan atau dikembangkan dengan tepat, dan ada usaha yang berjalan tanpa fondasi untuk tumbuh lebih besar.
-
-Di titik itulah RISE hadir. Kami memadukan konsultasi manajemen, psikologi industri dan organisasi, konsultasi bisnis, serta pelatihan, karena persoalan organisasi jarang bisa diselesaikan dari satu sisi saja.
-
-`[PERLU DATA RISE: cerita pendirian yang sebenarnya, misalnya tahun berdiri, latar belakang pendiri, dan alasan RISE dibentuk]`
+**Judul:** Human Insight. Business Impact.
+**Pengantar:** RISE merupakan singkatan dari Reformia Inspirasi Semesta. Kami hadir sebagai mitra bagi organisasi dan pelaku usaha untuk menata, mengembangkan, dan mendorong pertumbuhan melalui arah dan langkah yang tepat.
 
 ## Makna nama
 
-**Reformia Inspirasi Semesta**
+**Judul:** Reformia Inspirasi Semesta
+**Pengantar:** Tiga kata yang menjadi dasar cara RISE bekerja bersama setiap organisasi.
 
-Usulan narasi (perlu dikonfirmasi RISE karena menyangkut maksud pemilik nama):
+- **Reformia — Pembaharuan dan Transformasi:** Keberanian untuk mengevaluasi, memperbarui, dan menata kembali cara kerja demi menciptakan hasil yang lebih baik.
+- **Inspirasi — Semangat untuk Bertumbuh:** Energi dan gagasan yang menggerakkan individu dan organisasi untuk terus belajar, berkembang, dan mencapai potensi terbaiknya.
+- **Semesta — Perspektif yang Menyeluruh:** Cara pandang yang mencakup seluruh aspek organisasi dan setiap individu di dalamnya, sebagai satu kesatuan yang saling terhubung.
 
-- **Reformia** merujuk pada pembaruan: keberanian menata ulang cara kerja demi hasil yang lebih baik.
-- **Inspirasi** merujuk pada semangat yang menggerakkan orang dan organisasi untuk berkembang.
-- **Semesta** merujuk pada cakupan yang luas: seluruh sisi organisasi, dan semua orang di dalamnya.
+## Cerita RISE
 
-`[PERLU DATA RISE: konfirmasi atau koreksi makna nama menurut pendiri]`
+**Kutipan:** “Kemajuan organisasi tidak dapat dibangun hanya dengan memperbaiki satu aspek, melainkan melalui sinergi antara strategi, sistem, proses, dan SDM.”
+**Sinergi:** Strategi + Sistem + Proses + SDM
+
+1. **Tantangan — Mengetahui tujuan saja tidak selalu cukup.** Setiap organisasi memiliki tujuan dan aspirasi yang ingin dicapai. Namun, mengetahui tujuan saja tidak selalu cukup untuk menentukan langkah yang tepat. Strategi yang telah dirumuskan belum tentu terimplementasi secara konsisten, potensi SDM belum sepenuhnya berkembang, dan proses kerja terkadang belum mendukung pertumbuhan bisnis secara optimal.
+2. **Kehadiran RISE — Satu mitra, empat keahlian yang terintegrasi.** Di sinilah RISE hadir. Dengan mengintegrasikan konsultasi manajemen, psikologi industri dan organisasi, konsultasi bisnis, serta pelatihan dan pengembangan, RISE membantu organisasi memahami tantangan, merancang solusi, dan mewujudkan perbaikan yang berdampak nyata.
+3. **Fondasi kami — Didirikan oleh praktisi dan konsultan.** RISE didirikan oleh para profesional yang berpengalaman sebagai praktisi dan konsultan manajemen dan bisnis di berbagai industri, termasuk di firma konsultan global dan institusi pendidikan terkemuka. Rekomendasi kami kuat secara konseptual, sekaligus praktis dan dapat diimplementasikan.
 
 ## Visi
 
-*Usulan draf, perlu disetujui RISE:*
-Menjadi mitra tepercaya bagi organisasi dan pemilik usaha di Indonesia dalam membangun organisasi yang sehat, produktif, dan berkelanjutan.
+Menjadi mitra strategis terpercaya bagi organisasi dan pelaku usaha di Indonesia dalam membangun organisasi yang efektif, produktif, adaptif, dan berkelanjutan.
+**Kata kunci:** Efektif · Produktif · Adaptif · Berkelanjutan
 
 ## Misi
 
-*Usulan draf, perlu disetujui RISE:*
-1. Memberikan pendampingan yang berpijak pada kondisi nyata Klien dan disusun khusus untuk setiap organisasi.
-2. Memadukan keahlian manajemen, psikologi, dan bisnis dalam satu pendekatan yang utuh.
-3. Menumbuhkan kemampuan orang di dalam organisasi Klien, agar perubahan dapat berlanjut setelah pendampingan selesai.
-4. Menjaga integritas dan kerahasiaan dalam setiap kerja sama.
+1. **Solusi yang disesuaikan:** Menghadirkan solusi dan pendampingan yang disesuaikan dengan karakteristik, kebutuhan, serta tantangan nyata setiap organisasi.
+2. **Keahlian yang terintegrasi:** Mengintegrasikan keahlian manajemen, bisnis, psikologi, dan teknologi untuk menghasilkan solusi yang komprehensif, inovatif, dan berorientasi pada penciptaan nilai bisnis.
+3. **Kapabilitas yang berkelanjutan:** Memperkuat kapabilitas organisasi dan SDM melalui transfer pengetahuan, pengembangan kompetensi, serta pendampingan implementasi untuk perubahan dan peningkatan kinerja yang berkelanjutan.
 
-## Nilai
+## Nilai-nilai perusahaan
 
-*Usulan draf, perlu disetujui RISE:*
+**Judul:** Nilai yang kami pegang
+**Ringkas:** Relevance · Integrity · Synergy · Empathy · Sustainability
 
-### Integritas
-Kami jujur tentang apa yang bisa dan tidak bisa kami bantu, dan menjaga kerahasiaan informasi Klien.
+- **R — Relevance (Relevansi):** Menghadirkan solusi yang relevan, kontekstual, dan sesuai dengan kebutuhan serta tantangan nyata setiap klien.
+- **I — Integrity (Integritas):** Menjunjung tinggi kejujuran, objektivitas, profesionalisme, dan tanggung jawab dalam setiap tindakan dan keputusan.
+- **S — Synergy (Sinergi dan Kolaborasi):** Membangun kolaborasi yang saling melengkapi, di dalam tim maupun bersama klien, untuk menghasilkan solusi dan nilai yang lebih besar.
+- **E — Empathy (Empati):** Memahami perspektif, kebutuhan, dan tantangan klien serta menghargai setiap individu dalam membangun hubungan kerja yang saling percaya.
+- **S — Sustainability (Keberlanjutan):** Terus belajar, beradaptasi, dan mengembangkan kapabilitas untuk menciptakan nilai tambah serta dampak positif yang berkelanjutan.
 
-### Empati
-Kami mendengarkan sebelum menyarankan. Setiap organisasi punya cerita dan batasannya sendiri.
+## Keunggulan RISE
 
-### Kolaborasi
-Kami bekerja berdampingan dengan tim Klien dan melibatkan mereka sejak awal.
+Judul, bukti, angka, dan empat pilar sama dengan bagian Mengapa RISE di Beranda (`beranda.alasan`):
 
-### Relevansi
-Rekomendasi kami harus bisa dijalankan dalam konteks nyata organisasi Anda.
+**Judul:** Konsultasi bukan sekadar laporan. Kami bekerja bersama Anda sampai solusinya nyata.
+**Bukti:** Konsultan RISE berpengalaman menangani proyek manajemen dan bisnis untuk perusahaan swasta nasional dan multinasional, BUMN, serta lembaga pemerintah.
 
-### Bertumbuh
-Kami terus belajar, dan kami ingin Klien ikut bertumbuh.
+## Profil Konsultan (opsional)
 
-## Konsultan kami
+Tampil setelah Keunggulan RISE bila Admin menyalakan "Tampilkan profil Konsultan" di Bagian Opsional.
+**Judul:** Orang-orang di balik RISE
+**Pengantar:** Di balik setiap pendampingan ada Konsultan yang mendengarkan, menganalisis, dan menyusun rekomendasi bersama Anda.
 
-**Judul section:** Orang-orang di balik RISE
-**Teks pengantar (placeholder, dipakai sampai profil siap):**
-Di balik setiap pendampingan ada Konsultan yang mendengarkan, menganalisis, dan menyusun rekomendasi bersama Anda. Berikut tim ahli yang akan bekerja dengan Anda.
-
-`[PERLU DATA RISE: profil setiap Konsultan: nama, foto, jabatan, bidang keahlian, latar belakang pendidikan/pengalaman, dan sertifikasi yang boleh dipublikasikan]`
-
-*Catatan developer: kartu Konsultan dinamis dari CMS. Bila belum ada profil, sembunyikan grid dan tampilkan hanya teks pengantar ditambah CTA di bawah.*
-
-## CTA penutup
-
-**Headline:** Mari berkenalan lebih dekat.
-**Isi:** Ceritakan tantangan organisasi atau usaha Anda. Kami senang mendengarnya.
-**Tombol utama:** Jadwalkan konsultasi
-**Tombol sekunder:** Lihat Layanan kami
