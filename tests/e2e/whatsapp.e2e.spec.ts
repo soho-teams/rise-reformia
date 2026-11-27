@@ -10,7 +10,7 @@ const ubahPengaturan = async (request: Request, data: Record<string, unknown>) =
   expect(res.ok()).toBe(true)
 }
 
-test.describe('Tombol WhatsApp mengambang', () => {
+test.describe('WhatsApp dan tombol kembali ke atas', () => {
   let semula: Record<string, unknown> = {}
 
   test.beforeAll(async ({ request }) => {
@@ -27,12 +27,12 @@ test.describe('Tombol WhatsApp mengambang', () => {
     await ubahPengaturan(request, semula)
   })
 
-  test('tidak tampil selama nomor WhatsApp kosong', async ({ page }) => {
+  test('tombol Chat via WhatsApp tidak tampil selama nomor WhatsApp kosong', async ({ page }) => {
     await page.goto('/')
-    await expect(page.getByRole('link', { name: 'Hubungi RISE lewat WhatsApp' })).toHaveCount(0)
+    await expect(page.getByRole('link', { name: /WhatsApp/ })).toHaveCount(0)
   })
 
-  test('tampil di halaman publik dengan tautan wa.me dan pesan pembuka setelah Admin mengisi nomor', async ({
+  test('tombol Chat via WhatsApp memakai wa.me dan pesan pembuka setelah Admin mengisi nomor; tidak ada tombol mengambang', async ({
     page,
     request,
   }) => {
@@ -41,23 +41,28 @@ test.describe('Tombol WhatsApp mengambang', () => {
       pesanWhatsapp: 'Halo RISE, saya ingin konsultasi & bertanya.',
     })
 
-    for (const url of ['/', '/kontak', '/halaman-yang-tidak-ada']) {
-      await page.goto(url)
-      const tombol = page.getByRole('link', { name: 'Hubungi RISE lewat WhatsApp' })
-      await expect(tombol).toBeVisible()
-      await expect(tombol).toHaveAttribute(
-        'href',
-        'https://wa.me/6281234567890?text=Halo%20RISE%2C%20saya%20ingin%20konsultasi%20%26%20bertanya.',
-      )
-    }
-    // Footer redesign (SOH-352) tidak memuat nomor WhatsApp; nomor tampil lewat tombol ini dan halaman Kontak.
-    await expect(page.getByRole('contentinfo')).not.toContainText('812-3456-7890')
-
-    // Bisa dijangkau keyboard: tautan biasa tanpa tabindex negatif.
-    await page.getByRole('link', { name: 'Hubungi RISE lewat WhatsApp' }).focus()
-    await expect(page.getByRole('link', { name: 'Hubungi RISE lewat WhatsApp' })).toBeFocused()
-
-    await page.goto('/admin')
+    await page.goto('/')
+    const tombol = page.getByRole('main').getByRole('link', { name: 'Chat via WhatsApp' })
+    await expect(tombol).toBeVisible()
+    await expect(tombol).toHaveAttribute(
+      'href',
+      'https://wa.me/6281234567890?text=Halo%20RISE%2C%20saya%20ingin%20konsultasi%20%26%20bertanya.',
+    )
+    // Tombol WhatsApp mengambang diganti tombol kembali ke atas; footer juga tidak memuat nomornya.
     await expect(page.getByRole('link', { name: 'Hubungi RISE lewat WhatsApp' })).toHaveCount(0)
+    await expect(page.getByRole('contentinfo')).not.toContainText('812-3456-7890')
+  })
+
+  test('tombol kembali ke atas muncul setelah digulir dan membawa ke puncak halaman', async ({ page }) => {
+    await page.goto('/')
+    const keAtas = page.getByRole('button', { name: 'Kembali ke atas' })
+    await expect(keAtas).toBeHidden()
+
+    await page.mouse.wheel(0, 2500)
+    await expect(keAtas).toBeVisible()
+    await keAtas.click()
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBeLessThan(10)
+    await expect(page.getByRole('main')).toBeFocused()
+    await expect(keAtas).toBeHidden()
   })
 })

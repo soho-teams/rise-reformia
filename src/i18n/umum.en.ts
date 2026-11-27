@@ -44,7 +44,7 @@ export const umumEn: typeof umum = {
       label: 'Choose language',
       nama: { id: 'Bahasa Indonesia', en: 'English' },
     },
-    tombolWhatsapp: 'Contact RISE on WhatsApp',
+    keAtas: 'Back to top',
     footer: {
       tagline: 'Human Insight. Business Impact.',
       deskripsi: [

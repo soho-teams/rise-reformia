@@ -215,7 +215,8 @@ a:hover {
  */
 .header {
   --header-latar: var(--color-navy);
-  --header-garis: rgba(255, 255, 255, 0.12);
+  /* Di puncak halaman header menyatu dengan hero tanpa garis; garis muncul saat digulir. */
+  --header-garis: transparent;
   --header-teks: var(--color-on-primary);
   --header-teks-redup: rgba(255, 255, 255, 0.7);
   --header-pil-garis: rgba(255, 255, 255, 0.2);
@@ -4330,31 +4331,46 @@ a.paginasi__butir:hover {
   }
 }
 
-/* ---------- Tombol WhatsApp mengambang ---------- */
+/* ---------- Tombol kembali ke atas ---------- */
 
-.tombol-whatsapp {
+.tombol-ke-atas {
+  --color-focus-ring: var(--color-focus-ring-on-dark);
   position: fixed;
   right: max(var(--space-5), env(safe-area-inset-right, 0px));
   bottom: calc(var(--space-5) + env(safe-area-inset-bottom, 0px));
   z-index: 50;
   display: grid;
   place-items: center;
-  width: 60px;
-  height: 60px;
-  border: 2px solid var(--color-on-primary);
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border: 0;
   border-radius: var(--radius-full);
-  background: var(--color-whatsapp);
-  color: var(--color-on-primary);
+  background: var(--color-navy);
+  color: var(--color-secondary);
   /* Melayang di atas konten, jadi butuh bayangan agar terbaca di latar terang maupun navy. */
-  box-shadow: var(--shadow-lg);
+  box-shadow: 0 8px 24px rgba(14, 42, 74, 0.3), 0 0 0 1px rgba(255, 255, 255, 0.15);
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(12px);
+  visibility: hidden;
+  transition:
+    opacity 200ms ease,
+    transform 200ms ease,
+    visibility 200ms;
 }
 
-.tombol-whatsapp:hover {
-  color: var(--color-on-primary);
-  filter: brightness(0.92);
+.tombol-ke-atas[data-tampil='true'] {
+  opacity: 1;
+  transform: none;
+  visibility: visible;
 }
 
-.tombol-whatsapp:focus-visible {
+.tombol-ke-atas:hover {
+  background: var(--color-navy-2);
+}
+
+.tombol-ke-atas:focus-visible {
   outline-offset: 3px;
 }
 

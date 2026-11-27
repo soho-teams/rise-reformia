@@ -51,7 +51,7 @@ export const umum = {
       label: 'Pilih bahasa',
       nama: { id: 'Bahasa Indonesia', en: 'English' },
     },
-    tombolWhatsapp: 'Hubungi RISE lewat WhatsApp',
+    keAtas: 'Kembali ke atas',
     footer: {
       tagline: 'Human Insight. Business Impact.',
       deskripsi: [
