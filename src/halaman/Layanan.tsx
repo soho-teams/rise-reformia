@@ -36,7 +36,7 @@ export async function HalamanLayanan({ locale, params }: PropsLayanan & { locale
   const t = pesan.halamanLayanan[slug]
   const nama = pesan.layanan[slug]
   const r = rute(locale)
-  const kontak = await pengaturanSitusHalaman()
+  const kontak = await pengaturanSitusHalaman(locale)
   const faq = t.faq.filter((f) => 'jawab' in f || !situsTerindeks())
   const wa = kontak.whatsapp ? tautanWhatsapp(kontak.whatsapp, t.pesanWhatsapp) : undefined
 

@@ -3,7 +3,7 @@ import { APIError, type CollectionConfig, type Where } from 'payload'
 import { minimal, punyaPeran } from '@/access/peran'
 import { KOLOM_PENCARIAN_LEAD, PILIHAN_STATUS_NOTIFIKASI, PILIHAN_STATUS_TINDAK_LANJUT } from '@/lead/daftarAdmin'
 import { eksporLeadCsv } from '@/lead/ekspor'
-import { BATAS_LEAD, PILIHAN_LAYANAN } from '@/lead/periksa'
+import { BATAS_LEAD, PILIHAN_BAHASA_LEAD, PILIHAN_LAYANAN } from '@/lead/periksa'
 
 /** Permintaan konsultasi dari website. Berisi data pribadi (UU PDP): hanya Admin yang mengakses. */
 export const Leads: CollectionConfig = {
@@ -62,6 +62,17 @@ export const Leads: CollectionConfig = {
     { name: 'telepon', type: 'text' },
     { name: 'layanan', label: 'Layanan diminati', type: 'select', required: true, options: PILIHAN_LAYANAN },
     { name: 'pesan', type: 'textarea', required: true, maxLength: BATAS_LEAD.pesanMaks },
+    {
+      name: 'bahasa',
+      label: 'Bahasa form',
+      type: 'select',
+      required: true,
+      defaultValue: 'id',
+      options: [...PILIHAN_BAHASA_LEAD],
+      // Dicatat dari halaman tempat form dikirim; tidak diubah setelahnya.
+      access: { update: () => false },
+      admin: { position: 'sidebar', description: 'Bahasa halaman Kontak saat Lead mengirim form.' },
+    },
     {
       type: 'row',
       fields: [

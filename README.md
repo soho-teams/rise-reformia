@@ -57,6 +57,8 @@ Form di `/kontak` mengirim lewat server action ke `submitLead` (`src/lead/submit
 
 Di panel admin, Admin menandai status tindak lanjut Lead (`baru`, `dihubungi`, `selesai`), menyaring dan mencari Lead, lalu mengekspor hasilnya lewat tombol di atas daftar (`GET /api/leads/ekspor-csv`, memakai parameter `where` dan `search` yang sama dengan daftar). CSV memakai pemisah koma dengan BOM UTF-8, dan isian yang bisa dibaca sebagai rumus spreadsheet dinetralkan. Menghapus Lead bersifat permanen (tidak ada versi atau tempat sampah), sesuai hak subjek data UU PDP.
 
+Form juga ada di `/en/contact`. Setiap Lead mencatat `bahasa` (`id` atau `en`) dari halaman tempat form dikirim; bahasa ini menentukan bahasa pesan error, ikut diekspor ke CSV sebagai kolom "Bahasa form", dan tercantum di email notifikasi (yang tetap berbahasa Indonesia). Pesan pembuka WhatsApp dan jam layanan di Pengaturan Situs diisi per bahasa (pilih bahasa di pojok kanan atas panel admin).
+
 ## Insight
 
 Koleksi `insight` memakai drafts. Penulis menyusun draf miliknya sendiri. Editor ke atas menerbitkan, menarik, dan menyunting Insight siapa pun. Publik hanya melihat Insight yang terbit (`/insight`, `/insight/[slug]`). Setiap perubahan Insight memanggil `revalidasiSitus()` (`src/insight/revalidasi.ts`), jadi halaman yang sudah di-cache diperbarui tanpa deploy ulang. Tanda revalidasi ini hanya ada di memori server, jadi layout publik juga memasang `revalidate = 3600`: bila server restart sebelum halaman diminta lagi, versi lama pulih sendiri paling lama satu jam.

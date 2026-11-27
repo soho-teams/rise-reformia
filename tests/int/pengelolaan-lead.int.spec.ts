@@ -23,6 +23,7 @@ const buatLead = (data: Partial<Lead> = {}) =>
       email: 'sari@contoh.co.id',
       layanan: 'konsultasi-bisnis',
       pesan: 'Kami ingin menata ulang alur persetujuan pembelian.',
+      bahasa: 'id',
       persetujuanPdp: true,
       waktuPersetujuan: '2026-10-08T03:00:00.000Z',
       statusNotifikasi: 'terkirim',
@@ -66,7 +67,7 @@ describe('Pengelolaan Lead', () => {
 
     const semua = barisCsv(await eksporLeadCsv(payload, { user: admin }))
     expect(semua[0]).toBe(
-      'Tanggal masuk,Nama,Perusahaan,Jabatan,Email,Telepon,Layanan diminati,Pesan,Status tindak lanjut,Status notifikasi,Waktu persetujuan data pribadi',
+      'Tanggal masuk,Nama,Perusahaan,Jabatan,Email,Telepon,Layanan diminati,Pesan,Bahasa form,Status tindak lanjut,Status notifikasi,Waktu persetujuan data pribadi',
     )
     expect(semua).toHaveLength(4)
     // Koma dan tanda kutip di-escape; nilai yang bisa dibaca sebagai rumus spreadsheet dinetralkan.
@@ -77,6 +78,7 @@ describe('Pengelolaan Lead', () => {
     expect(semua.join('\n')).toContain(',+62 812 3456 7890,')
     expect(semua.join('\n')).toContain(",PT Maju d'Arc,")
     expect(semua.join('\n')).toContain('Konsultasi Bisnis')
+    expect(semua.join('\n')).toContain(',Indonesia,')
 
     const saringan = barisCsv(
       await eksporLeadCsv(payload, { user: admin, where: { statusTindakLanjut: { equals: 'selesai' } } }),

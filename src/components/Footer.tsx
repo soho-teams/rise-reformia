@@ -13,7 +13,7 @@ export async function Footer({ locale }: { locale: Locale }) {
   const t = getMessages(locale)
   const f = t.layout.footer
   const r = rute(locale)
-  const kontak = await pengaturanSitusHalaman()
+  const kontak = await pengaturanSitusHalaman(locale)
   const alamat = kontak.alamat?.split('\n').map((baris) => baris.trim()).filter(Boolean) ?? []
   return (
     <footer className="footer">

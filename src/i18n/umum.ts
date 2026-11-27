@@ -136,17 +136,18 @@ export const umum = {
     kontak: 'Hubungi kami',
   },
   // Copy dari docs/copy/kontak.md (SOH-142).
+  // Copy Kontak dari desain redesign (SOH-357).
   lead: {
     meta: {
-      title: 'Jadwalkan Konsultasi dengan RISE | Kontak',
+      title: 'Hubungi RISE | Diskusi Layanan',
       description:
-        'Ceritakan kebutuhan organisasi atau usaha Anda lewat form atau WhatsApp. Tim RISE akan menanggapi dan membantu menentukan langkah awal.',
+        'Ceritakan kebutuhan dan tantangan organisasi atau usaha Anda lewat formulir atau WhatsApp. Tim RISE siap berdiskusi dan membantu menentukan langkah awal.',
     },
-    judul: 'Jadwalkan konsultasi.',
+    judul: 'Hubungi kami untuk diskusi layanan',
     subjudul:
-      'Ceritakan kebutuhan organisasi atau usaha Anda. Kami akan menanggapi dan membantu menentukan langkah awal yang tepat.',
+      'Ceritakan kebutuhan dan tantangan organisasi atau usaha Anda. Tim RISE siap berdiskusi dan membantu mengidentifikasi langkah awal yang paling tepat.',
     pengantar:
-      'Isi form di bawah ini. Cukup informasi dasar, tidak perlu sempurna. Detailnya bisa kita bahas saat berdiskusi. Semua isian wajib, kecuali yang ditandai opsional.',
+      'Silakan lengkapi formulir berikut dengan informasi dasar. Anda tidak perlu menyiapkan penjelasan panjang; kebutuhan lebih lanjut dapat dibahas dalam diskusi awal. Semua kolom wajib diisi, kecuali yang ditandai opsional.',
     label: {
       nama: 'Nama lengkap',
       perusahaan: 'Perusahaan / organisasi',
@@ -156,29 +157,24 @@ export const umum = {
       layanan: 'Layanan diminati',
       pesan: 'Ceritakan kebutuhan Anda',
       opsional: '(opsional)',
-      pilihLayanan: 'Pilih Layanan',
+      pilihLayanan: 'Pilih layanan',
     },
     placeholder: {
       nama: 'Nama Anda',
-      perusahaan: 'Nama perusahaan atau usaha',
-      jabatan: 'Contoh: HR Manager, Direktur, Owner',
-      email: 'nama@perusahaan.com',
-      telepon: '0812 3456 7890',
-      pesan: 'Contoh: kami sedang menata ulang struktur organisasi dan ingin berdiskusi tentang langkah awalnya.',
-    },
-    bantuan: {
-      email: 'Kami membalas ke alamat ini.',
-      telepon: 'Isi bila Anda lebih nyaman dihubungi lewat telepon atau WhatsApp.',
-      pesan: 'Beberapa kalimat sudah cukup.',
+      perusahaan: 'Nama perusahaan',
+      jabatan: 'Contoh: HR Manager',
+      email: 'nama@perusahaan.co.id',
+      telepon: '08xx xxxx xxxx',
+      pesan: 'Ceritakan secara singkat situasi atau tantangan yang sedang dihadapi…',
     },
     layanan: {
       ...layanan,
       'belum-yakin': 'Belum yakin / perlu diskusi',
     },
-    judulForm: 'Form permintaan konsultasi',
+    judulForm: 'Formulir konsultasi',
     // Kalimat persetujuan dipecah supaya "Kebijakan Privasi" bisa menjadi tautan.
     persetujuan: {
-      awal: 'Saya menyetujui RISE memproses data pribadi yang saya isi pada form ini untuk menanggapi permintaan konsultasi saya, sesuai ',
+      awal: 'Saya setuju data ini digunakan RISE untuk menindaklanjuti permintaan konsultasi, sesuai ',
       tautan: 'Kebijakan Privasi',
       akhir: '.',
     },
@@ -202,25 +198,28 @@ export const umum = {
     },
     tombol: { kirim: 'Kirim permintaan konsultasi', mengirim: 'Mengirim...' },
     labelHoneypot: 'Situs web',
-    catatanPrivasi: 'Data Anda hanya kami gunakan untuk menanggapi permintaan ini. Baca selengkapnya di ',
     sukses: {
       judul: 'Terima kasih, permintaan Anda sudah kami terima.',
       // Waktu respons belum ditetapkan RISE; jangan menjanjikan durasi sampai ada datanya.
-      // Kalimat "salinan konfirmasi ke email" dari copy dihilangkan karena belum ada email otomatis ke Lead.
       isi: 'Kami akan menghubungi Anda melalui email.',
       penandaWaktu: 'PERLU DATA RISE: waktu respons, usulan: dalam 1 hari kerja',
-      penutup: 'Butuh jawaban lebih cepat? Anda dapat langsung menghubungi kami lewat WhatsApp.',
+      penutup: 'Perlu respons segera? Mari terhubung dengan RISE melalui WhatsApp.',
       tombolWhatsapp: 'Chat via WhatsApp',
       kembali: 'Kembali ke Beranda',
     },
+    kartuWhatsapp: {
+      judul: 'Perlu respons segera?',
+      isi: 'Mari terhubung dengan RISE melalui WhatsApp.',
+      tombol: 'Chat via WhatsApp',
+    },
     kontakLangsung: {
       judul: 'Atau hubungi kami langsung',
-      whatsapp: 'WhatsApp',
       email: 'Email',
       telepon: 'Telepon kantor',
-      alamat: 'Alamat',
       jam: 'Jam layanan',
+      alamat: 'Alamat kantor',
       penandaWhatsapp: 'PERLU DATA RISE: nomor WhatsApp bisnis',
     },
+    peta: 'Buka di Google Maps',
   },
 }

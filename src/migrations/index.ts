@@ -10,6 +10,7 @@ import * as migration_20261009_032432_kolom_storage_media from './20261009_03243
 import * as migration_20261127_122227_layanan_pelatihan_pengembangan from './20261127_122227_layanan_pelatihan_pengembangan'
 import * as migration_20261127_131919_pengalaman_klien_dan_bahasa from './20261127_131919_pengalaman_klien_dan_bahasa'
 import * as migration_20261127_142338_insight_dua_bahasa from './20261127_142338_insight_dua_bahasa'
+import * as migration_20261127_150645_kontak_dua_bahasa from './20261127_150645_kontak_dua_bahasa'
 
 export const migrations = [
   {
@@ -71,5 +72,10 @@ export const migrations = [
     up: migration_20261127_142338_insight_dua_bahasa.up,
     down: migration_20261127_142338_insight_dua_bahasa.down,
     name: '20261127_142338_insight_dua_bahasa',
+  },
+  {
+    up: migration_20261127_150645_kontak_dua_bahasa.up,
+    down: migration_20261127_150645_kontak_dua_bahasa.down,
+    name: '20261127_150645_kontak_dua_bahasa',
   },
 ]

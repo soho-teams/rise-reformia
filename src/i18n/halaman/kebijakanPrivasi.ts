@@ -5,13 +5,17 @@
 
 type Blok = { jenis: 'h2'; teks: string } | { jenis: 'p'; teks: string } | { jenis: 'ul' | 'ol'; butir: string[] }
 
-export const kebijakanPrivasi: {
+export type KebijakanPrivasi = {
   meta: { title: string; description: string }
   judul: string
   draf?: string
+  /** Catatan di atas teks terjemahan bahwa versi bahasa Indonesia yang berlaku. */
+  catatanBahasa?: string
   info: { label: string; isi: string }[]
   blok: Blok[]
-} = {
+}
+
+export const kebijakanPrivasi: KebijakanPrivasi = {
   meta: {
     title: 'Kebijakan Privasi | RISE',
     description:

@@ -18,6 +18,7 @@ export function isiEmailLead(lead: Lead): { subject: string; text: string } {
     ['Email', lead.email],
     ['Telepon', lead.telepon],
     ['Layanan diminati', t.layanan[lead.layanan]],
+    ['Bahasa form', lead.bahasa === 'en' ? 'Inggris' : 'Indonesia'],
     ['Persetujuan data pribadi', lead.waktuPersetujuan ?? undefined],
   ]
   return {
