@@ -1,25 +1,24 @@
 'use client'
 
+import { ArrowRight, ChevronDown } from 'lucide-react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
 
-import { getMessagesUmum } from '@/i18n/klien'
+import { getMessagesUmum, type Locale } from '@/i18n/klien'
 import { SLUG_LAYANAN } from '@/layanan'
-import { RUTE, ruteLayanan } from '@/situs/rute'
-
-const t = getMessagesUmum()
-const TAUTAN = [
-  { href: RUTE.insight, label: t.layout.nav.insight },
-  { href: RUTE.tentangKami, label: t.layout.nav.tentangKami },
-  { href: RUTE.kontak, label: t.layout.nav.kontak },
-]
+import { rute } from '@/situs/rute'
+import { IKON_LAYANAN } from './ikonLayanan'
+import { PemilihBahasa } from './PemilihBahasa'
 
 /**
- * Navigasi utama. Di layar lebar Layanan berupa dropdown; di ponsel seluruh menu
- * dilipat di balik tombol Menu dan daftar Layanan selalu terbuka di dalamnya.
+ * Navigasi utama. Di layar lebar Layanan berupa dropdown berikon; di ponsel seluruh menu
+ * dilipat di balik tombol Menu, daftar Layanan selalu terbuka, dan pemilih bahasa serta
+ * CTA ikut di dalam panel.
  */
-export function NavUtama() {
+export function NavUtama({ locale }: { locale: Locale }) {
+  const t = getMessagesUmum(locale).layout
+  const r = rute(locale)
   const pathname = usePathname()
   const [menuTerbuka, setMenuTerbuka] = useState(false)
   const [layananTerbuka, setLayananTerbuka] = useState(false)
@@ -62,6 +61,12 @@ export function NavUtama() {
   }
 
   const halamanIni = (href: string) => (pathname === href ? 'page' : undefined)
+  const diLayanan = SLUG_LAYANAN.some((slug) => pathname === r.layananDetail(slug))
+  const tautan = [
+    { href: r.insight, label: t.nav.insight, aktif: pathname === r.insight || pathname.startsWith(`${r.insight}/`) },
+    { href: r.tentangKami, label: t.nav.tentangKami, aktif: pathname === r.tentangKami },
+    { href: r.kontak, label: t.nav.kontak, aktif: pathname === r.kontak },
+  ]
 
   return (
     <div ref={wadah} className="nav-utama">
@@ -71,7 +76,7 @@ export function NavUtama() {
         className="nav-utama__toggle"
         aria-expanded={menuTerbuka}
         aria-controls="menu-utama"
-        aria-label={t.layout.menu}
+        aria-label={t.menu}
         onClick={() => setMenuTerbuka(!menuTerbuka)}
       >
         {/* Tiga garis hamburger; berubah menjadi tanda silang saat aria-expanded="true" (lihat CSS). */}
@@ -82,55 +87,84 @@ export function NavUtama() {
         </span>
       </button>
 
-      <nav id="menu-utama" aria-label={t.layout.navLabel} className="nav-utama__menu" data-terbuka={menuTerbuka} onClick={tutupSetelahPindah}>
-        <ul className="nav-utama__daftar">
-          <li>
-            <Link href={RUTE.beranda} aria-current={halamanIni(RUTE.beranda)} className="nav-utama__tautan">
-              {t.layout.nav.beranda}
-            </Link>
-          </li>
-          <li
-            className="nav-utama__grup"
-            onBlur={(e) => {
-              // Dropdown tertutup saat fokus keyboard keluar dari grup Layanan.
-              if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setLayananTerbuka(false)
-            }}
-          >
-            <button
-              ref={tombolLayanan}
-              type="button"
-              className="nav-utama__tautan nav-utama__pemicu"
-              aria-expanded={layananTerbuka}
-              aria-controls="submenu-layanan"
-              onClick={() => setLayananTerbuka(!layananTerbuka)}
-            >
-              {t.layout.nav.layanan}
-              <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
-                <path d="M2 4.5 6 8.5l4-4" fill="none" stroke="currentColor" strokeWidth="1.75" />
-              </svg>
-            </button>
-            <span id="label-layanan" className="nav-utama__label-grup">
-              {t.layout.nav.layanan}
-            </span>
-            <ul id="submenu-layanan" aria-labelledby="label-layanan" className="nav-utama__sub" data-terbuka={layananTerbuka}>
-              {SLUG_LAYANAN.map((slug) => (
-                <li key={slug}>
-                  <Link href={ruteLayanan(slug)} aria-current={halamanIni(ruteLayanan(slug))} className="nav-utama__subtautan">
-                    {t.layanan[slug]}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </li>
-          {TAUTAN.map(({ href, label }) => (
-            <li key={href}>
-              <Link href={href} aria-current={halamanIni(href)} className="nav-utama__tautan">
-                {label}
+      <div id="menu-utama" className="nav-utama__menu" data-terbuka={menuTerbuka} onClick={tutupSetelahPindah}>
+        <nav aria-label={t.navLabel}>
+          <ul className="nav-utama__daftar">
+            <li>
+              <Link href={r.beranda} aria-current={halamanIni(r.beranda)} className="nav-utama__tautan">
+                {t.nav.beranda}
               </Link>
             </li>
-          ))}
-        </ul>
-      </nav>
+            <li
+              className="nav-utama__grup"
+              onBlur={(e) => {
+                // Dropdown tertutup saat fokus keyboard keluar dari grup Layanan.
+                if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setLayananTerbuka(false)
+              }}
+            >
+              <button
+                ref={tombolLayanan}
+                type="button"
+                className="nav-utama__tautan nav-utama__pemicu"
+                data-aktif={diLayanan || undefined}
+                aria-expanded={layananTerbuka}
+                aria-controls="submenu-layanan"
+                onClick={() => setLayananTerbuka(!layananTerbuka)}
+              >
+                {t.nav.layanan}
+                <ChevronDown size={16} aria-hidden="true" className="nav-utama__chevron" />
+              </button>
+              <span id="label-layanan" className="nav-utama__label-grup">
+                {t.nav.layanan}
+              </span>
+              <div id="submenu-layanan" className="nav-utama__sub" data-terbuka={layananTerbuka}>
+                <p aria-hidden="true" className="nav-utama__sub-judul">
+                  {t.dropdownLayanan.judul}
+                </p>
+                <ul aria-labelledby="label-layanan">
+                  {SLUG_LAYANAN.map((slug) => {
+                    const Ikon = IKON_LAYANAN[slug]
+                    const href = r.layananDetail(slug)
+                    return (
+                      <li key={slug}>
+                        <Link href={href} aria-current={halamanIni(href)} className="nav-utama__subtautan">
+                          <span aria-hidden="true" className="nav-utama__sub-ikon">
+                            <Ikon size={20} />
+                          </span>
+                          <span className="nav-utama__sub-teks">
+                            <span className="nav-utama__sub-nama">{getMessagesUmum(locale).layanan[slug]}</span>
+                            <span className="nav-utama__sub-deskripsi">{t.dropdownLayanan.deskripsi[slug]}</span>
+                          </span>
+                          <ArrowRight size={16} aria-hidden="true" className="nav-utama__sub-panah" />
+                        </Link>
+                      </li>
+                    )
+                  })}
+                </ul>
+              </div>
+            </li>
+            {tautan.map(({ href, label, aktif }) => (
+              <li key={href}>
+                <Link
+                  href={href}
+                  aria-current={pathname === href ? 'page' : undefined}
+                  data-aktif={aktif || undefined}
+                  className="nav-utama__tautan"
+                >
+                  {label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        {/* Hanya di ponsel: di layar lebar pemilih bahasa dan CTA ada di kanan header. */}
+        <div className="nav-utama__ponsel">
+          <PemilihBahasa locale={locale} />
+          <Link href={r.kontak} className="tombol tombol--besar nav-utama__cta">
+            {t.ctaHeader}
+          </Link>
+        </div>
+      </div>
     </div>
   )
 }

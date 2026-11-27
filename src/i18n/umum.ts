@@ -8,11 +8,12 @@ const site = {
     'RISE (Reformia Inspirasi Semesta) adalah firma konsultan manajemen, psikologi industri dan organisasi, bisnis, serta pengembangan SDM untuk Klien B2B.',
 }
 
+// Urutan dan nama mengikuti desain redesign (docs/rise-reformia.pen, SOH-352).
 const layanan = {
   'konsultasi-manajemen': 'Konsultasi Manajemen',
-  'psikologi-industri-organisasi': 'Psikologi Industri & Organisasi',
   'konsultasi-bisnis': 'Konsultasi Bisnis',
-  'training-pengembangan': 'Training & Pengembangan',
+  'psikologi-industri-organisasi': 'Jasa Psikologi Industri & Organisasi',
+  'pelatihan-pengembangan': 'Pelatihan & Pengembangan',
 }
 
 /**
@@ -31,30 +32,43 @@ export const umum = {
     chatWhatsapp: 'Chat via WhatsApp',
   },
   layanan,
-  // Copy dari docs/copy/global.md (SOH-142).
+  // Header dan footer mengikuti desain redesign (SOH-352).
   layout: {
     lompat: 'Lewati ke konten utama',
     logoLabel: 'RISE, Beranda',
     navLabel: 'Navigasi utama',
     nav: { beranda: 'Beranda', layanan: 'Layanan', insight: 'Insight', tentangKami: 'Tentang Kami', kontak: 'Kontak' },
     menu: 'Menu',
+    // CTA di dalam halaman; halaman yang di-redesign memakai label dari desainnya sendiri.
     cta: 'Jadwalkan konsultasi',
-    // Label CTA di header ponsel, tempat label lengkap tidak muat di samping logo dan tombol Menu.
-    ctaPendek: 'Konsultasi',
+    ctaHeader: 'Hubungi kami',
+    dropdownLayanan: {
+      judul: 'RISE menyediakan 4 layanan utama',
+      deskripsi: {
+        'konsultasi-manajemen': 'Strategi, struktur, dan proses bisnis',
+        'konsultasi-bisnis': 'Penataan dan pengembangan usaha',
+        'psikologi-industri-organisasi': 'Asesmen, rekrutmen, dan diagnosis organisasi',
+        'pelatihan-pengembangan': 'Program kompetensi sesuai kebutuhan',
+      },
+    },
+    bahasa: {
+      label: 'Pilih bahasa',
+      nama: { id: 'Bahasa Indonesia', en: 'English' },
+    },
     tombolWhatsapp: 'Hubungi RISE lewat WhatsApp',
     kartu: { lihatLayanan: 'Lihat Layanan' },
     footer: {
-      tagline: 'Menata organisasi dengan cara yang manusiawi.',
-      deskripsi:
-        'RISE (Reformia Inspirasi Semesta) mendampingi organisasi dan pemilik usaha lewat konsultasi manajemen, psikologi industri dan organisasi, konsultasi bisnis, serta pengembangan kompetensi.',
+      tagline: 'Human Insight. Business Impact.',
+      deskripsi: [
+        'Kami adalah konsultan manajemen dan bisnis yang memadukan pemikiran strategis, keahlian di bidang modal manusia, serta penerapan perilaku organisasi untuk membantu berbagai organisasi menggali potensi mereka, memperkuat kapabilitas organisasi, dan mencapai kinerja bisnis yang berkelanjutan.',
+        'Pendekatan kami mengombinasikan pemahaman mendalam mengenai manusia, dinamika organisasi, dan tantangan bisnis untuk menghadirkan solusi yang praktis, berdampak, dan berkelanjutan.',
+      ],
       judulLayanan: 'Layanan',
-      judulPerusahaan: 'Perusahaan',
-      judulKontak: 'Hubungi kami',
-      telepon: 'Telepon',
-      whatsapp: 'WhatsApp',
+      judulKontak: 'Kontak',
+      judulKantor: 'Kantor',
       mediaSosial: 'Media sosial',
       kebijakanPrivasi: 'Kebijakan Privasi',
-      hakCipta: (tahun: number) => `© ${tahun} Reformia Inspirasi Semesta. Hak cipta dilindungi.`,
+      hakCipta: (tahun: number) => `© ${tahun} PT Reformia Inspirasi Semesta`,
     },
   },
   // Copy dari docs/copy/global.md, bagian Halaman Insight (SOH-142).

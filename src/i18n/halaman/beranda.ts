@@ -25,7 +25,7 @@ export const beranda = {
         'Asesmen, rekrutmen, dan pengembangan SDM berbasis psikologi, supaya keputusan tentang orang didasari data, bukan firasat.',
       'konsultasi-bisnis':
         'Pendampingan bagi owner bisnis dan UMKM untuk menata dan mengembangkan usaha dengan langkah yang realistis.',
-      'training-pengembangan':
+      'pelatihan-pengembangan':
         'Pelatihan dan program pengembangan kompetensi karyawan yang dirancang sesuai kebutuhan organisasi Anda.',
     },
   },

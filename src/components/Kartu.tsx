@@ -1,15 +1,14 @@
 import Image from 'next/image'
 import Link from 'next/link'
 
-import { getMessages } from '@/i18n'
-
-const t = getMessages().layout.kartu
+import { getMessages, type Locale } from '@/i18n'
 
 type Gambar = { src: string; alt: string }
 export type UkuranKartuInsight = 'utama' | 'biasa'
 
 /** Satu baris di daftar Layanan: nama, ringkasan, dan tautan ke halamannya. */
-export function KartuLayanan({ judul, ringkasan, href }: { judul: string; ringkasan: string; href: string }) {
+export function KartuLayanan({ judul, ringkasan, href, locale }: { judul: string; ringkasan: string; href: string; locale: Locale }) {
+  const t = getMessages(locale).layout.kartu
   return (
     <li className="kartu-layanan">
       <h3 className="kartu-layanan__judul">{judul}</h3>

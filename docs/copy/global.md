@@ -13,6 +13,8 @@ Pola: `{Judul halaman} | RISE`, maksimal 60 karakter. Insight: `{Judul Insight} 
 
 ## Navigasi utama (header)
 
+Sumber: desain redesign `docs/rise-reformia.pen` (SOH-352). Versi bahasa Inggris ada di `src/i18n/umum.en.ts`.
+
 | Urutan | Label | Tujuan |
 |---|---|---|
 | 1 | Beranda | / |
@@ -20,37 +22,39 @@ Pola: `{Judul halaman} | RISE`, maksimal 60 karakter. Insight: `{Judul Insight} 
 | 3 | Insight | /insight |
 | 4 | Tentang Kami | /tentang-kami |
 | 5 | Kontak | /kontak |
-| tombol | Jadwalkan konsultasi | /kontak |
+| pemilih bahasa | ID / EN | halaman padanan di bahasa lain |
+| tombol | Hubungi kami | /kontak |
 
 ### Submenu Layanan
-- Konsultasi Manajemen
-- Psikologi Industri & Organisasi
-- Konsultasi Bisnis
-- Training & Pengembangan
+Judul kecil: **RISE menyediakan 4 layanan utama**
+
+| Layanan | Deskripsi singkat |
+|---|---|
+| Konsultasi Manajemen | Strategi, struktur, dan proses bisnis |
+| Konsultasi Bisnis | Penataan dan pengembangan usaha |
+| Jasa Psikologi Industri & Organisasi | Asesmen, rekrutmen, dan diagnosis organisasi |
+| Pelatihan & Pengembangan | Program kompetensi sesuai kebutuhan |
 
 ### Mobile
-- Tombol buka menu (aria-label): Buka menu
-- Tombol tutup menu (aria-label): Tutup menu
+- Tombol menu (aria-label): Menu
+- Pemilih bahasa dan tombol Hubungi kami ada di dalam panel menu.
 - Tautan lompat (aksesibilitas): Lewati ke konten utama
 
 ## Footer
 
-**Tagline footer:** Menata organisasi dengan cara yang manusiawi.
-**Deskripsi singkat:** RISE (Reformia Inspirasi Semesta) mendampingi organisasi dan pemilik usaha lewat konsultasi manajemen, psikologi industri dan organisasi, konsultasi bisnis, serta pengembangan kompetensi.
+**Tagline footer:** Human Insight. Business Impact.
+**Deskripsi:**
+Kami adalah konsultan manajemen dan bisnis yang memadukan pemikiran strategis, keahlian di bidang modal manusia, serta penerapan perilaku organisasi untuk membantu berbagai organisasi menggali potensi mereka, memperkuat kapabilitas organisasi, dan mencapai kinerja bisnis yang berkelanjutan.
+
+Pendekatan kami mengombinasikan pemahaman mendalam mengenai manusia, dinamika organisasi, dan tantangan bisnis untuk menghadirkan solusi yang praktis, berdampak, dan berkelanjutan.
 
 **Kolom Layanan:** keempat Layanan (tautan sama seperti submenu)
-**Kolom Perusahaan:** Tentang Kami, Insight, Kontak
-**Kolom Hubungi Kami:**
-- WhatsApp: `[PERLU DATA RISE: nomor WhatsApp]`
-- Email: business@rise-reformia.id
-- Telepon: 021 7362 639
-- Alamat: Ged. Bintaro Business Center, Jl. RC Veteran No. 1-i, RT 001/RW 003, Kel. Bintaro, Kec. Pesanggrahan, Jakarta Selatan 12330
-- Jam layanan: Senin–Jumat, 08.00–17.00 WIB
-**Media sosial:** `[PERLU DATA RISE: akun media sosial resmi, misalnya LinkedIn dan Instagram]`
+**Kolom Kontak:** email, telepon kantor, jam layanan (dari Pengaturan Situs), ditambah media sosial bila diisi Admin
+**Kolom Kantor:** alamat kantor (dari Pengaturan Situs)
 
 **Baris legal:**
+- © {tahun berjalan} PT Reformia Inspirasi Semesta
 - Kebijakan Privasi
-- © {tahun berjalan} Reformia Inspirasi Semesta. Hak cipta dilindungi.
 
 *Developer: tahun diambil otomatis dari tanggal sistem.*
 

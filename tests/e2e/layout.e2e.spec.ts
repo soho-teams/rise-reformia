@@ -1,6 +1,6 @@
 import { expect, type Page, test } from '@playwright/test'
 
-const LAYANAN = ['Konsultasi Manajemen', 'Psikologi Industri & Organisasi', 'Konsultasi Bisnis', 'Training & Pengembangan']
+const LAYANAN = ['Konsultasi Manajemen', 'Konsultasi Bisnis', 'Jasa Psikologi Industri & Organisasi', 'Pelatihan & Pengembangan']
 
 const tidakAdaScrollHorizontal = async (page: Page) =>
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
@@ -18,7 +18,7 @@ test.describe('Layout publik', () => {
       await expect(nav.getByRole('link', { name: label, exact: true })).toBeVisible()
     }
     await expect(nav.getByRole('link', { name: 'Kontak', exact: true })).toHaveAttribute('aria-current', 'page')
-    await expect(header.getByRole('link', { name: 'Jadwalkan konsultasi' })).toHaveAttribute('href', '/kontak')
+    await expect(header.getByRole('link', { name: 'Hubungi kami' })).toHaveAttribute('href', '/kontak')
 
     const tombolLayanan = nav.getByRole('button', { name: 'Layanan' })
     await expect(tombolLayanan).toHaveAttribute('aria-expanded', 'false')
@@ -60,7 +60,8 @@ test.describe('Layout publik', () => {
     )
     await expect(footer).toContainText('Senin–Jumat, 08.00–17.00 WIB')
     await expect(footer.getByRole('link', { name: 'Kebijakan Privasi' })).toHaveAttribute('href', '/kebijakan-privasi')
-    await expect(footer).toContainText(`© ${new Date().getFullYear()} Reformia Inspirasi Semesta`)
+    await expect(footer).toContainText(`© ${new Date().getFullYear()} PT Reformia Inspirasi Semesta`)
+    for (const nama of LAYANAN) await expect(footer.getByRole('link', { name: nama })).toBeVisible()
     // Data yang belum dikirim RISE tidak boleh tampil sebagai placeholder di situs publik.
     await expect(footer).not.toContainText('PERLU DATA')
   })
@@ -100,8 +101,6 @@ test.describe('Layout publik di ponsel 360 px', () => {
     const tombol = header.getByRole('button', { name: 'Menu' })
     const nav = header.getByRole('navigation', { name: 'Navigasi utama' })
 
-    // CTA tetap terlihat di header ponsel tanpa membuka menu.
-    await expect(header.getByRole('link', { name: 'Konsultasi' })).toHaveAttribute('href', '/kontak')
     await expect(tombol).toHaveAttribute('aria-expanded', 'false')
     await expect(nav.getByRole('link', { name: 'Insight' })).toBeHidden()
 
@@ -111,6 +110,9 @@ test.describe('Layout publik di ponsel 360 px', () => {
     await expect(nav.getByRole('link', { name: 'Insight' })).toBeVisible()
     await expect(nav.getByRole('list', { name: 'Layanan' })).toBeVisible()
     for (const nama of LAYANAN) await expect(nav.getByRole('link', { name: nama })).toBeVisible()
+    // Pemilih bahasa dan CTA pindah ke dalam panel menu di ponsel.
+    await expect(header.getByRole('link', { name: 'Hubungi kami' })).toBeVisible()
+    await expect(header.getByRole('navigation', { name: 'Pilih bahasa' }).getByRole('link', { name: /^EN/ })).toBeVisible()
     await tidakAdaScrollHorizontal(page)
 
     await page.keyboard.press('Escape')
@@ -119,7 +121,7 @@ test.describe('Layout publik di ponsel 360 px', () => {
     await expect(nav.getByRole('link', { name: 'Insight' })).toBeHidden()
   })
 
-  for (const url of ['/', '/kontak', '/halaman-yang-tidak-ada']) {
+  for (const url of ['/', '/kontak', '/halaman-yang-tidak-ada', '/en', '/en/contact']) {
     test(`tidak ada scroll horizontal di ${url}`, async ({ page }) => {
       await page.goto(url)
       await tidakAdaScrollHorizontal(page)

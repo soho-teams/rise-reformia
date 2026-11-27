@@ -40,11 +40,12 @@ describe('Insight', () => {
 
     expect(docs.map((l) => l.slug)).toEqual([
       'konsultasi-manajemen',
-      'psikologi-industri-organisasi',
       'konsultasi-bisnis',
-      'training-pengembangan',
+      'psikologi-industri-organisasi',
+      'pelatihan-pengembangan',
     ])
-    expect(docs[1].nama).toBe('Psikologi Industri & Organisasi')
+    expect(docs[2].nama).toBe('Jasa Psikologi Industri & Organisasi')
+    expect(docs[3].nama).toBe('Pelatihan & Pengembangan')
   })
 
   it('Editor menerbitkan Insight lalu Insight tampil untuk publik', async () => {

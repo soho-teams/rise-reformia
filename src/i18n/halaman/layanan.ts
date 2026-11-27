@@ -104,7 +104,7 @@ export const halamanLayanan: Record<SlugLayanan, HalamanLayanan> = {
       {
         tanya: 'Bisakah dipadukan dengan Layanan RISE lain?',
         jawab:
-          'Bisa. Misalnya, penataan struktur dapat dilanjutkan dengan asesmen SDM atau Training & Pengembangan.',
+          'Bisa. Misalnya, penataan struktur dapat dilanjutkan dengan asesmen SDM atau Pelatihan & Pengembangan.',
       },
     ],
     penutup: {
@@ -122,7 +122,7 @@ export const halamanLayanan: Record<SlugLayanan, HalamanLayanan> = {
     },
     judul: 'Keputusan tentang orang, berdasarkan data yang bisa dipertanggungjawabkan.',
     pengantar:
-      'Layanan Psikologi Industri & Organisasi RISE membantu HR dan direksi dalam asesmen, rekrutmen, dan pengembangan SDM.',
+      'Layanan Jasa Psikologi Industri & Organisasi RISE membantu HR dan direksi dalam asesmen, rekrutmen, dan pengembangan SDM.',
     foto: {
       src: '/foto/layanan-psikologi-industri-organisasi.jpg',
       alt: 'Empat rekan kerja berdiskusi di meja kantor',
@@ -204,7 +204,7 @@ export const halamanLayanan: Record<SlugLayanan, HalamanLayanan> = {
       isi: 'Ceritakan peran atau tantangan yang sedang Anda hadapi, dan kami bantu menentukan pendekatan yang cocok.',
     },
     pesanWhatsapp:
-      'Halo RISE, saya tertarik dengan Layanan Psikologi Industri & Organisasi dan ingin berdiskusi lebih lanjut.',
+      'Halo RISE, saya tertarik dengan Layanan Jasa Psikologi Industri & Organisasi dan ingin berdiskusi lebih lanjut.',
   },
   'konsultasi-bisnis': {
     meta: {
@@ -299,17 +299,17 @@ export const halamanLayanan: Record<SlugLayanan, HalamanLayanan> = {
     pesanWhatsapp:
       'Halo RISE, saya tertarik dengan Layanan Konsultasi Bisnis dan ingin berdiskusi lebih lanjut.',
   },
-  'training-pengembangan': {
+  'pelatihan-pengembangan': {
     meta: {
-      title: 'Training & Pengembangan Kompetensi Karyawan | RISE',
+      title: 'Pelatihan & Pengembangan Kompetensi Karyawan | RISE',
       description:
         'Pelatihan dan program pengembangan kompetensi karyawan yang dirancang sesuai kebutuhan organisasi Anda, bukan paket seragam. Jadwalkan konsultasi.',
     },
     judul: 'Pelatihan yang berujung pada perubahan di tempat kerja.',
     pengantar:
-      'Training & Pengembangan RISE merancang pelatihan dan program pengembangan kompetensi sesuai kebutuhan organisasi Anda.',
+      'Pelatihan & Pengembangan RISE merancang pelatihan dan program pengembangan kompetensi sesuai kebutuhan organisasi Anda.',
     foto: {
-      src: '/foto/layanan-training-pengembangan.jpg',
+      src: '/foto/layanan-pelatihan-pengembangan.jpg',
       alt: 'Fasilitator memandu sesi pelatihan di depan peserta',
     },
     masalah: {
@@ -386,6 +386,6 @@ export const halamanLayanan: Record<SlugLayanan, HalamanLayanan> = {
       isi: 'Sampaikan tantangan kompetensi di tim Anda. Kami bantu merumuskan program yang sesuai.',
     },
     pesanWhatsapp:
-      'Halo RISE, saya tertarik dengan Layanan Training & Pengembangan dan ingin berdiskusi lebih lanjut.',
+      'Halo RISE, saya tertarik dengan Layanan Pelatihan & Pengembangan dan ingin berdiskusi lebih lanjut.',
   },
 }

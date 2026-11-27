@@ -1,9 +1,12 @@
-/** Empat Layanan RISE. Slug dipakai di URL halaman Layanan dan di isian Layanan diminati pada form Lead. */
+/**
+ * Empat Layanan RISE, dalam urutan tampil. Slug dipakai di URL halaman Layanan (bahasa Indonesia)
+ * dan di isian Layanan diminati pada form Lead. Slug URL bahasa Inggris ada di src/situs/rute.ts.
+ */
 export const SLUG_LAYANAN = [
   'konsultasi-manajemen',
-  'psikologi-industri-organisasi',
   'konsultasi-bisnis',
-  'training-pengembangan',
+  'psikologi-industri-organisasi',
+  'pelatihan-pengembangan',
 ] as const
 export type SlugLayanan = (typeof SLUG_LAYANAN)[number]
 

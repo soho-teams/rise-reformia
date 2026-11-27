@@ -343,9 +343,9 @@ export interface Lead {
   telepon?: string | null;
   layanan:
     | 'konsultasi-manajemen'
-    | 'psikologi-industri-organisasi'
     | 'konsultasi-bisnis'
-    | 'training-pengembangan'
+    | 'psikologi-industri-organisasi'
+    | 'pelatihan-pengembangan'
     | 'belum-yakin';
   pesan: string;
   persetujuanPdp: boolean;

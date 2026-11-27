@@ -4,9 +4,9 @@ import { buatInsight } from './insight'
 
 const LAYANAN = {
   'konsultasi-manajemen': 'Konsultasi Manajemen',
-  'psikologi-industri-organisasi': 'Psikologi Industri & Organisasi',
   'konsultasi-bisnis': 'Konsultasi Bisnis',
-  'training-pengembangan': 'Training & Pengembangan',
+  'psikologi-industri-organisasi': 'Jasa Psikologi Industri & Organisasi',
+  'pelatihan-pengembangan': 'Pelatihan & Pengembangan',
 } as const
 
 test.describe('Halaman Layanan', () => {
@@ -24,6 +24,12 @@ test.describe('Halaman Layanan', () => {
     expect((await page.goto('/layanan/tidak-ada'))?.status()).toBe(404)
   })
 
+  test('slug lama Training & Pengembangan dialihkan permanen ke slug baru', async ({ request }) => {
+    const res = await request.get('/layanan/training-pengembangan', { maxRedirects: 0 })
+    expect(res.status()).toBe(308)
+    expect(res.headers().location).toBe('/layanan/pelatihan-pengembangan')
+  })
+
   test('Insight terbit muncul di Layanan sesuai kategorinya saja, dan bisa disaring di daftar Insight', async ({
     page,
     request,
@@ -36,7 +42,7 @@ test.describe('Halaman Layanan', () => {
     await expect(page.getByRole('heading', { name: 'Insight terkait' })).toBeVisible()
     await expect(judul).toBeVisible()
 
-    for (const lain of ['konsultasi-manajemen', 'psikologi-industri-organisasi', 'training-pengembangan']) {
+    for (const lain of ['konsultasi-manajemen', 'psikologi-industri-organisasi', 'pelatihan-pengembangan']) {
       await page.goto(`/layanan/${lain}`)
       await expect(judul).toHaveCount(0)
     }

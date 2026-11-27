@@ -1,4 +1,4 @@
-import { getMessages } from '@/i18n'
+import { getMessages, type Locale } from '@/i18n'
 import { tautanWhatsapp } from '@/situs/telepon'
 import { kelasTombol } from './Tombol'
 
@@ -8,7 +8,9 @@ export function TombolChatWhatsapp({
   pesan,
   varian = 'whatsapp',
   besar,
+  locale,
 }: {
+  locale: Locale
   nomor: string | null | undefined
   pesan?: string | null
   varian?: 'whatsapp' | 'garis'
@@ -17,7 +19,7 @@ export function TombolChatWhatsapp({
   if (!nomor) return null
   return (
     <a href={tautanWhatsapp(nomor, pesan)} className={kelasTombol(varian, besar)} rel="noopener" target="_blank">
-      {getMessages().halamanLayananUmum.chatWhatsapp}
+      {getMessages(locale).halamanLayananUmum.chatWhatsapp}
     </a>
   )
 }

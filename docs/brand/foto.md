@@ -8,6 +8,6 @@ Foto di `public/foto/` berasal dari Unsplash (lisensi Unsplash: boleh dipakai ko
 | `layanan-konsultasi-manajemen.jpg` | Hero Konsultasi Manajemen | Catatan tempel di papan perencanaan (sesuai mockup) |
 | `layanan-psikologi-industri-organisasi.jpg` | Hero Psikologi Industri & Organisasi | Rekan kerja berdiskusi di meja kantor |
 | `layanan-konsultasi-bisnis.jpg` | Hero Konsultasi Bisnis | Pemilik toko memegang kunci |
-| `layanan-training-pengembangan.jpg` | Hero Training & Pengembangan | Sesi pelatihan |
+| `layanan-pelatihan-pengembangan.jpg` | Hero Pelatihan & Pengembangan | Sesi pelatihan |
 
 Ganti dengan foto kegiatan RISE sendiri begitu tersedia; foto asli lebih meyakinkan daripada foto stok.

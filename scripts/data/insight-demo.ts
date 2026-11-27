@@ -126,7 +126,7 @@ Owner tidak kehilangan kendali ketika mendelegasikan. Kendali berpindah dari men
     judul: 'Pelatihan yang terasa di tempat kerja disiapkan sebelum kelas dibuka',
     ringkasan:
       'Tujuan yang jelas, atasan peserta yang dilibatkan, dan rencana praktik membuat materi pelatihan lebih mungkin dipakai.',
-    kategori: 'training-pengembangan',
+    kategori: 'pelatihan-pengembangan',
     sampul: { berkas: 'sampul-4-pelatihan.jpg', alt: 'Peserta mendengarkan pemateri di ruang pelatihan' },
     isi: `Peserta pulang dari pelatihan dengan semangat baru dan catatan yang rapi. Seminggu kemudian, pekerjaan berjalan seperti biasa. Hal ini jarang disebabkan oleh materi yang buruk. Lebih sering, pelatihan dirancang sebagai acara satu hari, padahal perubahan cara kerja butuh persiapan sebelum dan dukungan sesudahnya.
 
