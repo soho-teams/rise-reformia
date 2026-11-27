@@ -1,24 +1,8 @@
 import Image from 'next/image'
 import Link from 'next/link'
 
-import { getMessages, type Locale } from '@/i18n'
-
 type Gambar = { src: string; alt: string }
 export type UkuranKartuInsight = 'utama' | 'biasa'
-
-/** Satu baris di daftar Layanan: nama, ringkasan, dan tautan ke halamannya. */
-export function KartuLayanan({ judul, ringkasan, href, locale }: { judul: string; ringkasan: string; href: string; locale: Locale }) {
-  const t = getMessages(locale).layout.kartu
-  return (
-    <li className="kartu-layanan">
-      <h3 className="kartu-layanan__judul">{judul}</h3>
-      <p className="kartu-layanan__ringkasan">{ringkasan}</p>
-      <Link href={href} className="kartu-layanan__tautan" aria-label={`${t.lihatLayanan}: ${judul}`}>
-        {t.lihatLayanan}
-      </Link>
-    </li>
-  )
-}
 
 /** Kartu Insight di daftar dan di halaman Layanan. Judul menjadi tautan ke Insight. */
 export function KartuInsight({

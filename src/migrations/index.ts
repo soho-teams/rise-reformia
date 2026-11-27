@@ -8,6 +8,7 @@ import * as migration_20261009_003603_profil_bagian_opsional from './20261009_00
 import * as migration_20261009_011841_default_pesan_whatsapp from './20261009_011841_default_pesan_whatsapp'
 import * as migration_20261009_032432_kolom_storage_media from './20261009_032432_kolom_storage_media'
 import * as migration_20261127_122227_layanan_pelatihan_pengembangan from './20261127_122227_layanan_pelatihan_pengembangan'
+import * as migration_20261127_131919_pengalaman_klien_dan_bahasa from './20261127_131919_pengalaman_klien_dan_bahasa'
 
 export const migrations = [
   {
@@ -59,5 +60,10 @@ export const migrations = [
     up: migration_20261127_122227_layanan_pelatihan_pengembangan.up,
     down: migration_20261127_122227_layanan_pelatihan_pengembangan.down,
     name: '20261127_122227_layanan_pelatihan_pengembangan',
+  },
+  {
+    up: migration_20261127_131919_pengalaman_klien_dan_bahasa.up,
+    down: migration_20261127_131919_pengalaman_klien_dan_bahasa.down,
+    name: '20261127_131919_pengalaman_klien_dan_bahasa',
   },
 ]

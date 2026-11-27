@@ -29,6 +29,16 @@ export default buildConfig({
   collections: [Insight, Layanan, Media, Konsultan, Klien, Testimoni, Users, Leads],
   globals: [PengaturanSitus, BagianOpsional],
   editor: lexicalEditor(),
+  // Bahasa situs (SOH-352). Field yang ditandai `localized` punya isi per bahasa; isi EN yang
+  // kosong memakai isi bahasa Indonesia.
+  localization: {
+    locales: [
+      { code: 'id', label: 'Bahasa Indonesia' },
+      { code: 'en', label: 'English' },
+    ],
+    defaultLocale: 'id',
+    fallback: true,
+  },
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: {
     outputFile: path.resolve(dirname, 'payload-types.ts'),

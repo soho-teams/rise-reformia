@@ -1,120 +1,112 @@
 ---
 halaman: Beranda
 url: /
-status: menunggu persetujuan RISE
-meta_title: "RISE | Konsultan Manajemen, SDM, dan Bisnis untuk Organisasi"
-meta_description: "RISE mendampingi HR, direksi, dan owner bisnis menata strategi, orang, dan usaha lewat empat Layanan konsultasi dan pengembangan. Jadwalkan konsultasi."
+sumber: docs/rise-reformia.pen (frame "RISE Beranda — Redesign"), SOH-353
+status: final dari desain; terjemahan EN di src/i18n/halaman/beranda.en.ts (PERLU TINJAUAN RISE)
+meta_title: "RISE | Konsultan Manajemen, Bisnis, dan SDM"
+meta_description: "RISE adalah mitra strategis bagi HR, direksi, dan pemilik bisnis: konsultasi manajemen, konsultasi bisnis, jasa psikologi industri dan organisasi, serta pelatihan dan pengembangan."
 ---
 
 # Beranda
 
+Copy di bawah sama dengan `src/i18n/halaman/beranda.ts`. Angka pengalaman Klien ("35+") dan daftar sektor diatur Admin di CMS (Bagian Opsional → Pengalaman Klien).
+
 ## Hero
 
-**Headline (rekomendasi):**
-Bisnis yang bertumbuh dimulai dari organisasi yang tertata.
+**Label:** Human Insight. Business Impact.
+**Judul:** Pertumbuhan bisnis yang berkelanjutan berawal dari organisasi yang tertata, dikelola dengan efektif, dan didukung oleh SDM yang kompeten.
+**Pengantar:** RISE adalah mitra strategis bagi HR, Direksi, dan pemilik bisnis dalam membangun organisasi yang efektif dan bisnis yang berkelanjutan melalui solusi terintegrasi di bidang strategi, organisasi, pengelolaan dan pengembangan SDM, serta pengembangan bisnis dan kapabilitas tim.
+**CTA:** Diskusi awal gratis → /kontak · Kenali layanan kami → #layanan
+**Kartu angka:** {jumlah Klien} organisasi swasta, BUMN, dan institusi pemerintah pernah didampingi konsultan RISE.
 
-**Alternatif headline:**
-- B. Strategi, orang, dan usaha Anda, ditata bersama.
-- C. Mitra konsultasi untuk organisasi yang ingin tumbuh dengan arah jelas.
+## Sorotan
 
-**Subheadline:**
-RISE mendampingi HR, direksi, dan owner bisnis menyelesaikan persoalan organisasi, mulai dari strategi dan struktur, penilaian dan pengembangan SDM, hingga pengembangan usaha dan kompetensi tim.
+- **Empat layanan, satu mitra** Manajemen, psikologi I/O, bisnis, dan pengembangan SDM.
+- **Dimulai dari memahami kondisi Anda** Rekomendasi disusun dari konteks organisasi Anda.
+- **Diskusi awal untuk memahami kebutuhan** Tanpa biaya, tanpa komitmen.
 
-**CTA utama:** Jadwalkan konsultasi
-**CTA sekunder:** Kenali Layanan kami
+## Layanan
 
-**Catatan rekomendasi:** Headline A dipilih karena langsung menyebut manfaat (bisnis bertumbuh) dan sebabnya (organisasi tertata), tanpa klaim yang butuh bukti. Headline B lebih pendek tetapi kurang spesifik. Headline C paling aman, tetapi paling datar.
+**Label:** Layanan kami
+**Judul:** Empat layanan, satu mitra untuk setiap tantangan organisasi.
+**Pengantar:** Setiap organisasi memiliki kebutuhan dan tantangan yang unik. Temukan layanan yang tepat untuk organisasi Anda, atau diskusikan tantangan yang sedang dihadapi bersama RISE. Kami siap membantu memetakan kebutuhan dan merumuskan solusi yang relevan.
 
-## Sorotan singkat (di bawah hero)
+### Konsultasi Manajemen
 
-Satu baris pendek di bawah hero, bisa ditampilkan sebagai tiga butir:
-- Empat Layanan, satu mitra
-- Dimulai dari memahami kondisi Anda
-- Konsultasi awal untuk menjajaki kebutuhan `[PERLU DATA RISE: apakah konsultasi awal gratis atau berbayar]`
+**Tagline:** Menyatukan arah, menggerakkan organisasi.
+**Deskripsi:** Membantu organisasi merumuskan strategi, membangun struktur yang efektif, dan menyederhanakan proses bisnis agar seluruh elemen organisasi bergerak selaras dalam mencapai tujuan bisnis.
+**Lingkup:** Strategi & Rencana Kerja · Struktur & Desain Organisasi · Proses Bisnis · Prosedur & Indikator Kinerja · Manajemen Perubahan
+**CTA:** Lihat detail layanan
 
-## Ringkasan Layanan
+### Konsultasi Bisnis
 
-**Judul section:** Empat Layanan untuk persoalan yang berbeda
-**Pengantar:** Setiap organisasi punya titik mulai yang berbeda. Pilih Layanan yang paling dekat dengan kebutuhan Anda, atau ceritakan situasinya dan kami bantu memetakan.
+**Tagline:** Usaha Anda telah berkembang. Saatnya menata bisnis untuk tumbuh lebih jauh.
+**Deskripsi:** Konsultasi Bisnis RISE mendampingi pemilik dan pengelola usaha dalam memperkuat pengelolaan bisnis, membangun sistem yang lebih efektif, serta merumuskan langkah pengembangan yang realistis dan berkelanjutan.
+**Lingkup:** Model Bisnis & Pasar · Rencana Pengembangan Usaha · Pengelolaan Tim & Organisasi · Indikator Kinerja Usaha · Kesiapan Pengembangan Usaha
+**CTA:** Lihat detail layanan
 
-### Kartu 1: Konsultasi Manajemen
-Judul kartu: Konsultasi Manajemen
-Deskripsi: Pendampingan menyusun strategi, merapikan struktur organisasi, dan menyederhanakan proses bisnis agar organisasi bergerak searah.
-Tautan: Lihat Layanan → `/layanan/konsultasi-manajemen`
+### Jasa Psikologi Industri & Organisasi
 
-### Kartu 2: Psikologi Industri & Organisasi
-Judul kartu: Psikologi Industri & Organisasi
-Deskripsi: Asesmen, rekrutmen, dan pengembangan SDM berbasis psikologi, supaya keputusan tentang orang didasari data, bukan firasat.
-Tautan: Lihat Layanan → `/layanan/psikologi-industri-organisasi`
+**Tagline:** Keputusan SDM yang lebih objektif dan berbasis data.
+**Deskripsi:** Membantu praktisi HR dan jajaran manajemen mengambil keputusan terkait SDM melalui pendekatan psikologi yang ilmiah dan berbasis data, mencakup asesmen, rekrutmen, serta pengembangan SDM.
+**Lingkup:** Asesmen Kandidat · Asesmen Karyawan · Dukungan Proses Rekrutmen · Pengembangan SDM Berbasis Asesmen · Diagnosis Organisasi
+**CTA:** Lihat detail layanan
 
-### Kartu 3: Konsultasi Bisnis
-Judul kartu: Konsultasi Bisnis
-Deskripsi: Pendampingan bagi owner bisnis dan UMKM untuk menata dan mengembangkan usaha dengan langkah yang realistis.
-Tautan: Lihat Layanan → `/layanan/konsultasi-bisnis`
+### Pelatihan & Pengembangan
 
-### Kartu 4: Training & Pengembangan
-Judul kartu: Training & Pengembangan
-Deskripsi: Pelatihan dan program pengembangan kompetensi karyawan yang dirancang sesuai kebutuhan organisasi Anda.
-Tautan: Lihat Layanan → `/layanan/pelatihan-pengembangan`
+**Tagline:** Dari pembelajaran menuju perubahan nyata di tempat kerja.
+**Deskripsi:** RISE merancang dan mengembangkan program pelatihan serta pengembangan kompetensi yang disesuaikan dengan kebutuhan organisasi, untuk meningkatkan kapabilitas individu dan efektivitas tim.
+**Lingkup:** Analisis Kebutuhan Pelatihan · Kepemimpinan & Manajerial · Interpersonal & Kerja Sama Tim · Talenta & Calon Pemimpin · Pemetaan Kompetensi
+**CTA:** Lihat detail layanan
 
-## Persoalan yang sering kami temui
+**Di bawah daftar:** Belum yakin layanan mana yang tepat? [Ceritakan situasinya, kami bantu memetakan] → /kontak
 
-**Judul section:** Mungkin ini terdengar akrab
-**Daftar (kartu pendek):**
-- "Tim bertambah, tetapi alur kerja dan pembagian tanggung jawab makin kabur."
-- "Rekrutmen sudah berjalan, tetapi sulit memastikan kandidat benar-benar cocok."
-- "Usaha berjalan, tetapi keputusan masih bergantung pada owner seorang."
-- "Pelatihan sudah diadakan, tetapi perubahan di tempat kerja tidak terasa."
+## Persoalan
 
-**Penutup section:** Kalau salah satunya mirip dengan situasi Anda, percakapan singkat bisa jadi awal yang baik.
-**Tombol:** Jadwalkan konsultasi
+**Label:** Apakah ini terasa familiar?
+**Judul:** Tantangan yang sering kami temui di lapangan.
+**Penutup:** Satu percakapan bisa menjadi awal dari solusi yang tepat.
+**CTA:** Ceritakan situasi Anda → /kontak
 
-## Alasan memilih RISE
+1. **Tim:** Pertumbuhan tim belum sepenuhnya diikuti dengan penataan alur kerja, pembagian peran, dan kejelasan tanggung jawab.
+2. **Rekrutmen:** Proses rekrutmen telah berjalan, tetapi kesesuaian kandidat dengan tuntutan jabatan dan kebutuhan organisasi belum dapat dipastikan secara optimal.
+3. **Kepemimpinan:** Bisnis terus berkembang, sementara pengambilan keputusan dan pengelolaan operasional masih terpusat pada pemilik usaha.
+4. **Pelatihan:** Pelatihan telah diberikan, tetapi penerapan pengetahuan dan keterampilan baru dalam pekerjaan belum optimal.
 
-**Judul section:** Mengapa organisasi bekerja sama dengan RISE
-**Pengantar:** Kami ingin pendampingan terasa seperti bekerja dengan mitra, bukan menerima laporan tebal yang berakhir di laci.
+## Mengapa RISE
 
-### Alasan 1: Satu mitra, empat sudut pandang
-Persoalan organisasi jarang berdiri sendiri. Strategi, orang, usaha, dan kompetensi saling berkaitan, dan keempat Layanan RISE dapat dipadukan sesuai kebutuhan.
+**Label:** Mengapa bermitra dengan RISE
+**Judul:** Konsultasi bukan sekadar laporan. Kami bekerja bersama Anda sampai solusinya nyata.
+**Bukti:** Konsultan RISE berpengalaman menangani proyek manajemen dan bisnis untuk perusahaan swasta nasional dan multinasional, BUMN, serta lembaga pemerintah.
+**Kartu angka:** {jumlah Klien} organisasi swasta, BUMN, dan institusi pemerintah pernah didampingi konsultan RISE.
 
-### Alasan 2: Memahami dulu, merekomendasikan kemudian
-Kami mulai dari mendengar kondisi dan tujuan Anda, lalu menyusun rekomendasi yang sesuai dengan konteks organisasi, bukan templat yang sama untuk semua.
+- **Multidisciplinary Expertise:** Pendekatan lintas disiplin yang mengintegrasikan manajemen, psikologi, dan bisnis untuk memahami persoalan organisasi secara menyeluruh.
+- **Evidence-Based Solutions:** Rekomendasi berdasarkan analisis, data, dan pendekatan ilmiah untuk keputusan yang lebih objektif dan tepat sasaran.
+- **Tailored to Your Needs:** Solusi dirancang berdasarkan karakteristik, tantangan, dan kebutuhan spesifik setiap organisasi, bukan pendekatan seragam.
+- **Practical & Sustainable Impact:** Solusi realistis yang dapat diterapkan dan berdampak nyata bagi efektivitas organisasi serta pertumbuhan bisnis.
 
-### Alasan 3: Profesional, tetapi manusiawi
-Kami bekerja dengan standar profesional dan komunikasi yang terbuka. Pendekatan kami melibatkan orang-orang di organisasi Anda, karena perubahan hanya bertahan kalau dijalani bersama.
+## Klien
 
-### Alasan 4: Rekomendasi yang bisa dijalankan
-Hasil kerja kami dirancang agar bisa langsung dipakai oleh tim Anda, dengan langkah yang jelas dan urutan prioritas.
+**Label:** Pengalaman konsultan RISE
+**Judul:** Dipercaya organisasi lintas sektor.
+**Pengantar:** Para konsultan RISE telah menangani proyek untuk perusahaan swasta nasional dan multinasional, BUMN, serta lembaga pemerintah.
+**Sektor:** dari CMS (awal: Perbankan & Keuangan 14, Asuransi & Penjaminan 7, Pemerintahan 4, Transportasi 6, Tambang & Manufaktur 6).
+**Keterangan logo (hanya bila toggle Klien menyala):** Sebagian dari {jumlah Klien} organisasi yang pernah didampingi konsultan RISE. Logo adalah milik masing-masing organisasi.
 
-### Alasan 5 (opsional, menunggu data)
-`[PERLU DATA RISE: keunggulan nyata yang dapat dibuktikan, misalnya pengalaman Konsultan, jumlah Klien, sertifikasi, atau metodologi khas. Bagian ini sengaja dikosongkan agar tidak ada klaim yang tak terbukti.]`
+## Alur kerja sama
 
-## Cara kerja singkat
+**Label:** Alur kerja sama
+**Judul:** Wujudkan perubahan bersama RISE
 
-**Judul section:** Bagaimana kita memulai
-1. **Ceritakan kebutuhan Anda.** Isi form atau hubungi kami lewat WhatsApp.
-2. **Diskusi awal.** Kami mendengar situasi Anda dan menjajaki apakah serta bagaimana RISE dapat membantu.
-3. **Usulan pendampingan.** Anda menerima usulan ruang lingkup dan langkah kerja untuk dipertimbangkan.
+1. **Sampaikan kebutuhan Anda:** Isi formulir atau hubungi RISE melalui WhatsApp.
+2. **Diskusi awal:** Mendengar situasi Anda dan mengidentifikasi area yang memerlukan pendampingan.
+3. **Usulan pendampingan:** RISE menyampaikan ruang lingkup, pendekatan, dan tahapan kerja.
+4. **Kesepakatan kerja sama:** Menyepakati cakupan pekerjaan, jadwal, dan mekanisme pelaksanaan.
+5. **Pelaksanaan proyek:** RISE memulai proses pendampingan sesuai kesepakatan.
 
-`[PERLU DATA RISE: konfirmasi alur kerja ini sesuai praktik RISE, termasuk bentuk konsultasi awal dan apakah ada usulan tertulis]`
+## Ajakan penutup
 
-## Insight terbaru
+**Judul:** Awali langkah Anda bersama RISE
+**Isi:** Ceritakan tantangan dan kebutuhan organisasi Anda. Tim RISE siap mendengarkan, memahami situasi, dan membantu mengidentifikasi langkah awal serta arah solusi yang paling tepat.
+**CTA:** Jadwalkan diskusi awal → /kontak · Chat via WhatsApp (bila nomor diisi)
 
-**Judul section:** Insight dari tim RISE
-**Pengantar:** Tulisan singkat tentang strategi, SDM, dan pengembangan usaha, ditulis oleh tim kami.
-**Tombol:** Baca semua Insight
-**Keadaan kosong (jika belum ada Insight diterbitkan):** Insight pertama kami sedang disiapkan. Sambil menunggu, silakan ceritakan kebutuhan Anda.
-
-*Catatan developer: section ini dinamis dari CMS dan boleh disembunyikan bila belum ada Insight.*
-
-## Klien kami
-
-*Catatan developer: section logo/testimoni Klien jangan ditampilkan sampai RISE menyediakan data.*
-`[PERLU DATA RISE: daftar Klien yang boleh dipublikasikan dan/atau testimoni beserta izin tertulis]`
-
-## CTA penutup
-
-**Headline:** Siap membicarakan kebutuhan organisasi Anda?
-**Isi:** Ceritakan tantangan yang sedang dihadapi. Kami akan menanggapi dan membantu menentukan langkah awal yang paling masuk akal.
-**Tombol utama:** Jadwalkan konsultasi
-**Tombol sekunder:** Chat via WhatsApp

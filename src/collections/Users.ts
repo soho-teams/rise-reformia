@@ -68,6 +68,10 @@ export const Users: CollectionConfig = {
         create: fieldMinimal('admin'),
         update: fieldMinimal('admin'),
       },
+      // Wajib diisi. Satu pengecualian: form pengguna pertama di browser (belum ada yang login),
+      // karena hook beforeValidate di server mengisinya dengan Admin sebelum validasi server.
+      validate: (nilai: unknown, { req }: { req?: { user?: unknown } }) =>
+        Boolean(nilai) || (typeof window !== 'undefined' && !req?.user) || 'Peran wajib diisi.',
       admin: { position: 'sidebar' },
     },
   ],

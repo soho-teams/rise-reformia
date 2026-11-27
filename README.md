@@ -80,6 +80,8 @@ Tombol Pratinjau di admin membuka `/next/pratinjau?slug=...`. Rute ini hanya men
 - Dev dan tes: Payload melakukan push schema secara otomatis.
 - Produksi: migrasi di `src/migrations/` dijalankan otomatis saat Payload pertama diinisialisasi (request pertama setelah start).
 - Setiap mengubah koleksi atau global, buat migrasi baru dengan `pnpm migrate:create <nama>` dan commit bersama perubahannya.
+- Jalankan `pnpm payload migrate` sebelum `next build` pada database yang masih punya migrasi tertunda (seperti `vercel.json` dan Seam 2). Build merender halaman statis di beberapa worker paralel; tanpa langkah itu, worker bisa menjalankan migrasi atau membuat baris global yang sama bersamaan. Karena itu data awal yang wajib ada (global Pengaturan Situs, sektor pengalaman Klien) dibuat di migrasi, bukan hanya di `onInit`.
+- Localization Payload aktif (`id` bawaan, `en`, fallback ke `id`). Field yang isinya berbeda per bahasa ditandai `localized: true`.
 
 ## Demo di Vercel
 
