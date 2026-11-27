@@ -45,8 +45,8 @@ Semua di `logo/`. Wordmark digambar sebagai path, jadi tidak bergantung pada fon
 | Monokrom tinta #1F2A2B | `rise-logo-mono.svg` |
 | Monokrom putih (di atas foto atau warna gelap) | `rise-logo-mono-white.svg` |
 | Ikon/simbol saja (penuh, mono, gelap) | `rise-symbol.svg`, `rise-symbol-mono.svg`, `rise-symbol-dark.svg` |
-| Favicon | `favicon.svg` (kotak navy, matahari kuning, garis biru laut; disederhanakan agar terbaca di 16 px; revisi 27 November 2026) |
-| App icon | `app-icon.svg` (512, latar navy, matahari kuning, garis biru laut; tanpa sudut membulat, biarkan OS yang memotong) |
+| Favicon | `favicon.svg` (tanpa latar/transparan, matahari kuning, garis biru laut; disederhanakan agar terbaca di 16 px; terbaca di tab terang maupun gelap; revisi 27 November 2026) |
+| App icon | `app-icon.svg` (512, latar navy, matahari kuning, garis biru laut; tanpa sudut membulat, biarkan OS yang memotong). Sengaja tidak transparan: iOS mengisi bagian transparan dengan hitam |
 | PNG | `png/`: favicon 16/32/48/64, app icon 192/512, apple-touch-icon 180, logo horizontal 1200 px, simbol 512 px |
 
 Catatan pakai:
