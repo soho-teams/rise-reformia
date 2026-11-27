@@ -61,6 +61,10 @@ Di panel admin, Admin menandai status tindak lanjut Lead (`baru`, `dihubungi`, `
 
 Koleksi `insight` memakai drafts. Penulis menyusun draf miliknya sendiri. Editor ke atas menerbitkan, menarik, dan menyunting Insight siapa pun. Publik hanya melihat Insight yang terbit (`/insight`, `/insight/[slug]`). Setiap perubahan Insight memanggil `revalidasiSitus()` (`src/insight/revalidasi.ts`), jadi halaman yang sudah di-cache diperbarui tanpa deploy ulang. Tanda revalidasi ini hanya ada di memori server, jadi layout publik juga memasang `revalidate = 3600`: bila server restart sebelum halaman diminta lagi, versi lama pulih sendiri paling lama satu jam.
 
+Teks Insight (judul, slug, ringkasan, isi, referensi, kartu ajakan, SEO) punya versi per bahasa. Versi Indonesia wajib; versi Inggris diisi Editor dengan memilih bahasa **English** di panel admin, lalu menerbitkan. Insight tanpa judul Inggris tidak tampil di `/en/insights` maupun di sitemap EN; semua kueri publik di `src/insight/data.ts` membaca satu bahasa tanpa fallback. Bila pengunjung membuka slug milik bahasa lain (misalnya lewat tombol bahasa), halaman detail mengarahkan ke slug padanannya, atau ke daftar Insight bila versi bahasa itu belum ada.
+
+Centang **Artikel pilihan** menampilkan Insight sebagai kartu besar di atas daftar; tanpa centang, Insight terbaru yang dipakai. Detail Insight menampilkan maksimal tiga artikel terkait dari Kategori Insight yang sama. Gambar diagram untuk artikel HPO (versi ID dan EN, gaya desain) ada di `docs/images/insight/`; `hpo-diagram-sumber.png` adalah diagram asli dari buku rujukan.
+
 Kategori Insight adalah relasi ke koleksi `layanan`. Empat entrinya dibuat otomatis saat Payload mulai (`pastikanLayanan` di `onInit`), memakai slug yang sama dengan isian Layanan di form Lead (`src/layanan.ts`), dan tidak bisa ditambah atau dihapus dari admin.
 
 Penulis Insight terisi otomatis dari pengguna yang login dan hanya dipakai di CMS; situs publik selalu menampilkan "Tim RISE". Bila akun penulis dihapus, Insight-nya tetap ada dan isian penulisnya dikosongkan (FK `ON DELETE SET NULL`).

@@ -163,7 +163,22 @@ export interface Insight {
     };
     [k: string]: unknown;
   };
+  /**
+   * Opsional. Sumber bacaan, satu per baris; tampil di kotak Referensi di akhir artikel.
+   */
+  referensi?: string | null;
+  /**
+   * Opsional. Kosongkan untuk memakai ajakan umum.
+   */
+  ajakan?: {
+    judul?: string | null;
+    isi?: string | null;
+  };
   kategori: number | Layanan;
+  /**
+   * Tampil besar di atas daftar Insight. Bila beberapa dicentang, yang terbaru yang dipakai.
+   */
+  pilihan?: boolean | null;
   penulis?: (number | null) | User;
   /**
    * Terisi otomatis saat pertama kali diterbitkan.
@@ -463,7 +478,15 @@ export interface InsightSelect<T extends boolean = true> {
   ringkasan?: T;
   sampul?: T;
   isi?: T;
+  referensi?: T;
+  ajakan?:
+    | T
+    | {
+        judul?: T;
+        isi?: T;
+      };
   kategori?: T;
+  pilihan?: T;
   penulis?: T;
   tanggalTerbit?: T;
   seo?:

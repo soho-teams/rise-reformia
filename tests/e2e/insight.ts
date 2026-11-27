@@ -26,3 +26,18 @@ export async function buatInsight(
   expect(res.ok()).toBe(true)
   return { ...(await res.json()).doc, token } as { id: number; slug: string; token: string }
 }
+
+/** Menambahkan versi bahasa Inggris ke Insight lewat REST API (`?locale=en`). */
+export async function terjemahkanInsight(request: APIRequestContext, insight: { id: number; token: string }, judul: string) {
+  const res = await request.patch(`/api/insight/${insight.id}?locale=en`, {
+    headers: { Authorization: `JWT ${insight.token}` },
+    data: {
+      judul,
+      ringkasan: `Summary for ${judul}.`,
+      isi: isiTeks('One paragraph of insight body for the smoke test.'),
+      _status: 'published',
+    },
+  })
+  expect(res.ok()).toBe(true)
+  return (await res.json()).doc as { slug: string }
+}
