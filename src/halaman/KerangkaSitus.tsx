@@ -4,7 +4,7 @@ import React from 'react'
 
 import { Footer } from '@/components/Footer'
 import { Header } from '@/components/Header'
-import { TombolWhatsapp } from '@/components/TombolWhatsapp'
+import { TombolKeAtas } from '@/components/TombolKeAtas'
 import { getMessages, LOCALE_OG, type Locale } from '@/i18n'
 import { gambarOgBawaan } from '@/situs/metadata'
 import { situsTerindeks, URL_SITUS } from '@/situs/url'
@@ -45,7 +45,7 @@ export function KerangkaSitus({ locale, children }: { locale: Locale; children: 
           {children}
         </main>
         <Footer locale={locale} />
-        <TombolWhatsapp locale={locale} />
+        <TombolKeAtas locale={locale} />
       </body>
     </html>
   )

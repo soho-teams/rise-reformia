@@ -46,9 +46,11 @@ export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
   CREATE INDEX "_insight_v_published_locale_idx" ON "_insight_v" USING btree ("published_locale");`)
 
   // Global dibuat di sini, sekali, sebelum build. Kalau dibiarkan ke onInit, worker build Next.js
-  // yang berjalan paralel bisa membuat baris global yang sama dua kali.
-  const pengaturan = await payload.findGlobal({ slug: 'pengaturan-situs', req })
-  if (!pengaturan.createdAt) await payload.updateGlobal({ slug: 'pengaturan-situs', data: {}, req })
+  // yang berjalan paralel bisa membuat baris global yang sama dua kali. Pakai SQL, bukan Payload API:
+  // API membaca skema terbaru, yang di migrasi berikutnya punya tabel yang belum ada di titik ini.
+  await db.execute(sql`
+  INSERT INTO "pengaturan_situs" ("created_at", "updated_at")
+    SELECT now(), now() WHERE NOT EXISTS (SELECT 1 FROM "pengaturan_situs");`)
 
   const ada = await payload.findGlobal({ slug: 'bagian-opsional', locale: 'id', req })
   if (ada.sektor?.length) return

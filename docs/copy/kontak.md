@@ -2,32 +2,35 @@
 halaman: Kontak
 url: /kontak
 status: menunggu persetujuan RISE
-meta_title: "Jadwalkan Konsultasi dengan RISE | Kontak"
-meta_description: "Ceritakan kebutuhan organisasi atau usaha Anda lewat form atau WhatsApp. Tim RISE akan menanggapi dan membantu menentukan langkah awal."
+meta_title: "Hubungi RISE | Diskusi Layanan"
+meta_description: "Ceritakan kebutuhan dan tantangan organisasi atau usaha Anda lewat formulir atau WhatsApp. Tim RISE siap berdiskusi dan membantu menentukan langkah awal."
 ---
 
 # Kontak
 
+*Redesign SOH-357 (docs/rise-reformia.pen): copy hero, pengantar, placeholder, persetujuan, dan konfirmasi di bawah sudah mengikuti desain. Versi EN ada di `/en/contact` (`src/i18n/umum.en.ts`), PERLU TINJAUAN RISE. Teks bantuan per isian dan catatan privasi di bawah tombol dihapus sesuai desain.*
+
 ## Hero
 
-**Headline:** Jadwalkan konsultasi.
-**Subheadline:** Ceritakan kebutuhan organisasi atau usaha Anda. Kami akan menanggapi dan membantu menentukan langkah awal yang tepat.
+**Headline:** Hubungi kami untuk diskusi layanan
+**Subheadline:** Ceritakan kebutuhan dan tantangan organisasi atau usaha Anda. Tim RISE siap berdiskusi dan membantu mengidentifikasi langkah awal yang paling tepat.
 
 ## Pengantar form
 
-Isi form di bawah ini. Cukup informasi dasar, tidak perlu sempurna. Detailnya bisa kita bahas saat berdiskusi.
+**Judul:** Formulir konsultasi
+Silakan lengkapi formulir berikut dengan informasi dasar. Anda tidak perlu menyiapkan penjelasan panjang; kebutuhan lebih lanjut dapat dibahas dalam diskusi awal. Semua kolom wajib diisi, kecuali yang ditandai opsional.
 
-## Form: label, placeholder, bantuan, dan pesan error
+## Form: label, placeholder, dan pesan error
 
-| Field | Label | Placeholder | Teks bantuan | Wajib |
-|---|---|---|---|---|
-| nama | Nama lengkap | Nama Anda | | Ya |
-| perusahaan | Perusahaan / organisasi | Nama perusahaan atau usaha | | Ya |
-| jabatan | Jabatan | Contoh: HR Manager, Direktur, Owner | | Ya |
-| email | Email | nama@perusahaan.com | Kami membalas ke alamat ini. | Ya |
-| telepon | Nomor telepon / WhatsApp | 0812 3456 7890 | Opsional. Isi bila Anda lebih nyaman dihubungi lewat telepon atau WhatsApp. | Tidak |
-| layanan | Layanan diminati | Pilih Layanan | | Ya |
-| pesan | Ceritakan kebutuhan Anda | Contoh: kami sedang menata ulang struktur organisasi dan ingin berdiskusi tentang langkah awalnya. | Beberapa kalimat sudah cukup. | Ya |
+| Field | Label | Placeholder | Wajib |
+|---|---|---|---|
+| nama | Nama lengkap | Nama Anda | Ya |
+| perusahaan | Perusahaan / organisasi | Nama perusahaan | Ya |
+| jabatan | Jabatan | Contoh: HR Manager | Ya |
+| email | Email | nama@perusahaan.co.id | Ya |
+| telepon | Nomor telepon / WhatsApp | 08xx xxxx xxxx | Tidak |
+| layanan | Layanan diminati | Pilih layanan | Ya |
+| pesan | Ceritakan kebutuhan Anda | Ceritakan secara singkat situasi atau tantangan yang sedang dihadapi… | Ya |
 | persetujuan | (checkbox, lihat di bawah) | | | Ya |
 
 *Catatan: telepon dibuat opsional agar hambatan mengisi form lebih rendah. Bila RISE ingin telepon wajib, ubah di sini dan di pesan error.*
@@ -42,7 +45,7 @@ Isi form di bawah ini. Cukup informasi dasar, tidak perlu sempurna. Detailnya bi
 *Developer: jika form dibuka dari halaman Layanan tertentu (`?layanan=...`), pilih opsi yang sesuai secara otomatis.*
 
 ### Checkbox persetujuan PDP (wajib dicentang)
-Saya menyetujui RISE memproses data pribadi yang saya isi pada form ini untuk menanggapi permintaan konsultasi saya, sesuai [Kebijakan Privasi](/kebijakan-privasi).
+Saya setuju data ini digunakan RISE untuk menindaklanjuti permintaan konsultasi, sesuai [Kebijakan Privasi](/kebijakan-privasi).
 
 ### Pesan error per field
 
@@ -76,12 +79,10 @@ Saya menyetujui RISE memproses data pribadi yang saya isi pada form ini untuk me
 ## Pesan konfirmasi terkirim
 
 **Judul:** Terima kasih, permintaan Anda sudah kami terima.
-**Isi:** Kami akan menghubungi Anda melalui email `[PERLU DATA RISE: waktu respons, usulan: dalam 1 hari kerja]`. Kami juga mengirim salinan konfirmasi ke email Anda.
-**Penutup:** Butuh jawaban lebih cepat? Anda dapat langsung menghubungi kami lewat WhatsApp.
+**Isi:** Kami akan menghubungi Anda melalui email. `[PERLU DATA RISE: waktu respons, usulan: dalam 1 hari kerja]`
+**Penutup:** Perlu respons segera? Mari terhubung dengan RISE melalui WhatsApp.
 **Tombol:** Chat via WhatsApp
 **Tautan sekunder:** Kembali ke Beranda
-
-*Catatan: "salinan konfirmasi ke email" hanya berlaku bila sistem mengirim email otomatis. Hapus kalimat itu bila tidak ada.*
 
 ### Email konfirmasi otomatis ke Lead (opsional)
 **Subjek:** Permintaan konsultasi Anda sudah kami terima
@@ -95,6 +96,12 @@ Tim kami akan menanggapi `[PERLU DATA RISE: waktu respons]`. Bila ada hal mendes
 Salam hangat,
 Tim RISE
 
+## Kartu WhatsApp (kolom kanan)
+
+**Judul:** Perlu respons segera?
+**Isi:** Mari terhubung dengan RISE melalui WhatsApp.
+**Tombol:** Chat via WhatsApp
+
 ## Kontak langsung
 
 **Judul section:** Atau hubungi kami langsung
@@ -102,7 +109,11 @@ Tim RISE
 - Email: business@rise-reformia.id
 - Telepon: 021 7362 639
 - Alamat: Ged. Bintaro Business Center, Jl. RC Veteran No. 1-i, RT 001/RW 003, Kel. Bintaro, Kec. Pesanggrahan, Jakarta Selatan 12330
-- Jam layanan: Senin–Jumat, 08.00–17.00 WIB
+- Jam layanan: Senin–Jumat, 08.00–17.00 WIB (versi EN: Monday–Friday, 08:00–17:00 WIB; diatur per bahasa di Pengaturan Situs)
+
+## Kartu peta
+
+Gambar statis (ilustrasi, bukan peta lokasi) dengan tombol **Buka di Google Maps** yang membuka pencarian alamat kantor di Google Maps. Tidak memakai iframe.
 
 ## Tombol WhatsApp
 
@@ -116,5 +127,4 @@ Halo RISE, saya tertarik dengan Layanan {nama Layanan} dan ingin berdiskusi lebi
 
 *Developer: pesan di atas di-URL-encode pada tautan `https://wa.me/{nomor}?text=...`. Nomor memakai format internasional tanpa tanda plus.*
 
-## Catatan privasi di bawah form
-Data Anda hanya kami gunakan untuk menanggapi permintaan ini. Baca selengkapnya di [Kebijakan Privasi](/kebijakan-privasi).
+*Pesan pembuka bawaan juga punya versi EN di Pengaturan Situs: "Hello RISE, I would like to discuss my organization’s or business’s needs. Please share more information."*

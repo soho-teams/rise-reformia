@@ -113,4 +113,20 @@ describe('Pengaturan Situs', () => {
 
     await payload.updateGlobal({ slug: 'pengaturan-situs', data: { whatsapp: '', mediaSosial: [] } })
   })
+
+  it('pesan pembuka WhatsApp dan jam layanan punya versi per bahasa', async () => {
+    const semula = await ambilPengaturanSitus(payload, 'id')
+    await payload.updateGlobal({
+      slug: 'pengaturan-situs',
+      locale: 'en',
+      data: { pesanWhatsapp: 'Hello RISE, I would like to talk.', jamLayanan: 'Monday–Friday, 08:00–17:00 WIB' },
+    })
+
+    const id = await ambilPengaturanSitus(payload, 'id')
+    const en = await ambilPengaturanSitus(payload, 'en')
+    expect(id.pesanWhatsapp).toBe(semula.pesanWhatsapp)
+    expect(id.jamLayanan).toBe(semula.jamLayanan)
+    expect(en.pesanWhatsapp).toBe('Hello RISE, I would like to talk.')
+    expect(en.jamLayanan).toBe('Monday–Friday, 08:00–17:00 WIB')
+  })
 })

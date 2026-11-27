@@ -27,6 +27,11 @@ export function KebijakanPrivasi({ locale }: { locale: Locale }) {
           { nama: t.judul, path: r.kebijakanPrivasi },
         ])}
       />
+      {t.catatanBahasa && (
+        <p role="note" className="halaman-teks__catatan-bahasa">
+          {t.catatanBahasa}
+        </p>
+      )}
       {t.draf && (
         <p role="note" className="halaman-teks__draf">
           {t.draf}

@@ -65,9 +65,13 @@ export const PengaturanSitus: GlobalConfig = {
           name: 'pesanWhatsapp',
           label: 'Pesan pembuka',
           type: 'textarea',
+          localized: true,
           // Dari docs/copy/kontak.md, bagian Tombol WhatsApp.
           defaultValue: 'Halo RISE, saya ingin berdiskusi tentang kebutuhan organisasi/usaha saya. Mohon informasinya.',
-          admin: { description: 'Teks yang sudah terisi saat pengunjung membuka chat.' },
+          admin: {
+            description:
+              'Teks yang sudah terisi saat pengunjung membuka chat. Versi bahasa Inggris diisi dengan memilih bahasa English.',
+          },
         },
       ],
     },
@@ -106,7 +110,13 @@ export const PengaturanSitus: GlobalConfig = {
             'Jakarta Selatan 12330',
           ].join('\n'),
         },
-        { name: 'jamLayanan', label: 'Jam layanan', type: 'text', defaultValue: 'Senin–Jumat, 08.00–17.00 WIB' },
+        {
+          name: 'jamLayanan',
+          label: 'Jam layanan',
+          type: 'text',
+          localized: true,
+          defaultValue: 'Senin–Jumat, 08.00–17.00 WIB',
+        },
       ],
     },
     {

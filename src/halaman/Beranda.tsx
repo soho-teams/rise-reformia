@@ -36,7 +36,7 @@ export async function Beranda({ locale }: { locale: Locale }) {
   const t = pesan.beranda
   const r = rute(locale)
   const [kontak, { klien, testimoni, pengalaman }] = await Promise.all([
-    pengaturanSitusHalaman(),
+    pengaturanSitusHalaman(locale),
     bagianOpsionalHalaman(locale),
   ])
   const nomor = (n: number) => String(n + 1).padStart(2, '0')

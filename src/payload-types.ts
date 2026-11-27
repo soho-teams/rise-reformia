@@ -363,6 +363,10 @@ export interface Lead {
     | 'pelatihan-pengembangan'
     | 'belum-yakin';
   pesan: string;
+  /**
+   * Bahasa halaman Kontak saat Lead mengirim form.
+   */
+  bahasa: 'id' | 'en';
   persetujuanPdp: boolean;
   waktuPersetujuan: string;
   statusTindakLanjut: 'baru' | 'dihubungi' | 'selesai';
@@ -640,6 +644,7 @@ export interface LeadsSelect<T extends boolean = true> {
   telepon?: T;
   layanan?: T;
   pesan?: T;
+  bahasa?: T;
   persetujuanPdp?: T;
   waktuPersetujuan?: T;
   statusTindakLanjut?: T;
@@ -698,7 +703,7 @@ export interface PengaturanSitus {
    */
   whatsapp?: string | null;
   /**
-   * Teks yang sudah terisi saat pengunjung membuka chat.
+   * Teks yang sudah terisi saat pengunjung membuka chat. Versi bahasa Inggris diisi dengan memilih bahasa English.
    */
   pesanWhatsapp?: string | null;
   emailNotifikasiLead?:

@@ -31,8 +31,13 @@ function notifierPalsu(gagal = false) {
   return { notifier, terkirim }
 }
 
-const kirim = (input: Record<string, unknown>, notifier: LeadNotifier, ip = '10.0.0.1', pembatas = buatPembatasMemori()) =>
-  submitLead(input, { payload, notifier, pembatas, ip })
+const kirim = (
+  input: Record<string, unknown>,
+  notifier: LeadNotifier,
+  ip = '10.0.0.1',
+  pembatas = buatPembatasMemori(),
+  locale: 'id' | 'en' = 'id',
+) => submitLead(input, { payload, notifier, pembatas, ip, locale })
 
 const semuaLead = async () => (await payload.find({ collection: 'leads', limit: 100 })).docs
 
@@ -58,6 +63,25 @@ describe('Kiriman Lead', () => {
     expect(lead.waktuPersetujuan).toBeTruthy()
     expect(lead.statusNotifikasi).toBe('terkirim')
     expect(terkirim.map((l) => l.email)).toEqual(['sari@contoh.co.id'])
+  })
+
+  it('kiriman dari halaman Kontak EN tersimpan dengan bahasa en dan pesan error berbahasa Inggris', async () => {
+    const { notifier, terkirim } = notifierPalsu()
+
+    const gagal = await kirim({ ...INPUT_VALID, email: 'bukan-email' }, notifier, '10.0.0.9', buatPembatasMemori(), 'en')
+    expect(gagal.ok).toBe(false)
+    if (!gagal.ok) expect(gagal.errors.email).toBe('This email address does not look right. Example: name@company.com.')
+
+    expect((await kirim(INPUT_VALID, notifier, '10.0.0.9', buatPembatasMemori(), 'en')).ok).toBe(true)
+    const [lead] = await semuaLead()
+    expect(lead.bahasa).toBe('en')
+    expect(terkirim).toHaveLength(1)
+  })
+
+  it('kiriman dari halaman Kontak ID tercatat berbahasa id', async () => {
+    await kirim(INPUT_VALID, notifierPalsu().notifier)
+    const [lead] = await semuaLead()
+    expect(lead.bahasa).toBe('id')
   })
 
   it('tanpa persetujuan data pribadi kiriman ditolak dan tidak disimpan', async () => {
@@ -202,7 +226,7 @@ describe('Akses data Lead', () => {
     await expect(
       payload.create({
         collection: 'leads',
-        data: { nama: 'X', perusahaan: 'X', jabatan: 'X', email: 'x@x.id', layanan: 'konsultasi-bisnis', pesan: 'Pesan yang cukup panjang.', persetujuanPdp: true, waktuPersetujuan: new Date().toISOString(), statusNotifikasi: 'gagal', statusTindakLanjut: 'baru' },
+        data: { nama: 'X', perusahaan: 'X', jabatan: 'X', email: 'x@x.id', layanan: 'konsultasi-bisnis', pesan: 'Pesan yang cukup panjang.', bahasa: 'id', persetujuanPdp: true, waktuPersetujuan: new Date().toISOString(), statusNotifikasi: 'gagal', statusTindakLanjut: 'baru' },
         overrideAccess: false,
       }),
     ).rejects.toThrow()

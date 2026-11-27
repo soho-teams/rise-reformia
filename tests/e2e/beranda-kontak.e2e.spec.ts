@@ -87,7 +87,7 @@ test.describe('Beranda, Kontak, dan Kebijakan Privasi', () => {
     await page.getByLabel('Email').fill('budi@majubersama.co.id')
     await page.getByLabel('Layanan diminati').selectOption('konsultasi-bisnis')
     await page.getByLabel('Ceritakan kebutuhan Anda').fill('Kami ingin mulai mendelegasikan keputusan harian ke kepala toko.')
-    await page.getByLabel(/Saya menyetujui RISE memproses data pribadi/).check()
+    await page.getByLabel(/Saya setuju data ini digunakan RISE/).check()
     await page.getByRole('button', { name: 'Kirim permintaan konsultasi' }).click()
 
     const sukses = page.getByRole('status').filter({ hasText: 'Terima kasih' })
@@ -106,7 +106,7 @@ test.describe('Beranda, Kontak, dan Kebijakan Privasi', () => {
     await expect(langsung).toContainText('business@rise-reformia.id')
     await expect(langsung).toContainText('021 7362 639')
 
-    await page.getByRole('form', { name: 'Form permintaan konsultasi' }).getByRole('link', { name: 'Kebijakan Privasi' }).first().click()
+    await page.getByRole('form', { name: 'Formulir konsultasi' }).getByRole('link', { name: 'Kebijakan Privasi' }).click()
     await expect(page).toHaveURL('/kebijakan-privasi')
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Kebijakan Privasi')
     // Selama teksnya draf, halaman diberi catatan draf dan tidak boleh diindeks.

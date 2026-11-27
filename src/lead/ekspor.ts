@@ -2,7 +2,7 @@ import { Forbidden, type Payload, type Where } from 'payload'
 
 import { punyaPeran } from '@/access/peran'
 import type { Lead, User } from '@/payload-types'
-import { PILIHAN_LAYANAN } from './periksa'
+import { PILIHAN_BAHASA_LEAD, PILIHAN_LAYANAN } from './periksa'
 import { KOLOM_PENCARIAN_LEAD, PILIHAN_STATUS_NOTIFIKASI, PILIHAN_STATUS_TINDAK_LANJUT } from './daftarAdmin'
 
 // Format "2026-10-08 10:00" (WIB) supaya spreadsheet bisa mengurutkannya sebagai tanggal.
@@ -24,6 +24,7 @@ const KOLOM: [string, (lead: Lead) => string | null | undefined][] = [
   ['Telepon', (l) => l.telepon],
   ['Layanan diminati', (l) => labelPilihan(PILIHAN_LAYANAN, l.layanan)],
   ['Pesan', (l) => l.pesan],
+  ['Bahasa form', (l) => labelPilihan(PILIHAN_BAHASA_LEAD, l.bahasa)],
   ['Status tindak lanjut', (l) => labelPilihan(PILIHAN_STATUS_TINDAK_LANJUT, l.statusTindakLanjut)],
   ['Status notifikasi', (l) => labelPilihan(PILIHAN_STATUS_NOTIFIKASI, l.statusNotifikasi)],
   ['Waktu persetujuan data pribadi', (l) => waktu(l.waktuPersetujuan)],

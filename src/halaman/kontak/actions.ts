@@ -4,7 +4,7 @@ import config from '@payload-config'
 import { headers } from 'next/headers'
 import { getPayload } from 'payload'
 
-import { getMessages } from '@/i18n'
+import { defaultLocale, getMessages, localeValid } from '@/i18n'
 import { buatNotifierSmtp } from '@/lead/notifier'
 import { buatPembatasMemori } from '@/lead/pembatas'
 import type { ErrorLead } from '@/lead/periksa'
@@ -29,18 +29,20 @@ export async function kirimLead(sebelumnya: StateFormLead, formData: FormData): 
     if (typeof v === 'string') nilai[k] = v
   })
   const percobaan = sebelumnya.percobaan + 1
+  // Bahasa halaman tempat form dikirim, dari isian tersembunyi `bahasa`.
+  const locale = localeValid(nilai.bahasa) ? nilai.bahasa : defaultLocale
   // X-Real-IP diisi reverse proxy kita (SOH-146); X-Forwarded-For dari klien bisa dipalsukan.
   const h = await headers()
   const ip = h.get('x-real-ip') ?? h.get('x-forwarded-for')?.split(',').at(-1)?.trim() ?? 'tanpa-ip'
 
   try {
     const payload = await getPayload({ config })
-    const hasil = await submitLead(nilai, { payload, notifier, pembatas, ip })
+    const hasil = await submitLead(nilai, { payload, notifier, pembatas, ip, locale })
     if (hasil.ok) return { status: 'sukses', errors: {}, nilai: {}, percobaan }
     return { status: 'gagal', errors: hasil.errors, pesan: hasil.pesan, nilai, percobaan }
   } catch (err) {
     // Hanya nama error: detail error bisa memuat isian pengunjung (data pribadi).
     console.error('Kiriman Lead gagal diproses:', err instanceof Error ? err.name : 'unknown')
-    return { status: 'gagal', errors: {}, pesan: getMessages().lead.error.server, nilai, percobaan }
+    return { status: 'gagal', errors: {}, pesan: getMessages(locale).lead.error.server, nilai, percobaan }
   }
 }

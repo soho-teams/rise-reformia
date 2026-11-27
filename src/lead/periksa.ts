@@ -1,7 +1,5 @@
-import { getMessagesUmum } from '@/i18n/klien'
+import { getMessagesUmum, type Locale } from '@/i18n/klien'
 import { SLUG_LAYANAN } from '@/layanan'
-
-const t = getMessagesUmum().lead
 
 export const LAYANAN_LEAD = [...SLUG_LAYANAN, 'belum-yakin'] as const
 export type LayananLead = (typeof LAYANAN_LEAD)[number]
@@ -9,7 +7,13 @@ export type LayananLead = (typeof LAYANAN_LEAD)[number]
 export const layananLeadValid = (nilai: unknown): nilai is LayananLead =>
   typeof nilai === 'string' && (LAYANAN_LEAD as readonly string[]).includes(nilai)
 
-export const PILIHAN_LAYANAN = LAYANAN_LEAD.map((value) => ({ value, label: t.layanan[value] }))
+// Label untuk panel admin dan ekspor CSV, yang selalu berbahasa Indonesia.
+export const PILIHAN_LAYANAN = LAYANAN_LEAD.map((value) => ({ value, label: getMessagesUmum('id').lead.layanan[value] }))
+
+export const PILIHAN_BAHASA_LEAD = [
+  { value: 'id', label: 'Indonesia' },
+  { value: 'en', label: 'Inggris' },
+] as const satisfies readonly { value: Locale; label: string }[]
 
 /** Field tersembunyi yang hanya diisi bot. */
 export const FIELD_HONEYPOT = 'situs'
@@ -32,8 +36,9 @@ export type DataLead = {
 
 const teks = (nilai: unknown): string => (typeof nilai === 'string' ? nilai.trim() : '')
 
-/** Memeriksa kiriman form; pesan error mengikuti copy halaman Kontak. */
-export function periksaLead(input: Record<string, unknown>): { data: DataLead } | { errors: ErrorLead } {
+/** Memeriksa kiriman form; pesan error mengikuti copy halaman Kontak dalam bahasa `locale`. */
+export function periksaLead(input: Record<string, unknown>, locale: Locale = 'id'): { data: DataLead } | { errors: ErrorLead } {
+  const t = getMessagesUmum(locale).lead
   const errors: ErrorLead = {}
   const nama = teks(input.nama)
   const perusahaan = teks(input.perusahaan)

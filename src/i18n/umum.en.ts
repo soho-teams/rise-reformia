@@ -44,7 +44,7 @@ export const umumEn: typeof umum = {
       label: 'Choose language',
       nama: { id: 'Bahasa Indonesia', en: 'English' },
     },
-    tombolWhatsapp: 'Contact RISE on WhatsApp',
+    keAtas: 'Back to top',
     footer: {
       tagline: 'Human Insight. Business Impact.',
       deskripsi: [
@@ -127,14 +127,15 @@ export const umumEn: typeof umum = {
   },
   lead: {
     meta: {
-      title: 'Schedule a Consultation with RISE | Contact',
+      title: 'Contact RISE | Discuss Our Services',
       description:
-        'Tell us about your organization or business needs through the form or WhatsApp. The RISE team will respond and help you define the first step.',
+        'Tell us about your organization’s or business’s needs and challenges through the form or WhatsApp. The RISE team is ready to talk and help you define the first step.',
     },
-    judul: 'Schedule a consultation.',
-    subjudul: 'Tell us about your organization or business needs. We will respond and help you define the right first step.',
+    judul: 'Contact us to discuss our services',
+    subjudul:
+      'Tell us about your organization’s or business’s needs and challenges. The RISE team is ready to talk and help identify the most suitable first step.',
     pengantar:
-      'Fill in the form below. Basic information is enough; we can discuss the details together. All fields are required unless marked optional.',
+      'Please fill in the form below with some basic information. You don’t need to prepare a long explanation; further needs can be discussed in the initial conversation. All fields are required unless marked optional.',
     label: {
       nama: 'Full name',
       perusahaan: 'Company / organization',
@@ -148,16 +149,11 @@ export const umumEn: typeof umum = {
     },
     placeholder: {
       nama: 'Your name',
-      perusahaan: 'Company or business name',
-      jabatan: 'E.g. HR Manager, Director, Owner',
+      perusahaan: 'Company name',
+      jabatan: 'E.g. HR Manager',
       email: 'name@company.com',
-      telepon: '0812 3456 7890',
-      pesan: 'E.g. we are restructuring our organization and would like to discuss where to start.',
-    },
-    bantuan: {
-      email: 'We will reply to this address.',
-      telepon: 'Fill this in if you prefer to be contacted by phone or WhatsApp.',
-      pesan: 'A few sentences are enough.',
+      telepon: '08xx xxxx xxxx',
+      pesan: 'Briefly describe the situation or challenge you are facing…',
     },
     layanan: {
       'konsultasi-manajemen': 'Management Consulting',
@@ -166,9 +162,9 @@ export const umumEn: typeof umum = {
       'pelatihan-pengembangan': 'Training & Development',
       'belum-yakin': 'Not sure yet / need to discuss',
     },
-    judulForm: 'Consultation request form',
+    judulForm: 'Consultation form',
     persetujuan: {
-      awal: 'I agree that RISE may process the personal data I submit in this form to respond to my consultation request, in accordance with the ',
+      awal: 'I agree that RISE may use this data to follow up on my consultation request, in accordance with the ',
       tautan: 'Privacy Policy',
       akhir: '.',
     },
@@ -192,23 +188,27 @@ export const umumEn: typeof umum = {
     },
     tombol: { kirim: 'Send consultation request', mengirim: 'Sending...' },
     labelHoneypot: 'Website',
-    catatanPrivasi: 'We only use your data to respond to this request. Read more in our ',
     sukses: {
       judul: 'Thank you, we have received your request.',
       isi: 'We will contact you by email.',
       penandaWaktu: 'PERLU DATA RISE: waktu respons, usulan: dalam 1 hari kerja',
-      penutup: 'Need a faster answer? You can reach us directly on WhatsApp.',
+      penutup: 'Need a faster response? Connect with RISE on WhatsApp.',
       tombolWhatsapp: 'Chat on WhatsApp',
       kembali: 'Back to home',
     },
+    kartuWhatsapp: {
+      judul: 'Need a faster response?',
+      isi: 'Connect with RISE on WhatsApp.',
+      tombol: 'Chat on WhatsApp',
+    },
     kontakLangsung: {
       judul: 'Or contact us directly',
-      whatsapp: 'WhatsApp',
       email: 'Email',
       telepon: 'Office phone',
-      alamat: 'Address',
       jam: 'Office hours',
+      alamat: 'Office address',
       penandaWhatsapp: 'PERLU DATA RISE: nomor WhatsApp bisnis',
     },
+    peta: 'Open in Google Maps',
   },
 }
