@@ -23,7 +23,10 @@ export type StateFormLead = {
 const pembatas = buatPembatasMemori()
 const notifier = buatNotifierSmtp(async () => tujuanNotifikasiLead(await getPayload({ config })))
 
-export async function kirimLead(sebelumnya: StateFormLead, formData: FormData): Promise<StateFormLead> {
+export async function kirimLead(
+  sebelumnya: StateFormLead,
+  formData: FormData,
+): Promise<StateFormLead> {
   const nilai: Record<string, string> = {}
   formData.forEach((v, k) => {
     if (typeof v === 'string') nilai[k] = v
@@ -31,9 +34,14 @@ export async function kirimLead(sebelumnya: StateFormLead, formData: FormData): 
   const percobaan = sebelumnya.percobaan + 1
   // Bahasa halaman tempat form dikirim, dari isian tersembunyi `bahasa`.
   const locale = localeValid(nilai.bahasa) ? nilai.bahasa : defaultLocale
-  // X-Real-IP diisi reverse proxy kita (SOH-146); X-Forwarded-For dari klien bisa dipalsukan.
+  // Produksi di belakang Cloudflare Tunnel: CF-Connecting-IP diisi Cloudflare dan aman dipercaya
+  // karena port aplikasi hanya terbuka di 127.0.0.1. X-Forwarded-For dari klien bisa dipalsukan.
   const h = await headers()
-  const ip = h.get('x-real-ip') ?? h.get('x-forwarded-for')?.split(',').at(-1)?.trim() ?? 'tanpa-ip'
+  const ip =
+    h.get('cf-connecting-ip') ??
+    h.get('x-real-ip') ??
+    h.get('x-forwarded-for')?.split(',').at(-1)?.trim() ??
+    'tanpa-ip'
 
   try {
     const payload = await getPayload({ config })
@@ -43,6 +51,12 @@ export async function kirimLead(sebelumnya: StateFormLead, formData: FormData): 
   } catch (err) {
     // Hanya nama error: detail error bisa memuat isian pengunjung (data pribadi).
     console.error('Kiriman Lead gagal diproses:', err instanceof Error ? err.name : 'unknown')
-    return { status: 'gagal', errors: {}, pesan: getMessages(locale).lead.error.server, nilai, percobaan }
+    return {
+      status: 'gagal',
+      errors: {},
+      pesan: getMessages(locale).lead.error.server,
+      nilai,
+      percobaan,
+    }
   }
 }
