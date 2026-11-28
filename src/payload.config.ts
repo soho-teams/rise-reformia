@@ -64,13 +64,13 @@ export default buildConfig({
     await pastikanPengaturanSitus(payload)
   },
   plugins: [
-    // Hosting tanpa disk menetap (demo Vercel) menyimpan unggahan Media di storage S3, misalnya
-    // Supabase Storage, bila S3_BUCKET diisi. Tanpa itu (VPS), Media tersimpan di folder media/.
+    // Opsional untuk hosting tanpa disk menetap: unggahan Media disimpan di storage S3 bila
+    // S3_BUCKET diisi. Tanpa itu (VPS produksi), Media tersimpan di folder media/.
     // File tetap disajikan lewat /api/media/file/..., jadi bucket boleh private.
     s3Storage({
       enabled: Boolean(process.env.S3_BUCKET),
       // Field tambahan adapter (mis. _objectKey) selalu ada di schema, aktif atau tidak, supaya
-      // migrasi sama untuk Vercel (S3 aktif) dan VPS atau tes (S3 nonaktif).
+      // migrasi sama dengan S3 aktif maupun nonaktif.
       alwaysInsertFields: true,
       collections: { media: true },
       bucket: process.env.S3_BUCKET ?? '',

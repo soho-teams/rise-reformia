@@ -8,7 +8,7 @@
  * 3. Versi Inggris beserta diagram Inggrisnya (SOH-361). Teks yang sudah diisi tim RISE di
  *    admin tidak ditimpa.
  *
- *   SITUS=https://rise-reformia.vercel.app EMAIL=... SANDI=... pnpm tsx scripts/isi-insight-hpo.ts
+ *   SITUS=https://rise-reformia.id EMAIL=... SANDI=... pnpm tsx scripts/isi-insight-hpo.ts
  */
 import { readFile } from 'node:fs/promises'
 import path from 'node:path'

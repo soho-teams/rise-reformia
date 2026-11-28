@@ -29,8 +29,8 @@ export default defineConfig({
   ],
   webServer: {
     // Database uji dikosongkan dulu (webServer jalan sebelum globalSetup Playwright), lalu migrasi
-    // dijalankan sebelum build, sama seperti vercel.json. Tanpa itu, worker build yang merender
-    // halaman statis secara paralel bisa menjalankan migrasi yang sama bersamaan dan saling bentrok.
+    // dijalankan sebelum build. Tanpa itu, worker build yang merender halaman statis secara paralel
+    // bisa menjalankan migrasi yang sama bersamaan dan saling bentrok.
     command: `tsx tests/setup/reset-db.ts && pnpm payload migrate && pnpm build && pnpm start --port ${PORT}`,
     url: `http://localhost:${PORT}`,
     reuseExistingServer: false,
