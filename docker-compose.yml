@@ -1,6 +1,7 @@
 # Produksi di VPS: `docker compose pull && docker compose up -d`.
-# Image dibangun di mesin dev: `docker build -t sohodigital/rise-reformia:prod . && docker push sohodigital/rise-reformia:prod`.
-# Tanpa reverse proxy: Cloudflare Tunnel di host meneruskan domain ke http://localhost:3000.
+# Image dibangun di mesin dev: `sh scripts/build-prod.sh`.
+# Caddy melayani HTTPS di port 80/443 (lihat Caddyfile). Port 127.0.0.1:3000 tetap dibuka untuk
+# Cloudflare Tunnel, supaya DNS bisa dikembalikan ke Proxied tanpa setup ulang.
 # Database memakai Postgres yang sudah ada di server (container db_postgres di network app_network).
 services:
   app:
@@ -13,6 +14,24 @@ services:
     volumes:
       # Unggahan Media (tanpa S3). Folder milik uid 1001 (user nextjs di image).
       - ./media:/app/media
+    networks:
+      - app_network
+
+  caddy:
+    image: caddy:2-alpine
+    container_name: rise-caddy
+    restart: unless-stopped
+    ports:
+      - '80:80'
+      - '443:443'
+      - '443:443/udp'
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      # Sertifikat dan kunci ACME; jangan dihapus agar tidak minta sertifikat ulang.
+      - ./caddy-data:/data
+      - ./caddy-config:/config
+    depends_on:
+      - app
     networks:
       - app_network
 

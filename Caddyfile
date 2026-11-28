@@ -1,0 +1,15 @@
+# HTTPS langsung di VPS (sertifikat Let's Encrypt otomatis), dipakai selama IP Cloudflare
+# zona ini diblokir sebagian ISP Indonesia. DNS @ dan www: A ke IP VPS, DNS only.
+rise-reformia.id {
+	encode zstd gzip
+	reverse_proxy rise-reformia:3000 {
+		# Rate limit Lead membaca CF-Connecting-IP lebih dulu; tanpa Cloudflare di depan, header
+		# itu bisa dipalsukan pengunjung, jadi dibuang dan IP asli dikirim lewat X-Real-IP.
+		header_up -CF-Connecting-IP
+		header_up X-Real-IP {remote_host}
+	}
+}
+
+www.rise-reformia.id {
+	redir https://rise-reformia.id{uri} permanent
+}
