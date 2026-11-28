@@ -160,7 +160,7 @@ export async function DaftarInsight({
                 {kategori ? pesan.layanan[kategori] : t.artikelTerbaru}
               </h2>
               {hasil.docs.length > 0 ? (
-                <div className="grid-insight">
+                <div className="grid-insight" data-muncul-urut>
                   {hasil.docs.map((doc) => (
                     <KartuInsight key={doc.id} insight={doc} locale={locale} />
                   ))}

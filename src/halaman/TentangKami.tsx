@@ -102,7 +102,7 @@ export async function TentangKami({ locale }: { locale: Locale }) {
               ))}
             </p>
           </div>
-          <ol className="cerita-rise__babak">
+          <ol className="cerita-rise__babak" data-muncul-urut>
             {t.cerita.babak.map(({ label, ikon, judul, isi }, i) => {
               const Ikon = IKON[ikon]
               return (
@@ -173,7 +173,7 @@ export async function TentangKami({ locale }: { locale: Locale }) {
           </div>
           <p className="kepala-bagian__pengantar nilai-rise__ringkas">{t.nilai.ringkas}</p>
         </div>
-        <ul className="nilai-rise__daftar">
+        <ul className="nilai-rise__daftar" data-muncul-urut>
           {t.nilai.butir.map(({ huruf, nama, padanan, isi }) => (
             <li key={nama}>
               <span aria-hidden="true" className="nilai-rise__huruf">
@@ -205,7 +205,7 @@ export async function TentangKami({ locale }: { locale: Locale }) {
               <strong>{pengalaman.jumlahKlien}</strong> {pesan.beranda.keteranganJumlahKlien}
             </p>
           </div>
-          <ul className="alasan-beranda__pilar">
+          <ul className="alasan-beranda__pilar" data-muncul-urut>
             {alasan.pilar.map(({ judul, isi }, i) => {
               const Ikon = IKON_PILAR[i]
               return (
@@ -237,7 +237,7 @@ export async function TentangKami({ locale }: { locale: Locale }) {
             </div>
             <p className="kepala-bagian__pengantar">{t.konsultan.pengantar}</p>
           </div>
-          <ul className="konsultan__grid">
+          <ul className="konsultan__grid" data-muncul-urut>
             {konsultan.map((k) => {
               const foto = gambar(k.foto, 'kartu')
               return (

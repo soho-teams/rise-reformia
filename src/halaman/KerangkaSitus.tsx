@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { Inter, Plus_Jakarta_Sans } from 'next/font/google'
 import React from 'react'
 
+import { EfekMuncul } from '@/components/animasi/EfekMuncul'
 import { Footer } from '@/components/Footer'
 import { Header } from '@/components/Header'
 import { TombolKeAtas } from '@/components/TombolKeAtas'
@@ -46,6 +47,7 @@ export function KerangkaSitus({ locale, children }: { locale: Locale; children: 
         </main>
         <Footer locale={locale} />
         <TombolKeAtas locale={locale} />
+        <EfekMuncul />
       </body>
     </html>
   )
