@@ -27,9 +27,17 @@ test.describe('WhatsApp dan tombol kembali ke atas', () => {
     await ubahPengaturan(request, semula)
   })
 
-  test('tombol Chat via WhatsApp tidak tampil selama nomor WhatsApp kosong', async ({ page }) => {
+  test('tanpa nomor WhatsApp, tombol dan kartu WhatsApp tidak tampil dan teks tidak menyebut WhatsApp', async ({ page }) => {
     await page.goto('/')
     await expect(page.getByRole('link', { name: /WhatsApp/ })).toHaveCount(0)
+    await expect(page.getByRole('main')).toContainText('Isi formulir atau hubungi RISE lewat email atau telepon.')
+
+    await page.goto('/kontak')
+    const main = page.getByRole('main')
+    await expect(main.getByRole('link', { name: /WhatsApp/ })).toHaveCount(0)
+    await expect(main).not.toContainText('PERLU DATA')
+    await expect(main).not.toContainText('Perlu respons segera?')
+    await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /lewat formulir\. Tim RISE/)
   })
 
   test('tombol Chat via WhatsApp memakai wa.me dan pesan pembuka setelah Admin mengisi nomor; tidak ada tombol mengambang', async ({
@@ -42,6 +50,7 @@ test.describe('WhatsApp dan tombol kembali ke atas', () => {
     })
 
     await page.goto('/')
+    await expect(page.getByRole('main')).toContainText('Isi formulir atau hubungi RISE melalui WhatsApp.')
     const tombol = page.getByRole('main').getByRole('link', { name: 'Chat via WhatsApp' })
     await expect(tombol).toBeVisible()
     await expect(tombol).toHaveAttribute(

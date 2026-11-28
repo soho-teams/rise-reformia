@@ -3,7 +3,6 @@ import Image from 'next/image'
 import Link from 'next/link'
 
 import { JsonLd } from '@/components/JsonLd'
-import { PenandaData } from '@/components/PenandaData'
 import { getMessages, type Locale } from '@/i18n'
 import { layananLeadValid } from '@/lead/periksa'
 import { jsonLdRemah } from '@/situs/jsonLd'
@@ -15,9 +14,13 @@ import { FormLead } from './kontak/FormLead'
 
 export type PropsKontak = { searchParams: Promise<{ layanan?: string }> }
 
-// Satu URL kanonis walaupun CTA Layanan menambahkan ?layanan=.
-export const metadataKontak = (locale: Locale) =>
-  metadataHalaman({ ...getMessages(locale).lead.meta, path: rute(locale).kontak })
+// Satu URL kanonis walaupun CTA Layanan menambahkan ?layanan=. Selama nomor WhatsApp kosong,
+// deskripsinya tidak menyebut WhatsApp.
+export async function metadataKontak(locale: Locale) {
+  const { meta, deskripsiTanpaWhatsapp } = getMessages(locale).lead
+  const { whatsapp } = await pengaturanSitusHalaman(locale)
+  return metadataHalaman({ ...meta, description: whatsapp ? meta.description : deskripsiTanpaWhatsapp, path: rute(locale).kontak })
+}
 
 /** Tautan pencarian Google Maps dari alamat kantor di Pengaturan Situs. */
 const tautanPeta = (alamat: string) =>
@@ -72,7 +75,7 @@ export async function Kontak({ locale, searchParams }: PropsKontak & { locale: L
           />
 
           <aside aria-labelledby="judul-langsung" className="kontak-langsung">
-            {wa ? (
+            {wa && (
               <div className="kartu-whatsapp">
                 <div className="kartu-whatsapp__atas">
                   <span aria-hidden="true" className="kartu-whatsapp__ikon">
@@ -88,8 +91,6 @@ export async function Kontak({ locale, searchParams }: PropsKontak & { locale: L
                   <ArrowUpRight size={18} aria-hidden="true" />
                 </a>
               </div>
-            ) : (
-              <PenandaData>{k.penandaWhatsapp}</PenandaData>
             )}
 
             <div className="kartu-kontak">

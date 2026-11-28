@@ -4,7 +4,10 @@ url: /kontak
 status: menunggu persetujuan RISE
 meta_title: "Hubungi RISE | Diskusi Layanan"
 meta_description: "Ceritakan kebutuhan dan tantangan organisasi atau usaha Anda lewat formulir atau WhatsApp. Tim RISE siap berdiskusi dan membantu menentukan langkah awal."
+meta_description_tanpa_whatsapp: "Ceritakan kebutuhan dan tantangan organisasi atau usaha Anda lewat formulir. Tim RISE siap berdiskusi dan membantu menentukan langkah awal."
 ---
+
+> Semua bagian WhatsApp hanya tampil bila nomor WhatsApp diisi di Pengaturan Situs. Selama kosong, kartu dan tombol WhatsApp disembunyikan dan teks memakai versi "tanpa WhatsApp" (SOH-364).
 
 # Kontak
 
@@ -68,6 +71,7 @@ Saya setuju data ini digunakan RISE untuk menindaklanjuti permintaan konsultasi,
 
 ### Pesan error umum (tingkat form)
 - Gagal mengirim (server): Maaf, pesan Anda belum terkirim. Silakan coba lagi sebentar lagi, atau hubungi kami lewat WhatsApp.
+  - Tanpa nomor WhatsApp: Maaf, pesan Anda belum terkirim. Silakan coba lagi sebentar lagi, atau hubungi kami lewat email atau telepon.
 - Tidak ada koneksi: Koneksi internet Anda tampaknya terputus. Periksa koneksi, lalu coba kirim lagi.
 - Terlalu banyak percobaan: Anda sudah mengirim beberapa kali dalam waktu singkat. Mohon tunggu beberapa menit, lalu coba lagi.
 - Ringkasan di atas form (aksesibilitas): Ada {n} isian yang perlu diperbaiki. Periksa kolom yang ditandai.
@@ -105,7 +109,7 @@ Tim RISE
 ## Kontak langsung
 
 **Judul section:** Atau hubungi kami langsung
-- WhatsApp: `[PERLU DATA RISE: nomor WhatsApp bisnis]`
+- WhatsApp: lewat kartu WhatsApp di atas, bila nomor diisi di Pengaturan Situs
 - Email: business@rise-reformia.id
 - Telepon: 021 7362 639
 - Alamat: Ged. Bintaro Business Center, Jl. RC Veteran No. 1-i, RT 001/RW 003, Kel. Bintaro, Kec. Pesanggrahan, Jakarta Selatan 12330

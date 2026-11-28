@@ -131,6 +131,8 @@ export const umumEn: typeof umum = {
       description:
         'Tell us about your organization’s or business’s needs and challenges through the form or WhatsApp. The RISE team is ready to talk and help you define the first step.',
     },
+    deskripsiTanpaWhatsapp:
+      'Tell us about your organization’s or business’s needs and challenges through the form. The RISE team is ready to talk and help you define the first step.',
     judul: 'Contact us to discuss our services',
     subjudul:
       'Tell us about your organization’s or business’s needs and challenges. The RISE team is ready to talk and help identify the most suitable first step.',
@@ -183,6 +185,7 @@ export const umumEn: typeof umum = {
       persetujuan: 'To continue, please tick the data processing consent.',
       terlaluSering: 'You have submitted several times in a short period. Please wait a few minutes and try again.',
       server: 'Sorry, your message could not be sent. Please try again shortly, or contact us on WhatsApp.',
+      serverTanpaWhatsapp: 'Sorry, your message could not be sent. Please try again shortly, or contact us by email or phone.',
       offline: 'You appear to be offline. Check your connection and try again.',
       ringkasan: (n: number) => `${n} ${n === 1 ? 'field needs' : 'fields need'} attention. Please check the highlighted fields.`,
     },
@@ -206,7 +209,6 @@ export const umumEn: typeof umum = {
       telepon: 'Office phone',
       jam: 'Office hours',
       alamat: 'Office address',
-      penandaWhatsapp: 'PERLU DATA RISE: nomor WhatsApp bisnis',
     },
     peta: 'Open in Google Maps',
   },

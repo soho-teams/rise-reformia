@@ -99,6 +99,7 @@ Copy di bawah sama dengan `src/i18n/halaman/beranda.ts`. Angka pengalaman Klien 
 **Judul:** Wujudkan perubahan bersama RISE
 
 1. **Sampaikan kebutuhan Anda:** Isi formulir atau hubungi RISE melalui WhatsApp.
+   - Tanpa nomor WhatsApp: Isi formulir atau hubungi RISE lewat email atau telepon.
 2. **Diskusi awal:** Mendengar situasi Anda dan mengidentifikasi area yang memerlukan pendampingan.
 3. **Usulan pendampingan:** RISE menyampaikan ruang lingkup, pendekatan, dan tahapan kerja.
 4. **Kesepakatan kerja sama:** Menyepakati cakupan pekerjaan, jadwal, dan mekanisme pelaksanaan.

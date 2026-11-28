@@ -155,7 +155,12 @@ export const beranda = {
     label: 'Alur kerja sama',
     judul: 'Wujudkan perubahan bersama RISE',
     langkah: [
-      { judul: 'Sampaikan kebutuhan Anda', isi: 'Isi formulir atau hubungi RISE melalui WhatsApp.' },
+      {
+        judul: 'Sampaikan kebutuhan Anda',
+        isi: 'Isi formulir atau hubungi RISE melalui WhatsApp.',
+        // Dipakai selama nomor WhatsApp di Pengaturan Situs kosong.
+        isiTanpaWhatsapp: 'Isi formulir atau hubungi RISE lewat email atau telepon.',
+      },
       { judul: 'Diskusi awal', isi: 'Mendengar situasi Anda dan mengidentifikasi area yang memerlukan pendampingan.' },
       { judul: 'Usulan pendampingan', isi: 'RISE menyampaikan ruang lingkup, pendekatan, dan tahapan kerja.' },
       { judul: 'Kesepakatan kerja sama', isi: 'Menyepakati cakupan pekerjaan, jadwal, dan mekanisme pelaksanaan.' },
