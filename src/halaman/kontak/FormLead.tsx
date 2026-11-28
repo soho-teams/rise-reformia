@@ -139,7 +139,7 @@ export function FormLead({ locale, layananAwal, tautanWhatsapp }: PropsForm) {
       )}
       {state.pesan && (
         <div role="alert" className="ringkasan-error">
-          {state.pesan}
+          {state.pesan === t.error.server && !tautanWhatsapp ? t.error.serverTanpaWhatsapp : state.pesan}
         </div>
       )}
 

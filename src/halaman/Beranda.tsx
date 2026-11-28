@@ -261,13 +261,13 @@ export async function Beranda({ locale }: { locale: Locale }) {
             </h2>
           </div>
           <ol className="alur-beranda__langkah">
-            {t.alur.langkah.map(({ judul, isi }, i) => (
+            {t.alur.langkah.map(({ judul, isi, isiTanpaWhatsapp }, i) => (
               <li key={judul}>
                 <span aria-hidden="true" className="alur-beranda__titik">
                   {i + 1}
                 </span>
                 <h3>{judul}</h3>
-                <p className="teks-redup">{isi}</p>
+                <p className="teks-redup">{kontak.whatsapp ? isi : (isiTanpaWhatsapp ?? isi)}</p>
               </li>
             ))}
           </ol>

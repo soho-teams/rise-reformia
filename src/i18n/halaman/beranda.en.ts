@@ -154,7 +154,11 @@ export const berandaEn: typeof beranda = {
     label: 'How we work together',
     judul: 'Make change happen with RISE',
     langkah: [
-      { judul: 'Share your needs', isi: 'Fill in the form or contact RISE on WhatsApp.' },
+      {
+        judul: 'Share your needs',
+        isi: 'Fill in the form or contact RISE on WhatsApp.',
+        isiTanpaWhatsapp: 'Fill in the form or contact RISE by email or phone.',
+      },
       { judul: 'Initial discussion', isi: 'We listen to your situation and identify the areas that need support.' },
       { judul: 'Engagement proposal', isi: 'RISE presents the scope, approach, and stages of work.' },
       { judul: 'Agreement', isi: 'We agree on the scope of work, schedule, and how it will be delivered.' },

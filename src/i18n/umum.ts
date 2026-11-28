@@ -143,6 +143,9 @@ export const umum = {
       description:
         'Ceritakan kebutuhan dan tantangan organisasi atau usaha Anda lewat formulir atau WhatsApp. Tim RISE siap berdiskusi dan membantu menentukan langkah awal.',
     },
+    /** Meta description selama nomor WhatsApp di Pengaturan Situs kosong. */
+    deskripsiTanpaWhatsapp:
+      'Ceritakan kebutuhan dan tantangan organisasi atau usaha Anda lewat formulir. Tim RISE siap berdiskusi dan membantu menentukan langkah awal.',
     judul: 'Hubungi kami untuk diskusi layanan',
     subjudul:
       'Ceritakan kebutuhan dan tantangan organisasi atau usaha Anda. Tim RISE siap berdiskusi dan membantu mengidentifikasi langkah awal yang paling tepat.',
@@ -193,6 +196,7 @@ export const umum = {
       persetujuan: 'Untuk melanjutkan, mohon centang persetujuan pemrosesan data.',
       terlaluSering: 'Anda sudah mengirim beberapa kali dalam waktu singkat. Mohon tunggu beberapa menit, lalu coba lagi.',
       server: 'Maaf, pesan Anda belum terkirim. Silakan coba lagi sebentar lagi, atau hubungi kami lewat WhatsApp.',
+      serverTanpaWhatsapp: 'Maaf, pesan Anda belum terkirim. Silakan coba lagi sebentar lagi, atau hubungi kami lewat email atau telepon.',
       offline: 'Koneksi internet Anda tampaknya terputus. Periksa koneksi, lalu coba kirim lagi.',
       ringkasan: (n: number) => `Ada ${n} isian yang perlu diperbaiki. Periksa kolom yang ditandai.`,
     },
@@ -216,7 +220,6 @@ export const umum = {
       telepon: 'Telepon kantor',
       jam: 'Jam layanan',
       alamat: 'Alamat kantor',
-      penandaWhatsapp: 'PERLU DATA RISE: nomor WhatsApp bisnis',
     },
     peta: 'Buka di Google Maps',
   },
