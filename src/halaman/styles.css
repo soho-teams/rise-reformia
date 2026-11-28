@@ -4639,3 +4639,141 @@ a.paginasi__butir:hover {
     scroll-behavior: auto !important;
   }
 }
+
+/*
+ * Animasi muncul saat digulir (EfekMuncul). Atribut data-muncul hanya dipasang JavaScript pada isi
+ * yang masih di bawah layar, jadi tanpa JavaScript semuanya langsung tampil. Memakai animation
+ * dengan fill backwards (bukan transition) supaya efek hover pada elemen yang sama tetap jalan.
+ */
+@keyframes muncul {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+@keyframes garis-alur {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes garis-alur-tegak {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+[data-muncul='tunggu'],
+[data-muncul='tunggu'] [data-muncul-urut] > * {
+  opacity: 0;
+}
+
+[data-muncul='ya'] {
+  animation: muncul 700ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+[data-muncul='ya'] [data-muncul-urut] > * {
+  animation: muncul 600ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation-delay: calc(150ms + var(--urut, 0) * 90ms);
+}
+
+/* Alur kerja sama: langkah tampil satu per satu, lalu garis penghubungnya terisi. */
+[data-muncul='ya'] .alur-beranda__langkah > li {
+  animation-delay: calc(150ms + var(--urut, 0) * 160ms);
+}
+
+.alur-beranda__langkah li:not(:last-child)::after {
+  transform-origin: left center;
+}
+
+[data-muncul='tunggu'] .alur-beranda__langkah li::after {
+  transform: scaleX(0);
+}
+
+[data-muncul='ya'] .alur-beranda__langkah li::after {
+  animation: garis-alur 500ms ease-out backwards;
+  animation-delay: calc(450ms + var(--urut, 0) * 160ms);
+}
+
+@media (max-width: 1099.98px) {
+  .alur-beranda__langkah li:not(:last-child)::after {
+    transform-origin: center top;
+  }
+
+  [data-muncul='tunggu'] .alur-beranda__langkah li::after {
+    transform: scaleY(0);
+  }
+
+  [data-muncul='ya'] .alur-beranda__langkah li::after {
+    animation-name: garis-alur-tegak;
+  }
+}
+
+/* Kartu Insight: seluruh kartu bisa diklik lewat tautan judul, dan terangkat saat disorot. */
+.kartu-insight,
+.kartu-pilihan {
+  position: relative;
+  transition: transform 250ms ease;
+}
+
+.kartu-insight__judul a::after,
+.kartu-pilihan__judul a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.kartu-insight__sampul img,
+.kartu-pilihan__sampul img {
+  transition: transform 400ms ease;
+}
+
+.kartu-insight__sampul {
+  transition: box-shadow 250ms ease;
+}
+
+@media (hover: hover) {
+  .kartu-insight:hover {
+    transform: translateY(-4px);
+  }
+
+  .kartu-insight:hover .kartu-insight__sampul {
+    box-shadow: var(--shadow-md);
+  }
+
+  .kartu-pilihan:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+  }
+
+  .kartu-insight:hover .kartu-insight__sampul img,
+  .kartu-pilihan:hover .kartu-pilihan__sampul img {
+    transform: scale(1.04);
+  }
+
+  .kartu-insight:hover .kartu-insight__judul a,
+  .kartu-pilihan:hover .kartu-pilihan__judul a {
+    text-decoration: underline;
+  }
+}
+
+.kartu-insight:focus-within .kartu-insight__sampul,
+.kartu-pilihan:focus-within {
+  box-shadow: var(--shadow-md);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-muncul],
+  [data-muncul] * {
+    animation: none !important;
+  }
+
+  .kartu-insight:hover,
+  .kartu-pilihan:hover,
+  .kartu-insight:hover img,
+  .kartu-pilihan:hover img {
+    transform: none;
+  }
+}

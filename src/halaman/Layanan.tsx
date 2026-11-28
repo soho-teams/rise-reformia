@@ -102,7 +102,7 @@ export async function HalamanLayanan({ locale, params }: PropsLayanan & { locale
             </div>
             <p className="kepala-bagian__pengantar">{t.tanda.pengantar}</p>
           </div>
-          <ul className="tanda-layanan__daftar">
+          <ul className="tanda-layanan__daftar" data-muncul-urut>
             {t.tanda.butir.map(({ judul, isi, ikon }, i) => {
               const Ikon = IKON[ikon]
               return (
@@ -179,7 +179,7 @@ export async function HalamanLayanan({ locale, params }: PropsLayanan & { locale
               {t.hasil.judul}
             </h2>
           </div>
-          <ul className="hasil-layanan__daftar">
+          <ul className="hasil-layanan__daftar" data-muncul-urut>
             {t.hasil.butir.map(({ judul, isi }) => (
               <li key={judul}>
                 <span aria-hidden="true" className="hasil-layanan__centang">
@@ -208,7 +208,7 @@ export async function HalamanLayanan({ locale, params }: PropsLayanan & { locale
             </div>
             <p className="kepala-bagian__pengantar">{b.pendekatan.pengantar}</p>
           </div>
-          <ol className="pendekatan-layanan__langkah">
+          <ol className="pendekatan-layanan__langkah" data-muncul-urut>
             {b.pendekatan.langkah.map(({ nama: namaLangkah, padanan, ikon, isi }, i) => {
               const Ikon = IKON[ikon]
               return (

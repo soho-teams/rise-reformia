@@ -22,6 +22,8 @@ test.describe('Beranda, Kontak, dan Kebijakan Privasi', () => {
     // Angka dan sektor pengalaman Klien dari Bagian Opsional (diisi migrasi).
     await expect(main.getByText('35+').first()).toBeVisible()
     const sektor = main.getByRole('list', { name: 'Jumlah organisasi per sektor' })
+    // Angka sektor menghitung naik dari 0 saat terlihat (AngkaNaik), jadi gulir ke sana dulu.
+    await sektor.scrollIntoViewIfNeeded()
     await expect(sektor.getByRole('listitem')).toHaveCount(5)
     await expect(sektor).toContainText('Perbankan & Keuangan14')
     // Logo Klien dan testimoni mengikuti Bagian Opsional, yang mati secara bawaan.
