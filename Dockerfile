@@ -18,7 +18,11 @@ ENV NEXT_TELEMETRY_DISABLED=1
 ARG SITE_URL=https://rise-reformia.id
 ARG SITE_NOINDEX=false
 ENV SITE_URL=$SITE_URL SITE_NOINDEX=$SITE_NOINDEX
-RUN pnpm run build
+# Prerender butuh Payload + database: scripts/build-prod.sh menyediakan Postgres sementara.
+# ARG ini hanya ada di stage builder, tidak ikut ke image akhir.
+ARG DATABASE_URL
+ARG PAYLOAD_SECRET=rahasia-khusus-build
+RUN pnpm payload migrate && pnpm run build
 
 FROM base AS runner
 WORKDIR /app

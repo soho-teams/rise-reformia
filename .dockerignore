@@ -4,7 +4,8 @@ node_modules
 .env
 .env*.local
 media
-docs
+docs/*
+!docs/brand
 test-results
 playwright-report
 coverage
