@@ -184,7 +184,7 @@ export async function DetailInsight({ locale, params }: PropsDetailInsight & { l
         <section aria-labelledby="judul-terkait" className="bagian--abu">
           <div className="wadah artikel-terkait">
             <h2 id="judul-terkait">{t.insight.terkait}</h2>
-            <div className="grid-insight">
+            <div className="grid-insight" data-muncul-urut>
               {terkait.map((doc) => (
                 <KartuInsight key={doc.id} insight={doc} locale={locale} />
               ))}

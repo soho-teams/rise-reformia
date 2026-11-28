@@ -11,6 +11,7 @@ import {
 import Image from 'next/image'
 import Link from 'next/link'
 
+import { AngkaNaik } from '@/components/animasi/AngkaNaik'
 import { IKON_SEKTOR, type KodeIkonSektor } from '@/components/ikonSektor'
 import { JsonLd } from '@/components/JsonLd'
 import { getMessages, type Locale } from '@/i18n'
@@ -135,7 +136,7 @@ export async function Beranda({ locale }: { locale: Locale }) {
               <ArrowRight size={18} aria-hidden="true" />
             </Link>
           </div>
-          <ol className="persoalan-beranda__daftar">
+          <ol className="persoalan-beranda__daftar" data-muncul-urut>
             {t.persoalan.butir.map(({ label, isi }, i) => (
               <li key={label}>
                 <p className="persoalan-beranda__tanda">
@@ -162,10 +163,12 @@ export async function Beranda({ locale }: { locale: Locale }) {
               <p className="teks-redup">{t.alasan.bukti}</p>
             </div>
             <p className="alasan-beranda__angka">
-              <strong>{pengalaman.jumlahKlien}</strong> {t.keteranganJumlahKlien}
+              <strong>
+                <AngkaNaik nilai={pengalaman.jumlahKlien} />
+              </strong> {t.keteranganJumlahKlien}
             </p>
           </div>
-          <ul className="alasan-beranda__pilar">
+          <ul className="alasan-beranda__pilar" data-muncul-urut>
             {t.alasan.pilar.map(({ judul, isi }, i) => {
               const Ikon = IKON_PILAR[i]
               return (
@@ -201,14 +204,16 @@ export async function Beranda({ locale }: { locale: Locale }) {
             <p className="teks-redup">{t.klien.pengantar}</p>
           </div>
           {pengalaman.sektor.length > 0 && (
-            <ul aria-label={t.klien.labelSektor} className="klien-beranda__sektor">
+            <ul aria-label={t.klien.labelSektor} className="klien-beranda__sektor" data-muncul-urut>
               {pengalaman.sektor.map(({ nama, jumlah, ikon }) => {
                 const Ikon = IKON_SEKTOR[ikon as KodeIkonSektor]?.ikon ?? IKON_SEKTOR.briefcase.ikon
                 return (
                   <li key={nama}>
                     <Ikon size={18} aria-hidden="true" />
                     <span className="klien-beranda__sektor-nama">{nama}</span>
-                    <span className="klien-beranda__sektor-jumlah">{jumlah}</span>
+                    <span className="klien-beranda__sektor-jumlah">
+                      <AngkaNaik nilai={String(jumlah)} />
+                    </span>
                   </li>
                 )
               })}
@@ -260,7 +265,7 @@ export async function Beranda({ locale }: { locale: Locale }) {
               {t.alur.judul}
             </h2>
           </div>
-          <ol className="alur-beranda__langkah">
+          <ol className="alur-beranda__langkah" data-muncul-urut>
             {t.alur.langkah.map(({ judul, isi, isiTanpaWhatsapp }, i) => (
               <li key={judul}>
                 <span aria-hidden="true" className="alur-beranda__titik">
