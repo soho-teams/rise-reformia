@@ -6,7 +6,7 @@
  * Skrip ini tidak menyalakan toggle "Tampilkan Klien di Beranda". Nyalakan sendiri di Bagian
  * Opsional setelah RISE mengonfirmasi izin pemakaian logo.
  *
- *   SITUS=https://rise-reformia.vercel.app EMAIL=... SANDI=... pnpm tsx scripts/isi-logo-klien.ts
+ *   SITUS=https://rise-reformia.id EMAIL=... SANDI=... pnpm tsx scripts/isi-logo-klien.ts
  */
 import { readFile } from 'node:fs/promises'
 import path from 'node:path'

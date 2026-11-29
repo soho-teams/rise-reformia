@@ -3,7 +3,7 @@
  * lewat REST API dengan akun Editor atau Admin. Insight yang judulnya sudah ada dilewati,
  * jadi aman dijalankan ulang.
  *
- *   SITUS=https://rise-reformia.vercel.app EMAIL=... SANDI=... pnpm tsx scripts/isi-insight-demo.ts
+ *   SITUS=https://rise-reformia.id EMAIL=... SANDI=... pnpm tsx scripts/isi-insight-demo.ts
  */
 import { readFile } from 'node:fs/promises'
 import path from 'node:path'
