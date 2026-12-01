@@ -1262,7 +1262,12 @@ a:hover {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(90deg, rgba(14, 42, 74, 0.98) 0%, rgba(14, 42, 74, 0.88) 50%, rgba(14, 42, 74, 0.25) 100%);
+  background: linear-gradient(
+    90deg,
+    rgba(14, 42, 74, 0.98) 0%,
+    rgba(14, 42, 74, 0.88) 50%,
+    rgba(14, 42, 74, 0.25) 100%
+  );
 }
 
 /* Script JSON-LD bisa mendahului hero di dalam main, jadi dicari section pertama, bukan anak pertama. */
@@ -1558,7 +1563,12 @@ body:has(main > section.hero-foto:first-of-type) .header:not([data-digulir='true
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(180deg, rgba(14, 42, 74, 0.1) 0%, rgba(14, 42, 74, 0.8) 40%, rgba(14, 42, 74, 0.96) 75%);
+  background: linear-gradient(
+    180deg,
+    rgba(14, 42, 74, 0.1) 0%,
+    rgba(14, 42, 74, 0.8) 40%,
+    rgba(14, 42, 74, 0.96) 75%
+  );
 }
 
 .tab-layanan__isi {
@@ -2149,7 +2159,6 @@ body:has(main > section.hero-foto:first-of-type) .header:not([data-digulir='true
     min-height: 112px;
   }
 }
-
 
 .testimoni {
   display: flex;
@@ -4535,6 +4544,85 @@ a.paginasi__butir:hover {
   }
 }
 
+/* ---------- Tombol WhatsApp mengambang ---------- */
+
+.tombol-whatsapp {
+  position: fixed;
+  right: max(var(--space-5), env(safe-area-inset-right, 0px));
+  bottom: calc(var(--space-5) + env(safe-area-inset-bottom, 0px));
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border: 2px solid var(--color-on-primary);
+  border-radius: var(--radius-full);
+  background: var(--color-whatsapp);
+  color: var(--color-on-primary);
+  /* Melayang di atas konten, jadi butuh bayangan agar terbaca di latar terang maupun navy. */
+  box-shadow: 0 8px 24px rgba(14, 42, 74, 0.3);
+  /* Muncul sekali saat halaman dibuka; denyut di ::after hanya tiga kali lalu berhenti. */
+  animation: wa-masuk 500ms cubic-bezier(0.22, 1, 0.36, 1) 300ms backwards;
+  transition:
+    filter 200ms ease,
+    transform 200ms ease;
+}
+
+.tombol-whatsapp::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border: 2px solid var(--color-whatsapp);
+  border-radius: inherit;
+  opacity: 0;
+  pointer-events: none;
+  animation: wa-denyut 1800ms ease-out 1200ms 3;
+}
+
+.tombol-whatsapp:hover {
+  color: var(--color-on-primary);
+  filter: brightness(0.92);
+  transform: scale(1.06);
+}
+
+@keyframes wa-masuk {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+@keyframes wa-denyut {
+  0% {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.6);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tombol-whatsapp,
+  .tombol-whatsapp::after {
+    animation: none;
+  }
+
+  .tombol-whatsapp:hover {
+    transform: none;
+  }
+}
+
+.tombol-whatsapp:focus-visible {
+  outline-offset: 3px;
+}
+
+/* Bila tombol WhatsApp tampil, tombol kembali ke atas duduk tepat di atasnya. */
+.tombol-whatsapp ~ .tombol-ke-atas {
+  bottom: calc(var(--space-5) + 56px + var(--space-3) + env(safe-area-inset-bottom, 0px));
+}
+
 /* ---------- Tombol kembali ke atas ---------- */
 
 .tombol-ke-atas {
@@ -4553,7 +4641,9 @@ a.paginasi__butir:hover {
   background: var(--color-navy);
   color: var(--color-secondary);
   /* Melayang di atas konten, jadi butuh bayangan agar terbaca di latar terang maupun navy. */
-  box-shadow: 0 8px 24px rgba(14, 42, 74, 0.3), 0 0 0 1px rgba(255, 255, 255, 0.15);
+  box-shadow:
+    0 8px 24px rgba(14, 42, 74, 0.3),
+    0 0 0 1px rgba(255, 255, 255, 0.15);
   cursor: pointer;
   opacity: 0;
   transform: translateY(12px);
