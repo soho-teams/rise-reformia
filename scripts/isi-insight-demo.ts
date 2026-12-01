@@ -1,7 +1,8 @@
 /**
  * Mengisi tujuh Insight contoh (scripts/data/insight-demo.ts) ke website yang sedang berjalan,
  * lewat REST API dengan akun Editor atau Admin. Insight yang judulnya sudah ada dilewati,
- * jadi aman dijalankan ulang.
+ * jadi aman dijalankan ulang. Insight contoh diberi tanggal sebelum Insight terbaru yang sudah
+ * ada, supaya artikel yang sudah terbit (misalnya HPO) tetap paling atas.
  *
  *   SITUS=https://rise-reformia.id EMAIL=... SANDI=... pnpm tsx scripts/isi-insight-demo.ts
  */
@@ -68,6 +69,16 @@ async function main() {
   const { docs: layanan } = await api<{ docs: { id: number; slug: string }[] }>('/api/layanan?limit=10', { token })
   const idLayanan = new Map(layanan.map((l) => [l.slug, l.id]))
 
+  // Insight contoh ditaruh di bawah Insight yang sudah ada: mulai seminggu sebelum yang terbaru.
+  const judulDemo = new Set(INSIGHT_DEMO.map((i) => i.judul))
+  const { docs: terbaru } = await api<{ docs: { judul: string; tanggalTerbit?: string }[] }>(
+    '/api/insight?sort=-tanggalTerbit&limit=20&depth=0&draft=true',
+    { token },
+  )
+  const acuan = terbaru.find((d) => d.tanggalTerbit && !judulDemo.has(d.judul))?.tanggalTerbit
+  const MINGGU = 7 * 24 * 60 * 60 * 1000
+  const mulai = acuan ? new Date(acuan).getTime() - MINGGU : Date.now()
+
   // Urutan data = urutan tampil; Insight pertama paling baru, sisanya mundur satu minggu.
   for (const [urutan, insight] of INSIGHT_DEMO.entries()) {
     const sudahAda = await api<{ totalDocs: number }>(
@@ -85,7 +96,7 @@ async function main() {
     form.append('_payload', JSON.stringify({ alt: insight.sampul.alt }))
     const { doc: media } = await api<{ doc: { id: number } }>('/api/media', { method: 'POST', body: form, token })
 
-    const terbit = new Date(Date.now() - urutan * 7 * 24 * 60 * 60 * 1000).toISOString()
+    const terbit = new Date(mulai - urutan * MINGGU).toISOString()
     await api('/api/insight', {
       method: 'POST',
       token,
