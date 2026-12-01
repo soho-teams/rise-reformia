@@ -27,7 +27,13 @@ export const umumEn: typeof umum = {
     lompat: 'Skip to main content',
     logoLabel: 'RISE, Home',
     navLabel: 'Main navigation',
-    nav: { beranda: 'Home', layanan: 'Services', insight: 'Insights', tentangKami: 'About Us', kontak: 'Contact' },
+    nav: {
+      beranda: 'Home',
+      layanan: 'Services',
+      insight: 'Insights',
+      tentangKami: 'About Us',
+      kontak: 'Contact',
+    },
     menu: 'Menu',
     cta: 'Schedule a consultation',
     ctaHeader: 'Contact us',
@@ -45,6 +51,7 @@ export const umumEn: typeof umum = {
       nama: { id: 'Bahasa Indonesia', en: 'English' },
     },
     keAtas: 'Back to top',
+    tombolWhatsapp: 'Contact RISE on WhatsApp',
     footer: {
       tagline: 'Human Insight. Business Impact.',
       deskripsi: [
@@ -117,7 +124,8 @@ export const umumEn: typeof umum = {
   halaman404: {
     meta: {
       title: 'Page not found | RISE',
-      description: 'The page you are looking for could not be found. Return to the home page or contact the RISE team.',
+      description:
+        'The page you are looking for could not be found. Return to the home page or contact the RISE team.',
     },
     judul: 'We could not find this page.',
     isi: 'The link you followed may have changed or contain a typo. Let us get you back on track.',
@@ -177,17 +185,24 @@ export const umumEn: typeof umum = {
       jabatanKosong: 'Please enter your job title.',
       emailKosong: 'Please enter your email address.',
       emailFormat: 'This email address does not look right. Example: name@company.com.',
-      teleponFormat: 'This phone number does not look right. Use digits only, e.g. 081234567890 or +6281234567890.',
-      layananKosong: 'Please choose a service. If you are not sure, choose "Not sure yet / need to discuss".',
+      teleponFormat:
+        'This phone number does not look right. Use digits only, e.g. 081234567890 or +6281234567890.',
+      layananKosong:
+        'Please choose a service. If you are not sure, choose "Not sure yet / need to discuss".',
       pesanKosong: 'Please briefly tell us what you need.',
-      pesanPendek: 'Your message is too short. Add a few more words so we can understand your needs.',
+      pesanPendek:
+        'Your message is too short. Add a few more words so we can understand your needs.',
       pesanPanjang: 'Your message is too long. Please keep it under 2,000 characters.',
       persetujuan: 'To continue, please tick the data processing consent.',
-      terlaluSering: 'You have submitted several times in a short period. Please wait a few minutes and try again.',
-      server: 'Sorry, your message could not be sent. Please try again shortly, or contact us on WhatsApp.',
-      serverTanpaWhatsapp: 'Sorry, your message could not be sent. Please try again shortly, or contact us by email or phone.',
+      terlaluSering:
+        'You have submitted several times in a short period. Please wait a few minutes and try again.',
+      server:
+        'Sorry, your message could not be sent. Please try again shortly, or contact us on WhatsApp.',
+      serverTanpaWhatsapp:
+        'Sorry, your message could not be sent. Please try again shortly, or contact us by email or phone.',
       offline: 'You appear to be offline. Check your connection and try again.',
-      ringkasan: (n: number) => `${n} ${n === 1 ? 'field needs' : 'fields need'} attention. Please check the highlighted fields.`,
+      ringkasan: (n: number) =>
+        `${n} ${n === 1 ? 'field needs' : 'fields need'} attention. Please check the highlighted fields.`,
     },
     tombol: { kirim: 'Send consultation request', mengirim: 'Sending...' },
     labelHoneypot: 'Website',

@@ -33,7 +33,13 @@ export const umum = {
     lompat: 'Lewati ke konten utama',
     logoLabel: 'RISE, Beranda',
     navLabel: 'Navigasi utama',
-    nav: { beranda: 'Beranda', layanan: 'Layanan', insight: 'Insight', tentangKami: 'Tentang Kami', kontak: 'Kontak' },
+    nav: {
+      beranda: 'Beranda',
+      layanan: 'Layanan',
+      insight: 'Insight',
+      tentangKami: 'Tentang Kami',
+      kontak: 'Kontak',
+    },
     menu: 'Menu',
     // CTA di dalam halaman; halaman yang di-redesign memakai label dari desainnya sendiri.
     cta: 'Jadwalkan konsultasi',
@@ -52,6 +58,7 @@ export const umum = {
       nama: { id: 'Bahasa Indonesia', en: 'English' },
     },
     keAtas: 'Kembali ke atas',
+    tombolWhatsapp: 'Hubungi RISE lewat WhatsApp',
     footer: {
       tagline: 'Human Insight. Business Impact.',
       deskripsi: [
@@ -127,7 +134,8 @@ export const umum = {
   halaman404: {
     meta: {
       title: 'Halaman tidak ditemukan | RISE',
-      description: 'Halaman yang Anda cari tidak ditemukan. Kembali ke Beranda atau hubungi tim RISE.',
+      description:
+        'Halaman yang Anda cari tidak ditemukan. Kembali ke Beranda atau hubungi tim RISE.',
     },
     judul: 'Halaman ini tidak ditemukan.',
     isi: 'Tautan yang Anda buka mungkin sudah berubah atau salah ketik. Mari kembali ke jalur yang tepat.',
@@ -188,17 +196,24 @@ export const umum = {
       jabatanKosong: 'Mohon isi jabatan Anda.',
       emailKosong: 'Mohon isi alamat email Anda.',
       emailFormat: 'Alamat email belum sesuai. Contoh yang benar: nama@perusahaan.com.',
-      teleponFormat: 'Nomor telepon belum sesuai. Gunakan angka saja, misalnya 081234567890 atau +6281234567890.',
-      layananKosong: 'Mohon pilih satu Layanan. Bila belum yakin, pilih "Belum yakin / perlu diskusi".',
+      teleponFormat:
+        'Nomor telepon belum sesuai. Gunakan angka saja, misalnya 081234567890 atau +6281234567890.',
+      layananKosong:
+        'Mohon pilih satu Layanan. Bila belum yakin, pilih "Belum yakin / perlu diskusi".',
       pesanKosong: 'Mohon ceritakan kebutuhan Anda secara singkat.',
-      pesanPendek: 'Pesan terlalu singkat. Tambahkan beberapa kata agar kami memahami kebutuhan Anda.',
+      pesanPendek:
+        'Pesan terlalu singkat. Tambahkan beberapa kata agar kami memahami kebutuhan Anda.',
       pesanPanjang: 'Pesan terlalu panjang. Mohon ringkas hingga 2.000 karakter.',
       persetujuan: 'Untuk melanjutkan, mohon centang persetujuan pemrosesan data.',
-      terlaluSering: 'Anda sudah mengirim beberapa kali dalam waktu singkat. Mohon tunggu beberapa menit, lalu coba lagi.',
-      server: 'Maaf, pesan Anda belum terkirim. Silakan coba lagi sebentar lagi, atau hubungi kami lewat WhatsApp.',
-      serverTanpaWhatsapp: 'Maaf, pesan Anda belum terkirim. Silakan coba lagi sebentar lagi, atau hubungi kami lewat email atau telepon.',
+      terlaluSering:
+        'Anda sudah mengirim beberapa kali dalam waktu singkat. Mohon tunggu beberapa menit, lalu coba lagi.',
+      server:
+        'Maaf, pesan Anda belum terkirim. Silakan coba lagi sebentar lagi, atau hubungi kami lewat WhatsApp.',
+      serverTanpaWhatsapp:
+        'Maaf, pesan Anda belum terkirim. Silakan coba lagi sebentar lagi, atau hubungi kami lewat email atau telepon.',
       offline: 'Koneksi internet Anda tampaknya terputus. Periksa koneksi, lalu coba kirim lagi.',
-      ringkasan: (n: number) => `Ada ${n} isian yang perlu diperbaiki. Periksa kolom yang ditandai.`,
+      ringkasan: (n: number) =>
+        `Ada ${n} isian yang perlu diperbaiki. Periksa kolom yang ditandai.`,
     },
     tombol: { kirim: 'Kirim permintaan konsultasi', mengirim: 'Mengirim...' },
     labelHoneypot: 'Situs web',
